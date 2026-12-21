@@ -1,0 +1,702 @@
+[
+ {
+  "step": 2,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(39_49)_(39_44);bbox(5_5);level(1)]:The sub player moves from (39,49) to (39,44).",
+   "[move]:[orb_normal_left]:[position(19_49)_(19_44);bbox(5_5);level(1)]:The main player moves from (19,49) to (19,44)."
+  ],
+  "predicted_action_log": "Observation: ACTION1 (Up) moved both 10-blocks exactly one cell (5 pixels) up in unison — left from rows 49–53 to 44–48 (cols 19–23), right likewise to rows 44–48 (cols 39–43) — confirming a 5×5 cell grid, synchronized/mirrored movement, and that 5 = walkable while 11/12 = wall. The maze layout itself also seems to shift subtly (row bands re-drawing), so the corridors may not be static. Looking ahead: above the left block, row band 39–43 is open (cols 9–23 are 5), but above the right block that band is wall (cols 32–43 are 12) with the open channel at cols 44–53, so another Up may move only the left token or be blocked entirely — a useful test of whether the two tokens are independent or locked together. I'll press Up again and diff which block advances.",
+  "raw_response": "Observation: ACTION1 (Up) moved both 10-blocks exactly one cell (5 pixels) up in unison — left from rows 49–53 to 44–48 (cols 19–23), right likewise to rows 44–48 (cols 39–43) — confirming a 5×5 cell grid, synchronized/mirrored movement, and that 5 = walkable while 11/12 = wall. The maze layout itself also seems to shift subtly (row bands re-drawing), so the corridors may not be static. Looking ahead: above the left block, row band 39–43 is open (cols 9–23 are 5), but above the right block that band is wall (cols 32–43 are 12) with the open channel at cols 44–53, so another Up may move only the left token or be blocked entirely — a useful test of whether the two tokens are independent or locked together. I'll press Up again and diff which block advances.",
+  "seen_frame_idx": 1,
+  "seen_frame_hash": "31becbc5071d574e80e70127df9e1de8edf613d1",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 3,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(19_44)_(19_39);bbox(5_5);level(1)]:The main player moves from (19,44) to (19,39).",
+   "[change]:[steps]:[count(150)_(148);level(1)]:The black step bar at the top shrinks from the right (64→63 px).",
+   "[change]:[steps]:[count(150)_(148);level(1)]:The black step bar at the bottom shrinks from the left (64→63 px)."
+  ],
+  "predicted_action_log": "Observation: Only the left block advanced (now rows 39–43, cols 19–23); the right block stayed at rows 44–48, cols 39–43 because the band above it (rows 39–43, cols 32–43) is wall 12 — so both tokens receive the same input but are blocked independently by their own maze. Importantly the maze mutates: on the left, cols 24–28 of the band at rows 39–43 flipped from open 5 to wall 11 (closing the side passage behind the token), and two new 0-colored corner pixels appeared at (row 0, col 63) and (row 63, col 0), likely a move counter or a hint about goal corners (top-right and bottom-left). Since the right token is stuck going up, my plan is to test a horizontal move (Right) so the right token can slide toward its open channel at cols 44–53 while watching whether the left token drifts out of its corridor; the diagonal corner markers suggest each token may need to reach the opposite corner.",
+  "raw_response": "Observation: Only the left block advanced (now rows 39–43, cols 19–23); the right block stayed at rows 44–48, cols 39–43 because the band above it (rows 39–43, cols 32–43) is wall 12 — so both tokens receive the same input but are blocked independently by their own maze. Importantly the maze mutates: on the left, cols 24–28 of the band at rows 39–43 flipped from open 5 to wall 11 (closing the side passage behind the token), and two new 0-colored corner pixels appeared at (row 0, col 63) and (row 63, col 0), likely a move counter or a hint about goal corners (top-right and bottom-left). Since the right token is stuck going up, my plan is to test a horizontal move (Right) so the right token can slide toward its open channel at cols 44–53 while watching whether the left token drifts out of its corridor; the diagonal corner markers suggest each token may need to reach the opposite corner.",
+  "seen_frame_idx": 2,
+  "seen_frame_hash": "d78702be312283e2ad22df5e5fe95625fff605de",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 4,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(39_44)_(34_44);bbox(5_5);level(1)]:The sub player moves from (39,44) to (34,44)."
+  ],
+  "predicted_action_log": "Observation: ACTION4 (Right) moved the right token *leftward* (cols 39–43 → 34–38, rows 44–48) while the left token didn't budge — so horizontal inputs are mirrored between the two tokens (vertical inputs were the same direction), and the left token was blocked because cols 24–28 in its band had turned to wall 11. Effectively I'm steering one token and its mirror image, and the two 0-pixels at (0,63) and (63,0) are likely the paired goals in opposite corners. Right now Up is blocked for both (rows 34–38 cols 19–23 = 11; rows 39–43 cols 34–38 = 12), but Down is open for both (left into rows 44–48, right into rows 49–53), and Left is also open for both (left token to cols 14–18, right token mirrors to cols 39–43). Since the left token must likely head toward the bottom-left 0 and its mirror toward the top-right 0, I'll take a Down step, which is legal for both and progresses the left token toward its corner.",
+  "raw_response": "Observation: ACTION4 (Right) moved the right token *leftward* (cols 39–43 → 34–38, rows 44–48) while the left token didn't budge — so horizontal inputs are mirrored between the two tokens (vertical inputs were the same direction), and the left token was blocked because cols 24–28 in its band had turned to wall 11. Effectively I'm steering one token and its mirror image, and the two 0-pixels at (0,63) and (63,0) are likely the paired goals in opposite corners. Right now Up is blocked for both (rows 34–38 cols 19–23 = 11; rows 39–43 cols 34–38 = 12), but Down is open for both (left into rows 44–48, right into rows 49–53), and Left is also open for both (left token to cols 14–18, right token mirrors to cols 39–43). Since the left token must likely head toward the bottom-left 0 and its mirror toward the top-right 0, I'll take a Down step, which is legal for both and progresses the left token toward its corner.",
+  "seen_frame_idx": 3,
+  "seen_frame_hash": "906d4db3541e2538535441fb5492a5253e0532a4",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 5,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(34_44)_(34_49);bbox(5_5);level(1)]:The sub player moves from (34,44) to (34,49).",
+   "[move]:[orb_normal_left]:[position(19_39)_(19_44);bbox(5_5);level(1)]:The main player moves from (19,39) to (19,44).",
+   "[change]:[steps]:[count(148)_(146);level(1)]:The black step bar at the top shrinks from the right (63→62 px).",
+   "[change]:[steps]:[count(148)_(146);level(1)]:The black step bar at the bottom shrinks from the left (63→62 px)."
+  ],
+  "predicted_action_log": "Observation: Down moved both tokens the same direction (left token 39–43 → 44–48 at cols 19–23; right token 44–48 → 49–53 at cols 34–38), confirming vertical inputs are shared while horizontal inputs are mirrored. The 0-pixels grew to two each — (0,62),(0,63) and (63,0),(63,1) — so they're a move counter filling in from opposite corners, not goals; that reinforces minimizing actions, and possibly a loss when the counters fill. Both tokens can still descend: below the left token rows 49–53/cols 19–23 is open 5, and below the right token rows 54–58/cols 34–38 is open 5. The maze also re-opened cols 24–28 in rows 44–48, so the left token now has a rightward/eastward passage too, but since exits seem to lie along the fully-open border rows 0 and 63, I'll continue with Down to push both tokens toward the bottom band.",
+  "raw_response": "Observation: Down moved both tokens the same direction (left token 39–43 → 44–48 at cols 19–23; right token 44–48 → 49–53 at cols 34–38), confirming vertical inputs are shared while horizontal inputs are mirrored. The 0-pixels grew to two each — (0,62),(0,63) and (63,0),(63,1) — so they're a move counter filling in from opposite corners, not goals; that reinforces minimizing actions, and possibly a loss when the counters fill. Both tokens can still descend: below the left token rows 49–53/cols 19–23 is open 5, and below the right token rows 54–58/cols 34–38 is open 5. The maze also re-opened cols 24–28 in rows 44–48, so the left token now has a rightward/eastward passage too, but since exits seem to lie along the fully-open border rows 0 and 63, I'll continue with Down to push both tokens toward the bottom band.",
+  "seen_frame_idx": 4,
+  "seen_frame_hash": "2fe85715db3b3616c125975e4c4450de48f9bc21",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 6,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(34_49)_(34_54);bbox(5_5);level(1)]:The sub player moves from (34,49) to (34,54).",
+   "[move]:[orb_normal_left]:[position(19_44)_(19_49);bbox(5_5);level(1)]:The main player moves from (19,44) to (19,49)."
+  ],
+  "predicted_action_log": "Observation: Both tokens advanced one cell down (left now rows 49–53/cols 19–23, right now rows 54–58/cols 34–38) and the corner counters stayed at 2 each, so blocked-vs-successful moves may be what ticks them. Critically, the right token has hit the bottom of its chamber — rows 59+ under cols 34–38 are wall 12 — so another Down is illegal for it, and since vertical inputs are shared this could stall or waste a move. Horizontal is still mirrored and open both ways: Left sends the left token to cols 14–18 (open 5) while sending the right token to cols 39–43 (open 5), which pushes each toward its own outer edge. I'll take Left to keep both making progress without hitting the right token's floor.",
+  "raw_response": "Observation: Both tokens advanced one cell down (left now rows 49–53/cols 19–23, right now rows 54–58/cols 34–38) and the corner counters stayed at 2 each, so blocked-vs-successful moves may be what ticks them. Critically, the right token has hit the bottom of its chamber — rows 59+ under cols 34–38 are wall 12 — so another Down is illegal for it, and since vertical inputs are shared this could stall or waste a move. Horizontal is still mirrored and open both ways: Left sends the left token to cols 14–18 (open 5) while sending the right token to cols 39–43 (open 5), which pushes each toward its own outer edge. I'll take Left to keep both making progress without hitting the right token's floor.",
+  "seen_frame_idx": 5,
+  "seen_frame_hash": "ac1c1283d01f0f29bf75078dcd063d5d964f3f61",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 7,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(34_54)_(39_54);bbox(5_5);level(1)]:The sub player moves from (34,54) to (39,54).",
+   "[move]:[orb_normal_left]:[position(19_49)_(14_49);bbox(5_5);level(1)]:The main player moves from (19,49) to (14,49).",
+   "[change]:[steps]:[count(146)_(144);level(1)]:The black step bar at the top shrinks from the right (62→61 px).",
+   "[change]:[steps]:[count(146)_(144);level(1)]:The black step bar at the bottom shrinks from the left (62→61 px)."
+  ],
+  "predicted_action_log": "Observation: Left moved the left token cols 19–23 → 14–18 while the right token went cols 34–38 → 39–43, definitively confirming mirrored horizontal control; the corner counters ticked to 3 each, so every accepted action costs one, giving roughly 60 remaining. Currently the right token is floored (row 59 under cols 39–43 is all 12) but Up is open for both (row 48 above the left token and row 53 above the right are clear 5). Both also have open horizontal lanes: Left leads to cols 9–13/44–48, Right leads to cols 19–23/34–38 back through the 10-marked tiles. Since down progress is exhausted on the right side and the only unclaimed full-open borders are row 0 and row 63, I should start climbing with Up to head the left token toward the top corridor at rows 9–13.",
+  "raw_response": "Observation: Left moved the left token cols 19–23 → 14–18 while the right token went cols 34–38 → 39–43, definitively confirming mirrored horizontal control; the corner counters ticked to 3 each, so every accepted action costs one, giving roughly 60 remaining. Currently the right token is floored (row 59 under cols 39–43 is all 12) but Up is open for both (row 48 above the left token and row 53 above the right are clear 5). Both also have open horizontal lanes: Left leads to cols 9–13/44–48, Right leads to cols 19–23/34–38 back through the 10-marked tiles. Since down progress is exhausted on the right side and the only unclaimed full-open borders are row 0 and row 63, I should start climbing with Up to head the left token toward the top corridor at rows 9–13.",
+  "seen_frame_idx": 6,
+  "seen_frame_hash": "2943e74723ddd5b3c574187a3e18a88b29a2202d",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 8,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(39_54)_(39_49);bbox(5_5);level(1)]:The sub player moves from (39,54) to (39,49).",
+   "[move]:[orb_normal_left]:[position(14_49)_(14_44);bbox(5_5);level(1)]:The main player moves from (14,49) to (14,44)."
+  ],
+  "predicted_action_log": "Observation: Up moved each token exactly 5 cells (one block) — left token now rows 44–48/cols 14–18, right token rows 49–53/cols 39–43 — confirming block-sized steps, and notably the corner counters did NOT tick this time (still 3 each), which suggests they may track something other than raw action count, perhaps blocked/wasted moves. Both tokens have clear 5-colored space directly above (rows 39–43 for the left, rows 44–48 for the right), so Up remains legal and productive for both. The two tokens are converging toward the mid-board corridors at rows 19–23 and 39–43 that span the divider at cols 29–33. I'll continue with Up to keep climbing while the lane is open.",
+  "raw_response": "Observation: Up moved each token exactly 5 cells (one block) — left token now rows 44–48/cols 14–18, right token rows 49–53/cols 39–43 — confirming block-sized steps, and notably the corner counters did NOT tick this time (still 3 each), which suggests they may track something other than raw action count, perhaps blocked/wasted moves. Both tokens have clear 5-colored space directly above (rows 39–43 for the left, rows 44–48 for the right), so Up remains legal and productive for both. The two tokens are converging toward the mid-board corridors at rows 19–23 and 39–43 that span the divider at cols 29–33. I'll continue with Up to keep climbing while the lane is open.",
+  "seen_frame_idx": 7,
+  "seen_frame_hash": "ae7e4605f36756a42015f13eeb26123f1133a4ef",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 9,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(39_49)_(39_44);bbox(5_5);level(1)]:The sub player moves from (39,49) to (39,44).",
+   "[move]:[orb_normal_left]:[position(14_44)_(14_39);bbox(5_5);level(1)]:The main player moves from (14,44) to (14,39)."
+  ],
+  "predicted_action_log": "Observation: Both tokens advanced one block up again — left token now rows 39–43/cols 14–18, right token rows 44–48/cols 39–43 — so Up is still being accepted, and the corner counters remain at 3, supporting the theory they aren't a simple move budget. Critically, the cell block directly above the right token (rows 39–43, cols 39–43) is solid 12 wall, so another Up may only move the left token or be rejected entirely. Both tokens do have open 5-lanes horizontally: mirrored Left sends them to cols 9–13 / 44–48, mirrored Right to cols 19–23 / 34–38. Since the goal markers are the 0-triples at row 0/cols 61–63 and row 63/cols 0–2, the right token needs to escape rightward past the wall, so I'll take Left (which pushes it toward cols 44–48 and the open upper-right region) rather than stall on Up.",
+  "raw_response": "Observation: Both tokens advanced one block up again — left token now rows 39–43/cols 14–18, right token rows 44–48/cols 39–43 — so Up is still being accepted, and the corner counters remain at 3, supporting the theory they aren't a simple move budget. Critically, the cell block directly above the right token (rows 39–43, cols 39–43) is solid 12 wall, so another Up may only move the left token or be rejected entirely. Both tokens do have open 5-lanes horizontally: mirrored Left sends them to cols 9–13 / 44–48, mirrored Right to cols 19–23 / 34–38. Since the goal markers are the 0-triples at row 0/cols 61–63 and row 63/cols 0–2, the right token needs to escape rightward past the wall, so I'll take Left (which pushes it toward cols 44–48 and the open upper-right region) rather than stall on Up.",
+  "seen_frame_idx": 8,
+  "seen_frame_hash": "ff3fdab9a800644ab981b8388f799c3f4bead02c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 10,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(39_44)_(44_44);bbox(5_5);level(1)]:The sub player moves from (39,44) to (44,44).",
+   "[move]:[orb_normal_left]:[position(14_39)_(9_39);bbox(5_5);level(1)]:The main player moves from (14,39) to (9,39).",
+   "[change]:[steps]:[count(144)_(141);level(1)]:The black step bar at the top shrinks from the right (61→60 px).",
+   "[change]:[steps]:[count(144)_(141);level(1)]:The black step bar at the bottom shrinks from the left (61→60 px)."
+  ],
+  "predicted_action_log": "Observation: Left confirms mirrored horizontal control — the left token slid left to cols 9–13 (rows 39–43) while the right token slid right to cols 44–48 (rows 44–48) — whereas Up moved both tokens upward in the same direction. Notably the corner bars grew from 3 to 4 cells this turn (row 0 cols 60–63, row 63 cols 0–3), and they only grew on the horizontal move, suggesting horizontal moves are what accumulate that counter (progress or penalty, still unclear). The vertical-shared/horizontal-mirrored scheme means I can't send one token down-left and the other up-right simultaneously, so the corner 0-bars are probably meters rather than goals. Next I'll probe with Right to see if the bars shrink back to 3 (penalty meter) or keep growing to 5.",
+  "raw_response": "Observation: Left confirms mirrored horizontal control — the left token slid left to cols 9–13 (rows 39–43) while the right token slid right to cols 44–48 (rows 44–48) — whereas Up moved both tokens upward in the same direction. Notably the corner bars grew from 3 to 4 cells this turn (row 0 cols 60–63, row 63 cols 0–3), and they only grew on the horizontal move, suggesting horizontal moves are what accumulate that counter (progress or penalty, still unclear). The vertical-shared/horizontal-mirrored scheme means I can't send one token down-left and the other up-right simultaneously, so the corner 0-bars are probably meters rather than goals. Next I'll probe with Right to see if the bars shrink back to 3 (penalty meter) or keep growing to 5.",
+  "seen_frame_idx": 9,
+  "seen_frame_hash": "64e57a919a2044b10c8eb859e38d289f6930e54b",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 11,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(44_44)_(39_44);bbox(5_5);level(1)]:The sub player moves from (44,44) to (39,44).",
+   "[move]:[orb_normal_left]:[position(9_39)_(14_39);bbox(5_5);level(1)]:The main player moves from (9,39) to (14,39)."
+  ],
+  "predicted_action_log": "Observation: Right exactly undid the previous Left — left token returned to cols 14–18 (rows 39–43) and right token to cols 39–43 (rows 44–48) — confirming horizontal input is mirrored (Left = left token west / right token east) while vertical input is shared (both move the same way). Importantly the corner 0-bars stayed at 4 rather than shrinking, so they appear to be a monotonic move/step counter, not a reversible resource, which means wasted probing moves are costly. The mirrored-horizontal/shared-vertical coupling makes sending one token to the bottom-left 0-corner while the other reaches the top-right 0-corner impossible by simple translation, so those 0-bars are almost certainly meters, and the real objective is likely aligning both 10-tokens onto some matching feature. Since Up has been repeatedly accepted and moves both tokens toward the large open 5-region, I'll continue with Up and watch whether the right token stalls against the 12-wall above it.",
+  "raw_response": "Observation: Right exactly undid the previous Left — left token returned to cols 14–18 (rows 39–43) and right token to cols 39–43 (rows 44–48) — confirming horizontal input is mirrored (Left = left token west / right token east) while vertical input is shared (both move the same way). Importantly the corner 0-bars stayed at 4 rather than shrinking, so they appear to be a monotonic move/step counter, not a reversible resource, which means wasted probing moves are costly. The mirrored-horizontal/shared-vertical coupling makes sending one token to the bottom-left 0-corner while the other reaches the top-right 0-corner impossible by simple translation, so those 0-bars are almost certainly meters, and the real objective is likely aligning both 10-tokens onto some matching feature. Since Up has been repeatedly accepted and moves both tokens toward the large open 5-region, I'll continue with Up and watch whether the right token stalls against the 12-wall above it.",
+  "seen_frame_idx": 10,
+  "seen_frame_hash": "da1f6b40f5952aa9e573a4d46397897881bcc36a",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 12,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(14_39)_(14_34);bbox(5_5);level(1)]:The main player moves from (14,39) to (14,34).",
+   "[change]:[steps]:[count(141)_(139);level(1)]:The black step bar at the top shrinks from the right (60→59 px).",
+   "[change]:[steps]:[count(141)_(139);level(1)]:The black step bar at the bottom shrinks from the left (60→59 px)."
+  ],
+  "predicted_action_log": "Observation: This turn broke the \"shared vertical\" assumption — the left token climbed 5 rows (now rows 34–38, cols 14–18) but the right token did not budge, because row 43 at cols 39–43 is solid 12; it's simply wall-blocked, so vertical is still a shared \"both go up\" command. Confirmed also: the corner 0-bars grew 4→5 on a vertical move, so they tick up on every accepted action regardless of direction — it's a global move counter/limit, meaning I should stop probing and commit to a plan. The left token is now in a narrow 5-wide vertical corridor (cols 14–18) that runs clear up to about row 14, while the right token needs an eastward step (cols 44–48 are open 5) to escape its walled pocket before any further Up can lift it. Since Left would jam the left token against 11 at cols 9–13, Right is the move that frees the right token without stalling the other.",
+  "raw_response": "Observation: This turn broke the \"shared vertical\" assumption — the left token climbed 5 rows (now rows 34–38, cols 14–18) but the right token did not budge, because row 43 at cols 39–43 is solid 12; it's simply wall-blocked, so vertical is still a shared \"both go up\" command. Confirmed also: the corner 0-bars grew 4→5 on a vertical move, so they tick up on every accepted action regardless of direction — it's a global move counter/limit, meaning I should stop probing and commit to a plan. The left token is now in a narrow 5-wide vertical corridor (cols 14–18) that runs clear up to about row 14, while the right token needs an eastward step (cols 44–48 are open 5) to escape its walled pocket before any further Up can lift it. Since Left would jam the left token against 11 at cols 9–13, Right is the move that frees the right token without stalling the other.",
+  "seen_frame_idx": 11,
+  "seen_frame_hash": "25583247125e0ae86d2bc316d1bbd4ec15ae3112",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 13,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(39_44)_(34_44);bbox(5_5);level(1)]:The sub player moves from (39,44) to (34,44)."
+  ],
+  "predicted_action_log": "Observation: Right actually moved the *right* token west (cols 39–43 → 34–38) while the left token stayed put (col 19 is 11 wall), confirming mirrored horizontal control — and notably the corner 0-bars did NOT tick this time (still 5), so they aren't a per-action counter; they likely track progress/goal state and only advanced when the left token climbed. That suggests upward progress is what's being scored, and the two halves are separate mirrored mazes each with its own 10-token. Right now the left token (rows 34–38, cols 14–18) has clear 5-space directly above at rows 29–33, while the right token is capped by 12 at rows 39–43, so Up should again advance only the left one — still worth it since vertical gains seem to be what increments the bars.",
+  "raw_response": "Observation: Right actually moved the *right* token west (cols 39–43 → 34–38) while the left token stayed put (col 19 is 11 wall), confirming mirrored horizontal control — and notably the corner 0-bars did NOT tick this time (still 5), so they aren't a per-action counter; they likely track progress/goal state and only advanced when the left token climbed. That suggests upward progress is what's being scored, and the two halves are separate mirrored mazes each with its own 10-token. Right now the left token (rows 34–38, cols 14–18) has clear 5-space directly above at rows 29–33, while the right token is capped by 12 at rows 39–43, so Up should again advance only the left one — still worth it since vertical gains seem to be what increments the bars.",
+  "seen_frame_idx": 12,
+  "seen_frame_hash": "a5413becf2e76cc036820cae3aa8922eae191c0b",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 14,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(14_34)_(14_29);bbox(5_5);level(1)]:The main player moves from (14,34) to (14,29).",
+   "[change]:[steps]:[count(139)_(137);level(1)]:The black step bar at the top shrinks from the right (59→58 px).",
+   "[change]:[steps]:[count(139)_(137);level(1)]:The black step bar at the bottom shrinks from the left (59→58 px)."
+  ],
+  "predicted_action_log": "Observation: Up moved the left token another 5 rows (now rows 29–33, cols 14–18) while the right token stayed frozen at rows 43–47, cols 34–38 — and the corner bars ticked 5→6, reinforcing that they advance specifically on upward progress, not on every action. The left token still has clear 5-space above it (rows 24–28, cols 14–18 are open within the wide cols 9–23 chamber), so Up remains productive on that side. The right token is capped by 12 at row 42, cols 34–38, and its only escape is lateral: cols 44–48 are open 5 at row 42, so it eventually needs two Right-side shifts — but since horizontal input mirrors (my \"Right\" moved it left last time), I'd need ACTION3 to push it east. For now Up is the cheap, guaranteed gain.",
+  "raw_response": "Observation: Up moved the left token another 5 rows (now rows 29–33, cols 14–18) while the right token stayed frozen at rows 43–47, cols 34–38 — and the corner bars ticked 5→6, reinforcing that they advance specifically on upward progress, not on every action. The left token still has clear 5-space above it (rows 24–28, cols 14–18 are open within the wide cols 9–23 chamber), so Up remains productive on that side. The right token is capped by 12 at row 42, cols 34–38, and its only escape is lateral: cols 44–48 are open 5 at row 42, so it eventually needs two Right-side shifts — but since horizontal input mirrors (my \"Right\" moved it left last time), I'd need ACTION3 to push it east. For now Up is the cheap, guaranteed gain.",
+  "seen_frame_idx": 13,
+  "seen_frame_hash": "13fd0449aaab192d92034891134af37a2b5a36f1",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 15,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(14_29)_(14_24);bbox(5_5);level(1)]:The main player moves from (14,29) to (14,24)."
+  ],
+  "predicted_action_log": "Observation: Left token advanced again to rows 24–28, cols 14–18, but the corner bars stayed at 6 zeros this time, so they aren't a simple per-up-move counter — possibly they only tick when the *right* token or some other condition changes, meaning my model of the scoring is still unreliable. The left token has open 5-space above at rows 19–23 and 14–18 (cols 14–18), so two more Ups are free; however at rows 9–13 cols 14–18 turn to 11 wall, so the corridor there only exists for cols 19–48 — I'll need an eastward shift (which maps to ACTION3, given the mirrored controls) once I reach row 14. The right token is still stuck at rows 43–47 cols 34–38 under a 12 ceiling, so it won't follow vertically until it slides toward the col 44–48 opening.",
+  "raw_response": "Observation: Left token advanced again to rows 24–28, cols 14–18, but the corner bars stayed at 6 zeros this time, so they aren't a simple per-up-move counter — possibly they only tick when the *right* token or some other condition changes, meaning my model of the scoring is still unreliable. The left token has open 5-space above at rows 19–23 and 14–18 (cols 14–18), so two more Ups are free; however at rows 9–13 cols 14–18 turn to 11 wall, so the corridor there only exists for cols 19–48 — I'll need an eastward shift (which maps to ACTION3, given the mirrored controls) once I reach row 14. The right token is still stuck at rows 43–47 cols 34–38 under a 12 ceiling, so it won't follow vertically until it slides toward the col 44–48 opening.",
+  "seen_frame_idx": 14,
+  "seen_frame_hash": "2d6719174dff63bcbc178db8d18609d59363209b",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 16,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(14_24)_(14_19);bbox(5_5);level(1)]:The main player moves from (14,24) to (14,19)."
+  ],
+  "predicted_action_log": "Observation: The left token (10s) is now at rows 19–23, cols 14–18, and notably cols 19–23 on those same rows flipped from 11 to 5 — the maze appears to open passages adjacent to the token as it advances, so lateral escape routes appear dynamically. Directly above, rows 14–18 cols 14–18 are open 5, so one more Up is safe; but rows 9–13 cols 14–18 are solid 11, meaning after that step I must move east into the cols 19–48 corridor to keep climbing toward the row-0 goal strip. The right token remains parked at rows 43–47 cols 34–38 and both corner counters held at 6, so vertical progress alone isn't scoring — the win likely requires getting a token into the top 5-row band.",
+  "raw_response": "Observation: The left token (10s) is now at rows 19–23, cols 14–18, and notably cols 19–23 on those same rows flipped from 11 to 5 — the maze appears to open passages adjacent to the token as it advances, so lateral escape routes appear dynamically. Directly above, rows 14–18 cols 14–18 are open 5, so one more Up is safe; but rows 9–13 cols 14–18 are solid 11, meaning after that step I must move east into the cols 19–48 corridor to keep climbing toward the row-0 goal strip. The right token remains parked at rows 43–47 cols 34–38 and both corner counters held at 6, so vertical progress alone isn't scoring — the win likely requires getting a token into the top 5-row band.",
+  "seen_frame_idx": 15,
+  "seen_frame_hash": "b35c70425867eef1802f7fc95a494e55e2b9032c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 17,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(14_19)_(14_14);bbox(5_5);level(1)]:The main player moves from (14,19) to (14,14).",
+   "[change]:[steps]:[count(137)_(134);level(1)]:The black step bar at the top shrinks from the right (58→57 px).",
+   "[change]:[steps]:[count(137)_(134);level(1)]:The black step bar at the bottom shrinks from the left (58→57 px)."
+  ],
+  "predicted_action_log": "Observation: The left token now occupies rows 14–18, cols 14–18, and the corner zero-bars grew to 7 — they clearly tick up once per action (or per successful move), so they're likely a move/turn counter, reinforcing the need to minimize steps. Directly above at rows 9–13, cols 14–18 is solid 11 wall, so another Up is blocked; the open 5 region there spans cols 19–48. Since rows 14–18 are open 5 from col 19 through col 28, one lateral move east puts me under that opening, letting the next Up climb into the wide rows 9–13 corridor that reaches toward the row-0 goal band. I'll try ACTION4 (Right/D) and verify from the next frame whether the token shifts east or if controls are mirrored (in which case ACTION3 is east).",
+  "raw_response": "Observation: The left token now occupies rows 14–18, cols 14–18, and the corner zero-bars grew to 7 — they clearly tick up once per action (or per successful move), so they're likely a move/turn counter, reinforcing the need to minimize steps. Directly above at rows 9–13, cols 14–18 is solid 11 wall, so another Up is blocked; the open 5 region there spans cols 19–48. Since rows 14–18 are open 5 from col 19 through col 28, one lateral move east puts me under that opening, letting the next Up climb into the wide rows 9–13 corridor that reaches toward the row-0 goal band. I'll try ACTION4 (Right/D) and verify from the next frame whether the token shifts east or if controls are mirrored (in which case ACTION3 is east).",
+  "seen_frame_idx": 16,
+  "seen_frame_hash": "7fb0afad570144547426d4e342d1f8eada2e7893",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 18,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(14_14)_(19_14);bbox(5_5);level(1)]:The main player moves from (14,14) to (19,14)."
+  ],
+  "predicted_action_log": "Observation: The Right move worked — the token shifted from cols 14–18 to cols 19–23 (still rows 14–18), and notably the corner zero-bars stayed at 7, so lateral moves seem free while Up moves advance the counter (possibly a progress meter toward the goal, not a penalty). Critically, rows 9–13 at cols 19–23 are now open 5, so the path directly upward is clear for one full token-height step into the wide corridor spanning cols 19–48. Above that, rows 1–8 are solid 11/12 except the row-0 goal strip, so I'll need to find a gap after climbing; for now Up is the obvious move.",
+  "raw_response": "Observation: The Right move worked — the token shifted from cols 14–18 to cols 19–23 (still rows 14–18), and notably the corner zero-bars stayed at 7, so lateral moves seem free while Up moves advance the counter (possibly a progress meter toward the goal, not a penalty). Critically, rows 9–13 at cols 19–23 are now open 5, so the path directly upward is clear for one full token-height step into the wide corridor spanning cols 19–48. Above that, rows 1–8 are solid 11/12 except the row-0 goal strip, so I'll need to find a gap after climbing; for now Up is the obvious move.",
+  "seen_frame_idx": 17,
+  "seen_frame_hash": "d9984096c9617e2f454560e52108860a4a86899f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 19,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(19_14)_(19_9);bbox(5_5);level(1)]:The main player moves from (19,14) to (19,9).",
+   "[change]:[steps]:[count(134)_(132);level(1)]:The black step bar at the top shrinks from the right (57→56 px).",
+   "[change]:[steps]:[count(134)_(132);level(1)]:The black step bar at the bottom shrinks from the left (57→56 px)."
+  ],
+  "predicted_action_log": "Observation: The Up move succeeded — my block shifted from rows 14–18 to rows 9–13, still cols 19–23 — but rows 1–8 are solid 11/12 across every column, so there is no further way up; the top corridor (rows 9–13) only runs laterally from col 19 to col 48. Notably the corner bars grew from 7 to 8 only on this Up move (the Right move left them at 7), so they seem to track vertical moves or wasted progress. The second 10-block at rows 44–48, cols 34–38 never moves, so it's likely the destination, meaning I must work down-right: run right along rows 9–13 toward cols 39–48, drop down through the col 39–48 openings at rows 14–23, then step right to cols 44–48/49–53 to bypass the 12 walls at rows 24–33, and finally come back left along rows 44–48 to the target.",
+  "raw_response": "Observation: The Up move succeeded — my block shifted from rows 14–18 to rows 9–13, still cols 19–23 — but rows 1–8 are solid 11/12 across every column, so there is no further way up; the top corridor (rows 9–13) only runs laterally from col 19 to col 48. Notably the corner bars grew from 7 to 8 only on this Up move (the Right move left them at 7), so they seem to track vertical moves or wasted progress. The second 10-block at rows 44–48, cols 34–38 never moves, so it's likely the destination, meaning I must work down-right: run right along rows 9–13 toward cols 39–48, drop down through the col 39–48 openings at rows 14–23, then step right to cols 44–48/49–53 to bypass the 12 walls at rows 24–33, and finally come back left along rows 44–48 to the target.",
+  "seen_frame_idx": 18,
+  "seen_frame_hash": "a75689161ed533084ffd8327059884c5ef51418b",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 20,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(19_9)_(24_9);bbox(5_5);level(1)]:The main player moves from (19,9) to (24,9)."
+  ],
+  "predicted_action_log": "Observation: Moving right worked again (now rows 9–13, cols 24–28) and the counters stayed at 8, confirming horizontal moves are free while only the Up move incremented them. Mapping the walls, the target 10-block at rows 44–48/cols 34–38 is only reachable from its right side (cols 39–43, rows 44–48), since rows 39–43 at cols 24–43 and rows 44–48 at cols 29–33 are solid. My route must be: continue right along rows 9–13 to cols 44–48 (col 49+ is walled at these rows), drop down to rows 24–28, shift right to cols 49–53 (the only gap through rows 29–38), descend to rows 44–48, then go left twice into the target. Next action: Right.",
+  "raw_response": "Observation: Moving right worked again (now rows 9–13, cols 24–28) and the counters stayed at 8, confirming horizontal moves are free while only the Up move incremented them. Mapping the walls, the target 10-block at rows 44–48/cols 34–38 is only reachable from its right side (cols 39–43, rows 44–48), since rows 39–43 at cols 24–43 and rows 44–48 at cols 29–33 are solid. My route must be: continue right along rows 9–13 to cols 44–48 (col 49+ is walled at these rows), drop down to rows 24–28, shift right to cols 49–53 (the only gap through rows 29–38), descend to rows 44–48, then go left twice into the target. Next action: Right.",
+  "seen_frame_idx": 19,
+  "seen_frame_hash": "ae1e0a30c5d470808917f1e73bd2a5edc3c2d918",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 21,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(24_9)_(29_9);bbox(5_5);level(1)]:The main player moves from (24,9) to (29,9).",
+   "[change]:[steps]:[count(132)_(130);level(1)]:The black step bar at the top shrinks from the right (56→55 px).",
+   "[change]:[steps]:[count(132)_(130);level(1)]:The black step bar at the bottom shrinks from the left (56→55 px)."
+  ],
+  "predicted_action_log": "Observation: I'm now at band rows 9–13, cols 29–33, and the counters grew to 9 (row 0 zeros start at col 55), so every move costs a tick — horizontal moves aren't free after all, meaning I should take the shortest route. Directly below me rows 14–18 at cols 29–33 are wall (11/12), so I can't descend here. Mapping the 5-wide cells, the only vertical channel through rows 29–38 is cols 49–53, so the plan is: three rights along rows 9–13 to cols 44–48, down to rows 14–18, right into cols 49–53, then six downs to rows 44–48, then three lefts into the target at cols 34–38 (~14 moves). Next action: Right.",
+  "raw_response": "Observation: I'm now at band rows 9–13, cols 29–33, and the counters grew to 9 (row 0 zeros start at col 55), so every move costs a tick — horizontal moves aren't free after all, meaning I should take the shortest route. Directly below me rows 14–18 at cols 29–33 are wall (11/12), so I can't descend here. Mapping the 5-wide cells, the only vertical channel through rows 29–38 is cols 49–53, so the plan is: three rights along rows 9–13 to cols 44–48, down to rows 14–18, right into cols 49–53, then six downs to rows 44–48, then three lefts into the target at cols 34–38 (~14 moves). Next action: Right.",
+  "seen_frame_idx": 20,
+  "seen_frame_hash": "f1789081ed296434064a6b580c27dcb46913f18c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 22,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(29_9)_(34_9);bbox(5_5);level(1)]:The main player moves from (29,9) to (34,9)."
+  ],
+  "predicted_action_log": "Observation: The mover (10-block) is now at rows 9–13, cols 34–38, and the counter marks look unchanged from last frame (top zeros still start at col 55), suggesting horizontal steps may be cheap while only certain moves tick the counter. Mapping the 5-wide cell grid, below me rows 14–18 cols 34–38 is open, but rows 19–23 cols 32–38 are wall, so I must step down once then jog right into cols 39–43 to continue descending. Full planned route: Down, Right, Down, Right, Down, Right (into the cols 49–53 vertical channel), four Downs to rows 44–48, then three Lefts into the target at rows 44–48/cols 34–38. Next action: Down.",
+  "raw_response": "Observation: The mover (10-block) is now at rows 9–13, cols 34–38, and the counter marks look unchanged from last frame (top zeros still start at col 55), suggesting horizontal steps may be cheap while only certain moves tick the counter. Mapping the 5-wide cell grid, below me rows 14–18 cols 34–38 is open, but rows 19–23 cols 32–38 are wall, so I must step down once then jog right into cols 39–43 to continue descending. Full planned route: Down, Right, Down, Right, Down, Right (into the cols 49–53 vertical channel), four Downs to rows 44–48, then three Lefts into the target at rows 44–48/cols 34–38. Next action: Down.",
+  "seen_frame_idx": 21,
+  "seen_frame_hash": "dabfc77d3ce8744b691f1ba3cc221565d12f5aa9",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 23,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(34_44)_(34_49);bbox(5_5);level(1)]:The sub player moves from (34,44) to (34,49).",
+   "[move]:[orb_normal_left]:[position(34_9)_(34_14);bbox(5_5);level(1)]:The main player moves from (34,9) to (34,14)."
+  ],
+  "predicted_action_log": "Observation: I successfully descended to rows 14–18, cols 34–38, and the counter markers (top zeros from col 55, bottom zeros cols 0–8) are unchanged, so the counters likely aren't a per-move timer — safe to route around walls. Directly below me rows 19–23 at cols 32–38 is solid 12 wall, so I must shift right into cols 39–43 before descending. Confirmed route: Right, Down (rows 19–23), Right (cols 44–48, since rows 24–28 blocks cols 32–43), Down, Right into the cols 49–53 channel, four Downs to rows 44–48, then three Lefts onto the target at cols 34–38. Next action: Right.",
+  "raw_response": "Observation: I successfully descended to rows 14–18, cols 34–38, and the counter markers (top zeros from col 55, bottom zeros cols 0–8) are unchanged, so the counters likely aren't a per-move timer — safe to route around walls. Directly below me rows 19–23 at cols 32–38 is solid 12 wall, so I must shift right into cols 39–43 before descending. Confirmed route: Right, Down (rows 19–23), Right (cols 44–48, since rows 24–28 blocks cols 32–43), Down, Right into the cols 49–53 channel, four Downs to rows 44–48, then three Lefts onto the target at cols 34–38. Next action: Right.",
+  "seen_frame_idx": 22,
+  "seen_frame_hash": "1be111b593ac220efe1181d4f208302eb95af572",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 24,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(34_14)_(39_14);bbox(5_5);level(1)]:The main player moves from (34,14) to (39,14).",
+   "[change]:[steps]:[count(130)_(127);level(1)]:The black step bar at the top shrinks from the right (55→54 px).",
+   "[change]:[steps]:[count(130)_(127);level(1)]:The black step bar at the bottom shrinks from the left (55→54 px)."
+  ],
+  "predicted_action_log": "Observation: I'm now at band rows 14–18, cols 39–43 (cell row 1, col 6), and both counters advanced (top zeros now from col 54, bottom cols 0–9), so moves do tick a limited budget — I need an efficient route. Notably the target 10-block appears to have shifted down one cell (now rows 49–53, cols 34–38), so it may be drifting downward and I should re-verify its row each frame. Mapping walls: below me (rows 24–28) cols 32–43 is solid, and cell rows 29–38 only allow cols 14–18 or 49–53, so the only descent channel on my side is cols 49–53. Plan: Right, Right into cols 49–53, then repeated Downs to the bottom band, then three Lefts onto the target. Next action: Right.",
+  "raw_response": "Observation: I'm now at band rows 14–18, cols 39–43 (cell row 1, col 6), and both counters advanced (top zeros now from col 54, bottom cols 0–9), so moves do tick a limited budget — I need an efficient route. Notably the target 10-block appears to have shifted down one cell (now rows 49–53, cols 34–38), so it may be drifting downward and I should re-verify its row each frame. Mapping walls: below me (rows 24–28) cols 32–43 is solid, and cell rows 29–38 only allow cols 14–18 or 49–53, so the only descent channel on my side is cols 49–53. Plan: Right, Right into cols 49–53, then repeated Downs to the bottom band, then three Lefts onto the target. Next action: Right.",
+  "seen_frame_idx": 23,
+  "seen_frame_hash": "b3023b25adc7adb204d5512aa68fffb02f2d373b",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 25,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(39_14)_(44_14);bbox(5_5);level(1)]:The main player moves from (39,14) to (44,14)."
+  ],
+  "predicted_action_log": "Observation: I'm the 10-block now at rows 14–18, cols 44–48; the target 10 sits at rows 49–53, cols 34–38 (it appears to shift, so I'll re-check each frame). Cell rows 29–38 are solid 12 across cols 32–48, so the only descent shaft on this side is cols 49–53, which is open all the way from rows 19 down through rows 53. Plan: one Right into the cols 49–53 shaft, then seven Downs to rows 49–53, then three Lefts along the open row band (cols 34–48 are clear there) onto the target — about 11 moves. Next action: Right.",
+  "raw_response": "Observation: I'm the 10-block now at rows 14–18, cols 44–48; the target 10 sits at rows 49–53, cols 34–38 (it appears to shift, so I'll re-check each frame). Cell rows 29–38 are solid 12 across cols 32–48, so the only descent shaft on this side is cols 49–53, which is open all the way from rows 19 down through rows 53. Plan: one Right into the cols 49–53 shaft, then seven Downs to rows 49–53, then three Lefts along the open row band (cols 34–48 are clear there) onto the target — about 11 moves. Next action: Right.",
+  "seen_frame_idx": 24,
+  "seen_frame_hash": "86c0440fe4eb51d20f89f26e318de41aa8d9c97a",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 26,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(44_14)_(49_14);bbox(5_5);level(1)]:The main player moves from (44,14) to (49,14).",
+   "[change]:[steps]:[count(127)_(125);level(1)]:The black step bar at the top shrinks from the right (54→53 px).",
+   "[change]:[steps]:[count(127)_(125);level(1)]:The black step bar at the bottom shrinks from the left (54→53 px)."
+  ],
+  "predicted_action_log": "Observation: I'm now in the right-hand shaft at rows 14–18, cols 49–53, exactly aligned above the open descent column. Checking cols 49–53 downward: rows 19–23 open (5), rows 24–28 open, rows 29–38 open (the only gap in that solid 12 band), rows 39–43 open, rows 44–48 open, rows 49–53 open — a clear straight drop of 7 cell-steps to the target's row band. The target 10 block sits at rows 49–53, cols 34–38, and the row band 44–53 is open across cols 34–53, so after descending I only need 3 Lefts. Next action: Down.",
+  "raw_response": "Observation: I'm now in the right-hand shaft at rows 14–18, cols 49–53, exactly aligned above the open descent column. Checking cols 49–53 downward: rows 19–23 open (5), rows 24–28 open, rows 29–38 open (the only gap in that solid 12 band), rows 39–43 open, rows 44–48 open, rows 49–53 open — a clear straight drop of 7 cell-steps to the target's row band. The target 10 block sits at rows 49–53, cols 34–38, and the row band 44–53 is open across cols 34–53, so after descending I only need 3 Lefts. Next action: Down.",
+  "seen_frame_idx": 25,
+  "seen_frame_hash": "5ec79869a190c16b28ed79eee5a2d92d78942b2d",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 27,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(34_49)_(34_54);bbox(5_5);level(1)]:The sub player moves from (34,49) to (34,54).",
+   "[move]:[orb_normal_left]:[position(49_14)_(49_19);bbox(5_5);level(1)]:The main player moves from (49,14) to (49,19)."
+  ],
+  "predicted_action_log": "Observation: I descended one cell to rows 19–23, cols 49–53. The target 10-block has shifted down again — it's now at rows 54–58, cols 34–38 (bottom-most cell row), having moved from rows 49–53 last frame, so it drifts one cell down per turn and will likely stop or wrap at the bottom. My shaft at cols 49–53 remains clear all the way down through rows 24–58, and the row bands at 49–53 and 54–58 are open across cols 34–48, so left travel is unobstructed. I'll keep descending; the target's downward drift means I should aim for the bottom band. Next action: Down.",
+  "raw_response": "Observation: I descended one cell to rows 19–23, cols 49–53. The target 10-block has shifted down again — it's now at rows 54–58, cols 34–38 (bottom-most cell row), having moved from rows 49–53 last frame, so it drifts one cell down per turn and will likely stop or wrap at the bottom. My shaft at cols 49–53 remains clear all the way down through rows 24–58, and the row bands at 49–53 and 54–58 are open across cols 34–48, so left travel is unobstructed. I'll keep descending; the target's downward drift means I should aim for the bottom band. Next action: Down.",
+  "seen_frame_idx": 26,
+  "seen_frame_hash": "bfda41b37bd6778834d8d4c4abf3c39eb33658a8",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 28,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(49_19)_(49_24);bbox(5_5);level(1)]:The main player moves from (49,19) to (49,24).",
+   "[change]:[steps]:[count(125)_(123);level(1)]:The black step bar at the top shrinks from the right (53→52 px).",
+   "[change]:[steps]:[count(125)_(123);level(1)]:The black step bar at the bottom shrinks from the left (53→52 px)."
+  ],
+  "predicted_action_log": "Observation: I now realize the moving 10-block at cols 49–53 is *me* — I'm descending exactly one cell (5 pixel-rows) per Down, currently occupying rows 24–28, cols 49–53. Treating the board as a 5×5-pixel cell grid (cell rows: 9-13, 14-18, ... 54-58; cell cols: 9-13, ... 49-53), I'm at cell (row 3, col 8) and the static 10 target sits at cell (row 9, col 5). My column (col 8) is open straight down through cell rows 4,5,6,7,8, but cell (9,8) is wall (12), so I must turn left in row 7 or 8, where cells C7, C6, C5 are all open, then drop to the target. That's 6 downs + 3 lefts = 9 moves, matching the Manhattan minimum. Next action: Down.",
+  "raw_response": "Observation: I now realize the moving 10-block at cols 49–53 is *me* — I'm descending exactly one cell (5 pixel-rows) per Down, currently occupying rows 24–28, cols 49–53. Treating the board as a 5×5-pixel cell grid (cell rows: 9-13, 14-18, ... 54-58; cell cols: 9-13, ... 49-53), I'm at cell (row 3, col 8) and the static 10 target sits at cell (row 9, col 5). My column (col 8) is open straight down through cell rows 4,5,6,7,8, but cell (9,8) is wall (12), so I must turn left in row 7 or 8, where cells C7, C6, C5 are all open, then drop to the target. That's 6 downs + 3 lefts = 9 moves, matching the Manhattan minimum. Next action: Down.",
+  "seen_frame_idx": 27,
+  "seen_frame_hash": "5fec68bc4a30429c3ea48da409cafa631998a4c4",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 29,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(49_24)_(49_29);bbox(5_5);level(1)]:The main player moves from (49,24) to (49,29)."
+  ],
+  "predicted_action_log": "Observation: I'm now at cell (row 4, col 8) — pixel rows 29–33, cols 49–53 — having moved one cell down as expected. The target 10-block stays fixed at cell (row 9, col 5) (rows 54–58, cols 34–38). My column 8 is clear down through cell rows 5, 6, 7, 8, but cell (9,8) is solid 12 wall, so I must turn left at cell row 8 (rows 49–53), where cols 34–48 are all open 5, then drop one to land on the target. Optimal remaining path: 4× Down, 3× Left, 1× Down = 8 moves. Also noteworthy: the 0-markers on row 0 and row 63 keep shifting each turn, likely a timer, so I shouldn't waste actions. Next action: Down.",
+  "raw_response": "Observation: I'm now at cell (row 4, col 8) — pixel rows 29–33, cols 49–53 — having moved one cell down as expected. The target 10-block stays fixed at cell (row 9, col 5) (rows 54–58, cols 34–38). My column 8 is clear down through cell rows 5, 6, 7, 8, but cell (9,8) is solid 12 wall, so I must turn left at cell row 8 (rows 49–53), where cols 34–48 are all open 5, then drop one to land on the target. Optimal remaining path: 4× Down, 3× Left, 1× Down = 8 moves. Also noteworthy: the 0-markers on row 0 and row 63 keep shifting each turn, likely a timer, so I shouldn't waste actions. Next action: Down.",
+  "seen_frame_idx": 28,
+  "seen_frame_hash": "daaa367fae3cf7fe3a2741d8e8b102bfbb4b4548",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 30,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(49_29)_(49_34);bbox(5_5);level(1)]:The main player moves from (49,29) to (49,34)."
+  ],
+  "predicted_action_log": "Observation: I've advanced to cell (row 5, col 8) — pixel rows 34–38, cols 49–53 — confirming one Down = one 5-pixel cell, and the target 10-block remains fixed at rows 54–58, cols 34–38 (cell row 9, col 5). Column 8 stays open (5s) for cell rows 6, 7, and 8, but rows 54–58 in cols 49–53 are 12 wall, so I cannot go straight down to the target row. Plan: 3 more Downs to cell row 8 (rows 49–53), then 3 Lefts across the open 5-corridor to col 5, then 1 final Down onto the target — 7 moves left. Next action: Down.",
+  "raw_response": "Observation: I've advanced to cell (row 5, col 8) — pixel rows 34–38, cols 49–53 — confirming one Down = one 5-pixel cell, and the target 10-block remains fixed at rows 54–58, cols 34–38 (cell row 9, col 5). Column 8 stays open (5s) for cell rows 6, 7, and 8, but rows 54–58 in cols 49–53 are 12 wall, so I cannot go straight down to the target row. Plan: 3 more Downs to cell row 8 (rows 49–53), then 3 Lefts across the open 5-corridor to col 5, then 1 final Down onto the target — 7 moves left. Next action: Down.",
+  "seen_frame_idx": 29,
+  "seen_frame_hash": "0bafcd3aec8892ac659a9b817470990dd58c9d4f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 31,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(49_34)_(49_39);bbox(5_5);level(1)]:The main player moves from (49,34) to (49,39).",
+   "[change]:[steps]:[count(123)_(120);level(1)]:The black step bar at the top shrinks from the right (52→51 px).",
+   "[change]:[steps]:[count(123)_(120);level(1)]:The black step bar at the bottom shrinks from the left (52→51 px)."
+  ],
+  "predicted_action_log": "Observation: My marker has advanced to cell (row 6, col 8) — pixel rows 39–43, cols 49–53 — one cell per Down as expected, and the target 10-block is unchanged at rows 54–58, cols 34–38 (cell row 9, col 5). Column 8 remains open 5 at cell rows 7 (rows 44–48) and 8 (rows 49–53), but rows 54–58 in cols 49–53 are solid 12, confirming I must shift left before the final descent. Row band 49–53 is open 5 all the way from col 34 to col 53, giving a clean corridor. Remaining optimal route: 2× Down, 3× Left, 1× Down = 6 actions. Next action: Down.",
+  "raw_response": "Observation: My marker has advanced to cell (row 6, col 8) — pixel rows 39–43, cols 49–53 — one cell per Down as expected, and the target 10-block is unchanged at rows 54–58, cols 34–38 (cell row 9, col 5). Column 8 remains open 5 at cell rows 7 (rows 44–48) and 8 (rows 49–53), but rows 54–58 in cols 49–53 are solid 12, confirming I must shift left before the final descent. Row band 49–53 is open 5 all the way from col 34 to col 53, giving a clean corridor. Remaining optimal route: 2× Down, 3× Left, 1× Down = 6 actions. Next action: Down.",
+  "seen_frame_idx": 30,
+  "seen_frame_hash": "85bae61e769a7c7af03ab2b03adfdee3eb5de403",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 32,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(49_39)_(49_44);bbox(5_5);level(1)]:The main player moves from (49,39) to (49,44)."
+  ],
+  "predicted_action_log": "Observation: My marker (the moving 10-block) is now at pixel rows 44–48, cols 49–53 — cell row 7, col 8 — with the goal 10-block still fixed at rows 54–58, cols 34–38 (cell row 9, col 5). The band at rows 49–53 is open 5 continuously from col 34 through col 53, so one more Down lands me in that corridor safely; rows 54–58 at cols 49–53 are solid 12, so descending further here would be blocked. Plan after this Down: 3 Lefts along the corridor to cols 34–38, then a final Down onto the goal — 5 actions remaining. Next action: Down.",
+  "raw_response": "Observation: My marker (the moving 10-block) is now at pixel rows 44–48, cols 49–53 — cell row 7, col 8 — with the goal 10-block still fixed at rows 54–58, cols 34–38 (cell row 9, col 5). The band at rows 49–53 is open 5 continuously from col 34 through col 53, so one more Down lands me in that corridor safely; rows 54–58 at cols 49–53 are solid 12, so descending further here would be blocked. Plan after this Down: 3 Lefts along the corridor to cols 34–38, then a final Down onto the goal — 5 actions remaining. Next action: Down.",
+  "seen_frame_idx": 31,
+  "seen_frame_hash": "fbdeae78c5b59fdd67e8b189e3e196d9919d1eb5",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 33,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(49_44)_(49_49);bbox(5_5);level(1)]:The main player moves from (49,44) to (49,49).",
+   "[change]:[steps]:[count(120)_(118);level(1)]:The black step bar at the top shrinks from the right (51→50 px).",
+   "[change]:[steps]:[count(120)_(118);level(1)]:The black step bar at the bottom shrinks from the left (51→50 px)."
+  ],
+  "predicted_action_log": "Observation: My marker is now at rows 49–53, cols 49–53 (cell row 8, col 8), sitting in the open corridor. That band (rows 49–53) is clear 5 from col 34 to col 48, so leftward movement is unobstructed for three 5-column steps: 49→44→39→34. The goal 10-block remains at rows 54–58, cols 34–38, directly below the corridor's left end. Note the top-row 0 counter grew by one cell (now starting col 50) and the bottom-row 0 run also extended — likely a move/step counter, reinforcing the need for minimal actions. Plan: 3× Left, then 1× Down to finish. Next action: Left.",
+  "raw_response": "Observation: My marker is now at rows 49–53, cols 49–53 (cell row 8, col 8), sitting in the open corridor. That band (rows 49–53) is clear 5 from col 34 to col 48, so leftward movement is unobstructed for three 5-column steps: 49→44→39→34. The goal 10-block remains at rows 54–58, cols 34–38, directly below the corridor's left end. Note the top-row 0 counter grew by one cell (now starting col 50) and the bottom-row 0 run also extended — likely a move/step counter, reinforcing the need for minimal actions. Plan: 3× Left, then 1× Down to finish. Next action: Left.",
+  "seen_frame_idx": 32,
+  "seen_frame_hash": "08a82e23056e58271ea91f85a99b42f030cd2281",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 34,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(34_54)_(39_54);bbox(5_5);level(1)]:The sub player moves from (34,54) to (39,54).",
+   "[move]:[orb_normal_left]:[position(49_49)_(44_49);bbox(5_5);level(1)]:The main player moves from (49,49) to (44,49)."
+  ],
+  "predicted_action_log": "Key insight: the second 10-block is a mirror — when I move horizontally it moves the opposite direction (my Left earlier shifted it right from cols 34–38 to 39–43), while my vertical moves leave it stationary. That parity means we swap past each other and never align unless one of us is wall-blocked. I'm at rows 49–53, cols 44–48; the mirror is at rows 54–58, cols 39–43. Plan: Down into rows 54–58 cols 44–48 (open 5), where my right side is solid 12 wall but the mirror's left (cols 34–38) is open — then Right leaves me blocked while it slides left to 34–38, fixing the parity, and a final Left brings us both to cols 39–43 for the meet. Next action: Down.",
+  "raw_response": "Key insight: the second 10-block is a mirror — when I move horizontally it moves the opposite direction (my Left earlier shifted it right from cols 34–38 to 39–43), while my vertical moves leave it stationary. That parity means we swap past each other and never align unless one of us is wall-blocked. I'm at rows 49–53, cols 44–48; the mirror is at rows 54–58, cols 39–43. Plan: Down into rows 54–58 cols 44–48 (open 5), where my right side is solid 12 wall but the mirror's left (cols 34–38) is open — then Right leaves me blocked while it slides left to 34–38, fixing the parity, and a final Left brings us both to cols 39–43 for the meet. Next action: Down.",
+  "seen_frame_idx": 33,
+  "seen_frame_hash": "9733d881c01c08b747427762c8045895585aaebe",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 35,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(44_49)_(44_54);bbox(5_5);level(1)]:The main player moves from (44,49) to (44,54).",
+   "[change]:[steps]:[count(118)_(116);level(1)]:The black step bar at the top shrinks from the right (50→49 px).",
+   "[change]:[steps]:[count(118)_(116);level(1)]:The black step bar at the bottom shrinks from the left (50→49 px)."
+  ],
+  "predicted_action_log": "Both 10-blocks now occupy rows 54–58: mine at cols 44–48 and the mirror at cols 39–43, forming one contiguous 10-wide slab — so my Down moved both blocks the same vertical direction and they've become adjacent rather than swapped. Score is still 0 and state NOT_FINISHED, so contact alone didn't register the win; the pair may need a confirmation input or need to be pushed onto a specific target. Counters on row 0 (0s now start at col 49) and row 63 (0s extend to col 14) both ticked again, confirming each action costs a step. Next I'll try ACTION5 to commit/confirm the joined blocks before spending more movement.",
+  "raw_response": "Both 10-blocks now occupy rows 54–58: mine at cols 44–48 and the mirror at cols 39–43, forming one contiguous 10-wide slab — so my Down moved both blocks the same vertical direction and they've become adjacent rather than swapped. Score is still 0 and state NOT_FINISHED, so contact alone didn't register the win; the pair may need a confirmation input or need to be pushed onto a specific target. Counters on row 0 (0s now start at col 49) and row 63 (0s extend to col 14) both ticked again, confirming each action costs a step. Next I'll try ACTION5 to commit/confirm the joined blocks before spending more movement.",
+  "seen_frame_idx": 34,
+  "seen_frame_hash": "6cd3711ab96095ef1a6be1ea6d9780f8dfc2d69f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 36,
+  "action_id": 3,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was a pure no-op — the grid and both step counters (row 0 zeros still start at col 49, row 63 zeros still end at col 14) are byte-identical, so only the four directional moves advance the game and merging alone doesn't score. The two 10-blocks now read as one solid 10-wide slab at rows 54–58, cols 39–48, pinned against the 12 wall at col 49 with open 5 floor to its left. Since contact didn't win, the objective is probably to carry the joined pair to a specific destination, likely the gap in the central 11/12 divider around cols 29–33. Next I'll press Left and watch whether the slab translates as a single unit (confirming a true merge) or splits back into mirrored halves.",
+  "raw_response": "ACTION5 was a pure no-op — the grid and both step counters (row 0 zeros still start at col 49, row 63 zeros still end at col 14) are byte-identical, so only the four directional moves advance the game and merging alone doesn't score. The two 10-blocks now read as one solid 10-wide slab at rows 54–58, cols 39–48, pinned against the 12 wall at col 49 with open 5 floor to its left. Since contact didn't win, the objective is probably to carry the joined pair to a specific destination, likely the gap in the central 11/12 divider around cols 29–33. Next I'll press Left and watch whether the slab translates as a single unit (confirming a true merge) or splits back into mirrored halves.",
+  "seen_frame_idx": 35,
+  "seen_frame_hash": "6cd3711ab96095ef1a6be1ea6d9780f8dfc2d69f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 37,
+  "action_id": 0,
+  "actual_action_log": [
+   "[move]:[orb_normal_left]:[position(44_54)_(39_54);bbox(5_5);level(1)]:The main player moves from (44,54) to (39,54).",
+   "[win]:[game]:[level(1)]:The two players end up overlapping at the same position, appearing as one, and the level is cleared.",
+   "[overlap]:[orb_normal_left]:[ssub(orb-normal-right);position(39_54);bbox(5_5);level(1)]:The main player overlaps the sub player at (39,54).",
+   "[level_transition]:[game]:[level(1)_(2)]:Transition to level 2 (board reconstructed).",
+   "[level_transition]:[bar]:[count(49)_(64);position(0_0);level(2)]:During the level transition, the bar-like strip at the top edge of the screen fully recovers (remaining 49→64).",
+   "[level_transition]:[bar]:[count(49)_(64);position(0_63);level(2)]:During the level transition, the bar-like strip at the bottom edge of the screen fully recovers (remaining 49→64)."
+  ],
+  "predicted_action_log": "Score is now 1 — the merge worked, confirming the objective: bring the two mirror-image 10-blocks into contact so they fuse (directional moves mirror horizontally, so Left pulls the left block left and the right block right, and vertical moves are identical for both). New level: walls are 6 (left field, cols 0–5 and 30–31) and 15 (right field, cols 32–33 and 58–63), with the two 4×4 10-blocks at rows 10–13, cols 22–25 and cols 38–41 (exact mirrors about col 31.5). The central divider blocks rows 1–46, but rows 47–54 are fully open from col 6 to col 57, so that's the only band where the pair can meet. Descent must route around 6-walls: cols 6–13 is the open chute for rows 19–26, then the wide open band rows 27–38, then the only gap through the 8-dither field at rows 39–42 is the clean 4-wide lane at cols 18–21 (mirror lane cols 42–45). So I should first shift left toward cols 6–13, drop down, then re-align to cols 18–21 before descending to the open center band.",
+  "raw_response": "Score is now 1 — the merge worked, confirming the objective: bring the two mirror-image 10-blocks into contact so they fuse (directional moves mirror horizontally, so Left pulls the left block left and the right block right, and vertical moves are identical for both). New level: walls are 6 (left field, cols 0–5 and 30–31) and 15 (right field, cols 32–33 and 58–63), with the two 4×4 10-blocks at rows 10–13, cols 22–25 and cols 38–41 (exact mirrors about col 31.5). The central divider blocks rows 1–46, but rows 47–54 are fully open from col 6 to col 57, so that's the only band where the pair can meet. Descent must route around 6-walls: cols 6–13 is the open chute for rows 19–26, then the wide open band rows 27–38, then the only gap through the 8-dither field at rows 39–42 is the clean 4-wide lane at cols 18–21 (mirror lane cols 42–45). So I should first shift left toward cols 6–13, drop down, then re-align to cols 18–21 before descending to the open center band.",
+  "seen_frame_idx": 36,
+  "seen_frame_hash": "65463ebccf4bc483db5711e9d484e3eec68626d9",
+  "level": 2,
+  "is_transition_step": true
+ },
+ {
+  "step": 38,
+  "action_id": 3,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 is confirmed inert (identical grid, no score change), so I should never spend it again — only ACTION1–4 matter. Reading this level: walls are 6/15, the two 4×4 10-blocks sit at rows 10–13 cols 22–25 (left field, playable cols 6–29) and rows 10–13 cols 38–41 (right field, cols 34–57), which are exact mirrors about col 31.5, so horizontal input is mirrored and vertical is parallel. Row 18–21 seals each field except a chute at cols 6–13 on the left (mirror: cols 50–57 on the right), so a Left move — which slides the left block toward col 6 and the right block toward col 57 — puts both into their chutes simultaneously and is mirror-consistent. Below that, rows 43–54 are wide open and, critically, rows 47–54 have no divider at all (cols 6–57 are continuous 5), so that band is the only place the pair can actually touch and merge. The unresolved risk is the 8-checkerboard bands at rows 39–42 and 55–58: their clear lanes (left cols 18–21 vs right cols 34–37) are NOT mirror images, so either the 8s are passable texture or I'll need to test that band carefully rather than assume a symmetric gap exists.",
+  "raw_response": "ACTION5 is confirmed inert (identical grid, no score change), so I should never spend it again — only ACTION1–4 matter. Reading this level: walls are 6/15, the two 4×4 10-blocks sit at rows 10–13 cols 22–25 (left field, playable cols 6–29) and rows 10–13 cols 38–41 (right field, cols 34–57), which are exact mirrors about col 31.5, so horizontal input is mirrored and vertical is parallel. Row 18–21 seals each field except a chute at cols 6–13 on the left (mirror: cols 50–57 on the right), so a Left move — which slides the left block toward col 6 and the right block toward col 57 — puts both into their chutes simultaneously and is mirror-consistent. Below that, rows 43–54 are wide open and, critically, rows 47–54 have no divider at all (cols 6–57 are continuous 5), so that band is the only place the pair can actually touch and merge. The unresolved risk is the 8-checkerboard bands at rows 39–42 and 55–58: their clear lanes (left cols 18–21 vs right cols 34–37) are NOT mirror images, so either the 8s are passable texture or I'll need to test that band carefully rather than assume a symmetric gap exists.",
+  "seen_frame_idx": 37,
+  "seen_frame_hash": "86fffcd86cb0d24e6fb980758b804019dd925163",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 39,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(38_10)_(42_10);bbox(4_4);level(2)]:The sub player moves from (38,10) to (42,10).",
+   "[move]:[orb_normal_left]:[position(22_10)_(18_10);bbox(4_4);level(2)]:The main player moves from (22,10) to (18,10).",
+   "[change]:[steps]:[count(150)_(148);level(2)]:The black step bar at the top shrinks from the right (64→63 px).",
+   "[change]:[steps]:[count(150)_(148);level(2)]:The black step bar at the bottom shrinks from the left (64→63 px)."
+  ],
+  "predicted_action_log": "The blocks each moved exactly 4 columns (one block-width) per input: left block 22–25 → 18–21, right block 38–41 → 42–45, confirming mirrored horizontal motion — so ACTION3 diverges them and ACTION4 converges them. Two more ACTION3 would put the left block at cols 10–13 and the right at 50–57's lane, which is exactly the mirrored gap in the row 18–25 wall (left open at cols 6–13, right open at cols 50–57), so Left is the correct way to enter the descent chutes. Below that, rows 26–38 are wide open in both fields. The worry remains the 8-checkerboard at rows 39–42: the left clear lane is cols 18–21 but the right clear lane is cols 34–37, which are NOT mirror images (mirror of 18–21 would be 42–45), so either the 8s are passable texture or only one block can thread that band — I should probe with a Down move once positioned to learn whether 8 blocks movement. Also noting the small 0 markers flipped to opposite corners (row0/col63 and row63/col0), which may be tracking my last move direction.",
+  "raw_response": "The blocks each moved exactly 4 columns (one block-width) per input: left block 22–25 → 18–21, right block 38–41 → 42–45, confirming mirrored horizontal motion — so ACTION3 diverges them and ACTION4 converges them. Two more ACTION3 would put the left block at cols 10–13 and the right at 50–57's lane, which is exactly the mirrored gap in the row 18–25 wall (left open at cols 6–13, right open at cols 50–57), so Left is the correct way to enter the descent chutes. Below that, rows 26–38 are wide open in both fields. The worry remains the 8-checkerboard at rows 39–42: the left clear lane is cols 18–21 but the right clear lane is cols 34–37, which are NOT mirror images (mirror of 18–21 would be 42–45), so either the 8s are passable texture or only one block can thread that band — I should probe with a Down move once positioned to learn whether 8 blocks movement. Also noting the small 0 markers flipped to opposite corners (row0/col63 and row63/col0), which may be tracking my last move direction.",
+  "seen_frame_idx": 38,
+  "seen_frame_hash": "f094afc9ba8379c5e8d1286d9392d44c5b3f8dcd",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 40,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(42_10)_(46_10);bbox(4_4);level(2)]:The sub player moves from (42,10) to (46,10).",
+   "[move]:[orb_normal_left]:[position(18_10)_(14_10);bbox(4_4);level(2)]:The main player moves from (18,10) to (14,10)."
+  ],
+  "predicted_action_log": "Both blocks advanced another 4 columns in mirror: left now cols 14–17, right cols 46–49 (exact mirror about 31.5). One more ACTION3 puts left at cols 10–13 and right at cols 50–53, which lands each squarely inside its respective chute in the row 18–25 wall (left opening cols 6–13, right opening cols 50–57). After that, ACTION2 (Down) should be safe since rows 18–25 are clear in those two lanes, and rows 26–38 below are wide open. The remaining unknown is whether the 8-checkerboard bands at rows 39–42 block or merely decorate; I'll learn that on the descent, and if 8s are solid the left block's only gap is cols 18–21 while the right's is cols 34–37, which would force asymmetric re-alignment before crossing into the open rows 43–54 merge zone.",
+  "raw_response": "Both blocks advanced another 4 columns in mirror: left now cols 14–17, right cols 46–49 (exact mirror about 31.5). One more ACTION3 puts left at cols 10–13 and right at cols 50–53, which lands each squarely inside its respective chute in the row 18–25 wall (left opening cols 6–13, right opening cols 50–57). After that, ACTION2 (Down) should be safe since rows 18–25 are clear in those two lanes, and rows 26–38 below are wide open. The remaining unknown is whether the 8-checkerboard bands at rows 39–42 block or merely decorate; I'll learn that on the descent, and if 8s are solid the left block's only gap is cols 18–21 while the right's is cols 34–37, which would force asymmetric re-alignment before crossing into the open rows 43–54 merge zone.",
+  "seen_frame_idx": 39,
+  "seen_frame_hash": "d68fe86864c97863999ea578d94c1ad7c09a5826",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 41,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(46_10)_(50_10);bbox(4_4);level(2)]:The sub player moves from (46,10) to (50,10).",
+   "[move]:[orb_normal_left]:[position(14_10)_(10_10);bbox(4_4);level(2)]:The main player moves from (14,10) to (10,10).",
+   "[change]:[steps]:[count(148)_(146);level(2)]:The black step bar at the top shrinks from the right (63→62 px).",
+   "[change]:[steps]:[count(148)_(146);level(2)]:The black step bar at the bottom shrinks from the left (63→62 px)."
+  ],
+  "predicted_action_log": "Both blocks are now aligned with their chutes: left occupies cols 10–13 (inside the left wall opening cols 6–13) and right occupies cols 50–53 (inside the right opening cols 50–57), still perfect mirrors about 31.5. This is the moment to switch to vertical motion — ACTION2 should push both down through the wall band at rows 18–25 without collision. Also noteworthy: the 0 markers have expanded from one cell to two (row0 cols 62–63, row63 cols 0–1), suggesting they're a step/progress counter tracking my left-moves rather than a direction indicator. After descending I must watch how the 8-checkerboard rows 39–42 interact, since the left field's gap there is cols 18–21 while the right field's is cols 34–37 — non-mirrored, so a pure mirror strategy may break there.",
+  "raw_response": "Both blocks are now aligned with their chutes: left occupies cols 10–13 (inside the left wall opening cols 6–13) and right occupies cols 50–53 (inside the right opening cols 50–57), still perfect mirrors about 31.5. This is the moment to switch to vertical motion — ACTION2 should push both down through the wall band at rows 18–25 without collision. Also noteworthy: the 0 markers have expanded from one cell to two (row0 cols 62–63, row63 cols 0–1), suggesting they're a step/progress counter tracking my left-moves rather than a direction indicator. After descending I must watch how the 8-checkerboard rows 39–42 interact, since the left field's gap there is cols 18–21 while the right field's is cols 34–37 — non-mirrored, so a pure mirror strategy may break there.",
+  "seen_frame_idx": 40,
+  "seen_frame_hash": "8fdfb0c91946a2cc97b257defa63ccf77f1eb89c",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 42,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(50_10)_(50_14);bbox(4_4);level(2)]:The sub player moves from (50,10) to (50,14).",
+   "[move]:[orb_normal_left]:[position(10_10)_(10_14);bbox(4_4);level(2)]:The main player moves from (10,10) to (10,14)."
+  ],
+  "predicted_action_log": "The down move worked: both blocks advanced 4 rows (10–13 → 14–17) and now sit flush against the wall row 18, each squarely inside its chute (left cols 10–13 within opening 6–13; right cols 50–53 within opening 50–57). Notably the 0 counter at the corners did not grow this turn, so it likely tracks horizontal shifts only, not total moves. The next ACTION2 should carry both blocks into rows 18–21 inside the chutes, which are clear of 6/15 walls; I'll then need two more downs to clear the wall band at row 25 before reassessing the non-mirrored 8-bands at rows 39–42.",
+  "raw_response": "The down move worked: both blocks advanced 4 rows (10–13 → 14–17) and now sit flush against the wall row 18, each squarely inside its chute (left cols 10–13 within opening 6–13; right cols 50–53 within opening 50–57). Notably the 0 counter at the corners did not grow this turn, so it likely tracks horizontal shifts only, not total moves. The next ACTION2 should carry both blocks into rows 18–21 inside the chutes, which are clear of 6/15 walls; I'll then need two more downs to clear the wall band at row 25 before reassessing the non-mirrored 8-bands at rows 39–42.",
+  "seen_frame_idx": 41,
+  "seen_frame_hash": "93bb554ecfebae64876aa760b8e2c54dc9f9cddc",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 43,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(50_14)_(50_18);bbox(4_4);level(2)]:The sub player moves from (50,14) to (50,18).",
+   "[move]:[orb_normal_left]:[position(10_14)_(10_18);bbox(4_4);level(2)]:The main player moves from (10,14) to (10,18).",
+   "[change]:[steps]:[count(146)_(144);level(2)]:The black step bar at the top shrinks from the right (62→61 px).",
+   "[change]:[steps]:[count(146)_(144);level(2)]:The black step bar at the bottom shrinks from the left (62→61 px)."
+  ],
+  "predicted_action_log": "Both blocks slid down into rows 18–21, sitting inside their chute walls (left cols 10–13 flanked by 6s at col 14+, right cols 50–53 flanked by 15s at col 49-). The corner 0 counter ticked up to three cells, so it appears to increment on some but not all moves — possibly counting successful block advances rather than every input. Looking ahead, rows 22–25 keep the left lane open at cols 6–13 and the right lane open at cols 50–57, so another ACTION2 is safe and will clear the wall band entirely, dropping both into the wide-open field at rows 26+. After that the only obstacles are the 8-checkerboard bands at rows 39–42 and 55–58, where the left field's clear gap is cols 18–21 and the right field's is cols 34–37, meaning I'll have to break mirror symmetry or find a lane that works for both.",
+  "raw_response": "Both blocks slid down into rows 18–21, sitting inside their chute walls (left cols 10–13 flanked by 6s at col 14+, right cols 50–53 flanked by 15s at col 49-). The corner 0 counter ticked up to three cells, so it appears to increment on some but not all moves — possibly counting successful block advances rather than every input. Looking ahead, rows 22–25 keep the left lane open at cols 6–13 and the right lane open at cols 50–57, so another ACTION2 is safe and will clear the wall band entirely, dropping both into the wide-open field at rows 26+. After that the only obstacles are the 8-checkerboard bands at rows 39–42 and 55–58, where the left field's clear gap is cols 18–21 and the right field's is cols 34–37, meaning I'll have to break mirror symmetry or find a lane that works for both.",
+  "seen_frame_idx": 42,
+  "seen_frame_hash": "d8324a76e0c59072889dc9bc9c1148e7c5439963",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 44,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(50_18)_(50_22);bbox(4_4);level(2)]:The sub player moves from (50,18) to (50,22).",
+   "[move]:[orb_normal_left]:[position(10_18)_(10_22);bbox(4_4);level(2)]:The main player moves from (10,18) to (10,22)."
+  ],
+  "predicted_action_log": "Both blocks advanced to rows 22–25 (left cols 10–13, right cols 50–53) and the 0 counter stayed at three, reinforcing that it doesn't tick on every move. Rows 26–37 are wide open in both halves, so several more downs are free, but the 8-checkerboard band at rows 39–42 is the real gate: the left half's only clear channel is cols 18–21, while the right half's is cols 34–37. That means the left block needs about +8 columns (two right steps) and the right block needs about −16 columns (four left steps) — an asymmetry that mirrored motion can't satisfy unless one block gets pinned against a wall while the other keeps sliding. I should test a horizontal move now while there's open room to learn whether the two blocks move mirrored or in the same direction.",
+  "raw_response": "Both blocks advanced to rows 22–25 (left cols 10–13, right cols 50–53) and the 0 counter stayed at three, reinforcing that it doesn't tick on every move. Rows 26–37 are wide open in both halves, so several more downs are free, but the 8-checkerboard band at rows 39–42 is the real gate: the left half's only clear channel is cols 18–21, while the right half's is cols 34–37. That means the left block needs about +8 columns (two right steps) and the right block needs about −16 columns (four left steps) — an asymmetry that mirrored motion can't satisfy unless one block gets pinned against a wall while the other keeps sliding. I should test a horizontal move now while there's open room to learn whether the two blocks move mirrored or in the same direction.",
+  "seen_frame_idx": 43,
+  "seen_frame_hash": "1665f11ca67faafdd008935f416f49320296c0f0",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 45,
+  "action_id": 2,
+  "actual_action_log": [],
+  "predicted_action_log": "The ACTION4 attempt produced an identical grid — nothing moved, and the 0 counter didn't change either. That's informative: the two blocks move mirrored, not in parallel. ACTION4 pushes the left block right (into the 6-wall at cols 14–17 in rows 22–25) and simultaneously pushes the right block left (into the 15-wall at cols 46–49), so both are pinned and the move is a no-op. The mirror also explains the earlier apparent asymmetry: the left block's target gap at cols 18–21 and the right block's at cols 34–37 are exactly mirror images about the center, so a symmetric solution does exist. To reach them, ACTION3 should work — it moves the left block toward cols 6–9 and the right block toward cols 54–57, both of which are open 5-space. But that's the wrong direction for the gaps; instead I should drop down past the wall band first (rows 26+ are fully open) and then slide toward the gaps.",
+  "raw_response": "The ACTION4 attempt produced an identical grid — nothing moved, and the 0 counter didn't change either. That's informative: the two blocks move mirrored, not in parallel. ACTION4 pushes the left block right (into the 6-wall at cols 14–17 in rows 22–25) and simultaneously pushes the right block left (into the 15-wall at cols 46–49), so both are pinned and the move is a no-op. The mirror also explains the earlier apparent asymmetry: the left block's target gap at cols 18–21 and the right block's at cols 34–37 are exactly mirror images about the center, so a symmetric solution does exist. To reach them, ACTION3 should work — it moves the left block toward cols 6–9 and the right block toward cols 54–57, both of which are open 5-space. But that's the wrong direction for the gaps; instead I should drop down past the wall band first (rows 26+ are fully open) and then slide toward the gaps.",
+  "seen_frame_idx": 44,
+  "seen_frame_hash": "1665f11ca67faafdd008935f416f49320296c0f0",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 46,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(50_22)_(50_26);bbox(4_4);level(2)]:The sub player moves from (50,22) to (50,26).",
+   "[move]:[orb_normal_left]:[position(10_22)_(10_26);bbox(4_4);level(2)]:The main player moves from (10,22) to (10,26).",
+   "[change]:[steps]:[count(144)_(141);level(2)]:The black step bar at the top shrinks from the right (61→60 px).",
+   "[change]:[steps]:[count(144)_(141);level(2)]:The black step bar at the bottom shrinks from the left (61→60 px)."
+  ],
+  "predicted_action_log": "Big progress: both blocks dropped 4 rows to rows 26–29 (left at cols 10–13, right at cols 50–53), and the 0 counter grew from 3 to 4 — confirming it only ticks on *successful* moves, so the failed ACTION4 was free. That means the counter is likely a move budget, and I should avoid no-ops but not fear probing.\n\nImportant correction to my earlier reasoning: the two gaps in the rows 38–41 checkerboard are **not** mirror images. The left channel sits at cols 18–21 (offset 12–15 within the left field, cols 6–29), whose mirror would be cols 42–45 — and those are 8-blocked. The right channel is at cols 34–37, the very left edge of the right field, mirroring to cols 26–29 on the left, also 8-blocked. So left needs +8 columns while right needs −16; a purely mirrored coupling can't satisfy both unless a block pins against a wall and the other keeps sliding.\n\nBoth cols 14–17 (left) and 46–49/54–57 (right) are open now, so ACTION4 is both useful (left advances toward its 18–21 channel) and diagnostic: if the right block lands at 46–49 the motion is mirrored, if at 54–57 it's parallel same-direction.",
+  "raw_response": "Big progress: both blocks dropped 4 rows to rows 26–29 (left at cols 10–13, right at cols 50–53), and the 0 counter grew from 3 to 4 — confirming it only ticks on *successful* moves, so the failed ACTION4 was free. That means the counter is likely a move budget, and I should avoid no-ops but not fear probing.\n\nImportant correction to my earlier reasoning: the two gaps in the rows 38–41 checkerboard are **not** mirror images. The left channel sits at cols 18–21 (offset 12–15 within the left field, cols 6–29), whose mirror would be cols 42–45 — and those are 8-blocked. The right channel is at cols 34–37, the very left edge of the right field, mirroring to cols 26–29 on the left, also 8-blocked. So left needs +8 columns while right needs −16; a purely mirrored coupling can't satisfy both unless a block pins against a wall and the other keeps sliding.\n\nBoth cols 14–17 (left) and 46–49/54–57 (right) are open now, so ACTION4 is both useful (left advances toward its 18–21 channel) and diagnostic: if the right block lands at 46–49 the motion is mirrored, if at 54–57 it's parallel same-direction.",
+  "seen_frame_idx": 45,
+  "seen_frame_hash": "798137ed89bd225d17c16332dcac11932e58fe6c",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 47,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(50_26)_(46_26);bbox(4_4);level(2)]:The sub player moves from (50,26) to (46,26).",
+   "[move]:[orb_normal_left]:[position(10_26)_(14_26);bbox(4_4);level(2)]:The main player moves from (10,26) to (14,26)."
+  ],
+  "predicted_action_log": "Confirmed: the coupling is **mirrored** — the left block went 10–13 → 14–17 (right) while the right block went 50–53 → 46–49 (left). Also notable: the 0 counter stayed at 4 despite a successful move, whereas the earlier ACTION2 bumped it 3→4. So the counter isn't a move budget; it more likely tracks vertical progress (depth/row band) or collected objectives — meaning horizontal shuffling is cheap and I shouldn't rush.\n\nOne more ACTION4 puts the left block at 18–21, exactly aligned with its open channel through the rows 38–41 checkerboard, while the right block lands at 42–45 — which is 8-blocked in that band. That sets up the key test of whether a subsequent ACTION2 moves both blocks or only the unblocked one; if only the left descends, the mirror constraint effectively decouples at walls and I can solve each block in turn.",
+  "raw_response": "Confirmed: the coupling is **mirrored** — the left block went 10–13 → 14–17 (right) while the right block went 50–53 → 46–49 (left). Also notable: the 0 counter stayed at 4 despite a successful move, whereas the earlier ACTION2 bumped it 3→4. So the counter isn't a move budget; it more likely tracks vertical progress (depth/row band) or collected objectives — meaning horizontal shuffling is cheap and I shouldn't rush.\n\nOne more ACTION4 puts the left block at 18–21, exactly aligned with its open channel through the rows 38–41 checkerboard, while the right block lands at 42–45 — which is 8-blocked in that band. That sets up the key test of whether a subsequent ACTION2 moves both blocks or only the unblocked one; if only the left descends, the mirror constraint effectively decouples at walls and I can solve each block in turn.",
+  "seen_frame_idx": 46,
+  "seen_frame_hash": "932b09ce41779056c9c1bc78ff5e1830fded10fd",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 48,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(46_26)_(42_26);bbox(4_4);level(2)]:The sub player moves from (46,26) to (42,26).",
+   "[move]:[orb_normal_left]:[position(14_26)_(18_26);bbox(4_4);level(2)]:The main player moves from (14,26) to (18,26).",
+   "[change]:[steps]:[count(141)_(139);level(2)]:The black step bar at the top shrinks from the right (60→59 px).",
+   "[change]:[steps]:[count(141)_(139);level(2)]:The black step bar at the bottom shrinks from the left (60→59 px)."
+  ],
+  "predicted_action_log": "The left block now sits at cols 18–21, perfectly aligned with the open channel through the rows 38–41 checkerboard barrier, and rows 30–37 are clear at those columns (the 8-columns there are 26–29). The mirrored right block landed at cols 42–45, which is 8-blocked in the 38–41 band, so it can descend freely through rows 30–37 but should stall at row 38.\n\nThe counter ticked to 5 on both the top-right and bottom-left readouts, so they're linked and track total successful moves — no urgency, but no waste either. ACTION2 is the clear play: it either sends the left block through its channel (proving channels are the goal) or stalls both, revealing that the blocks descend in lockstep and must both be aligned with openings simultaneously.",
+  "raw_response": "The left block now sits at cols 18–21, perfectly aligned with the open channel through the rows 38–41 checkerboard barrier, and rows 30–37 are clear at those columns (the 8-columns there are 26–29). The mirrored right block landed at cols 42–45, which is 8-blocked in the 38–41 band, so it can descend freely through rows 30–37 but should stall at row 38.\n\nThe counter ticked to 5 on both the top-right and bottom-left readouts, so they're linked and track total successful moves — no urgency, but no waste either. ACTION2 is the clear play: it either sends the left block through its channel (proving channels are the goal) or stalls both, revealing that the blocks descend in lockstep and must both be aligned with openings simultaneously.",
+  "seen_frame_idx": 47,
+  "seen_frame_hash": "bbd2dd02d3530fa538d3213c1e87f8ced96fdd76",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 49,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(42_26)_(42_30);bbox(4_4);level(2)]:The sub player moves from (42,26) to (42,30).",
+   "[move]:[orb_normal_left]:[position(18_26)_(18_30);bbox(4_4);level(2)]:The main player moves from (18,26) to (18,30)."
+  ],
+  "predicted_action_log": "Both blocks descended 4 rows in lockstep (26–29 → 30–33), confirming vertical motion is *not* mirrored — both go down together, while horizontal motion is mirrored. The counter held at 5, so it isn't a simple move tally; it likely only increments on horizontal shifts or on reaching new milestones.\n\nLeft block at cols 18–21 still sits directly over its clear channel through the rows 38–41 checkerboard; right block at cols 42–45 faces 8s in that band. Rows 34–37 are open at both column sets, so ACTION2 is safe and advances both to 34–37, right up against the barrier — that's the frame where I'll learn whether a blocked block halts independently or blocks the pair.",
+  "raw_response": "Both blocks descended 4 rows in lockstep (26–29 → 30–33), confirming vertical motion is *not* mirrored — both go down together, while horizontal motion is mirrored. The counter held at 5, so it isn't a simple move tally; it likely only increments on horizontal shifts or on reaching new milestones.\n\nLeft block at cols 18–21 still sits directly over its clear channel through the rows 38–41 checkerboard; right block at cols 42–45 faces 8s in that band. Rows 34–37 are open at both column sets, so ACTION2 is safe and advances both to 34–37, right up against the barrier — that's the frame where I'll learn whether a blocked block halts independently or blocks the pair.",
+  "seen_frame_idx": 48,
+  "seen_frame_hash": "d535e16702446b030557ff9dbcbcd8b870ccfd46",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 50,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[orb_normal_right]:[position(42_30)_(42_34);bbox(4_4);level(2)]:The sub player moves from (42,30) to (42,34).",
+   "[move]:[orb_normal_left]:[position(18_30)_(18_34);bbox(4_4);level(2)]:The main player moves from (18,30) to (18,34).",
+   "[change]:[steps]:[count(139)_(137);level(2)]:The black step bar at the top shrinks from the right (59→58 px).",
+   "[change]:[steps]:[count(139)_(137);level(2)]:The black step bar at the bottom shrinks from the left (59→58 px)."
+  ],
+  "predicted_action_log": "Blocks advanced 34–37 and the counter ticked 5→6, so it's simply an action counter — every input costs, confirming I should minimize moves. Rows 34–37 are the last clear band before the checkerboard barrier at 38–41.\n\nLeft block (cols 18–21) has a fully clear 4-wide channel through rows 38–41; the right block (cols 42–45) hits 8s at row 38. The next ACTION2 is the decisive test: either the left slips through while the right stalls (independent collision), or the blocked right pins both in place. If they stall together I'll need to shift horizontally so both column sets line up with openings — but note the mirroring means moving left block toward col 18-21's channel drags the right block away from cols 50–57's opening, so a symmetric solution may not exist and the channel at 18–21 may be the only intended path.",
+  "raw_response": "Blocks advanced 34–37 and the counter ticked 5→6, so it's simply an action counter — every input costs, confirming I should minimize moves. Rows 34–37 are the last clear band before the checkerboard barrier at 38–41.\n\nLeft block (cols 18–21) has a fully clear 4-wide channel through rows 38–41; the right block (cols 42–45) hits 8s at row 38. The next ACTION2 is the decisive test: either the left slips through while the right stalls (independent collision), or the blocked right pins both in place. If they stall together I'll need to shift horizontally so both column sets line up with openings — but note the mirroring means moving left block toward col 18-21's channel drags the right block away from cols 50–57's opening, so a symmetric solution may not exist and the channel at 18–21 may be the only intended path.",
+  "seen_frame_idx": 49,
+  "seen_frame_hash": "73e444bc9f900ea35e0ee6a76878eb22ee1967d7",
+  "level": 2,
+  "is_transition_step": false
+ }
+]

@@ -1,0 +1,265 @@
+[
+ {
+  "step": 2,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(15_16)_(21_16);bbox(3_3);level(1)]:The player moves right from (15,16) to (21,16).",
+   "[change]:[steps]:[count(50)_(49);level(1)]:The magenta step bar at the bottom shrinks from the right (64→63 px)."
+  ],
+  "predicted_action_log": "Confirmed: one action moves the avatar one full cell (2 sub-steps of corridor+node), and the maze is a 6×6 node lattice (node rows 16-18/22-24/28-30/34-36/40-42/46-48, node cols 15-17/21-23/27-29/33-35/39-41/45-47) with color-2 segments as open links. I'm now at node (row0,col1); right is walled (cols 24-26 are 5), so I must descend.\n\nMapping the links gives this shortest route from here: D, D, R, U, R, D, D, L, L, D, R, R, D, R, U, R, D (17 moves) — the right side is heavily walled, so the path detours down the left-middle at node row 3/4 before crossing right along row 4/5 to the goal at (5,5). Next action: DOWN.",
+  "raw_response": "Confirmed: one action moves the avatar one full cell (2 sub-steps of corridor+node), and the maze is a 6×6 node lattice (node rows 16-18/22-24/28-30/34-36/40-42/46-48, node cols 15-17/21-23/27-29/33-35/39-41/45-47) with color-2 segments as open links. I'm now at node (row0,col1); right is walled (cols 24-26 are 5), so I must descend.\n\nMapping the links gives this shortest route from here: D, D, R, U, R, D, D, L, L, D, R, R, D, R, U, R, D (17 moves) — the right side is heavily walled, so the path detours down the left-middle at node row 3/4 before crossing right along row 4/5 to the goal at (5,5). Next action: DOWN.",
+  "seen_frame_idx": 1,
+  "seen_frame_hash": "d916e85fd88c2b88adcacbc1becd7cd1484774ed",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 3,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(21_16)_(21_22);bbox(3_3);level(1)]:The player moves down from (21,16) to (21,22).",
+   "[rotate]:[player]:[angle(90)_(180);position(21_17);bbox(3_3);level(1)]:The player at (21,17) turns from facing right to facing down.",
+   "[change]:[steps]:[count(49)_(48);level(1)]:The magenta step bar at the bottom shrinks from the right (63→61 px)."
+  ],
+  "predicted_action_log": "The DOWN action moved me exactly one node (rows 22–24, cols 21–23), confirming one keypress = one lattice node step. I'm now at node (1,1). Checking neighbors: left link (cols 18–20) and right link (cols 24–26) at these rows are both 5 (walls), and the only open corridors are up (where I came from) and down (rows 25–27, cols 21–23 are 2), so DOWN is forced.\n\nAlso noteworthy: the bottom border row is accumulating 0s at the right end (one after move 1, three now), which looks like a move/step counter — another reason to keep the route tight. Next step: DOWN to node (2,1), from which a right corridor at rows 28–30/cols 24–26 opens toward the middle columns.",
+  "raw_response": "The DOWN action moved me exactly one node (rows 22–24, cols 21–23), confirming one keypress = one lattice node step. I'm now at node (1,1). Checking neighbors: left link (cols 18–20) and right link (cols 24–26) at these rows are both 5 (walls), and the only open corridors are up (where I came from) and down (rows 25–27, cols 21–23 are 2), so DOWN is forced.\n\nAlso noteworthy: the bottom border row is accumulating 0s at the right end (one after move 1, three now), which looks like a move/step counter — another reason to keep the route tight. Next step: DOWN to node (2,1), from which a right corridor at rows 28–30/cols 24–26 opens toward the middle columns.",
+  "seen_frame_idx": 2,
+  "seen_frame_hash": "fa4e07393bb05a2d94e59d80e4456f37381d73da",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 6,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(21_22)_(21_28);bbox(3_3);level(1)]:The player moves down from (21,22) to (21,28).",
+   "[rotate]:[player]:[angle(0)_(180);position(21_23);bbox(3_3);level(1)]:The player at (21,23) turns from facing up to facing down.",
+   "[change]:[steps]:[count(46)_(45);level(1)]:The magenta step bar at the bottom shrinks from the right (59→58 px)."
+  ],
+  "predicted_action_log": "I've arrived at node (2,1) — the 9-block now occupies rows 28–30, cols 21–23, with the 4 marker at the bottom of the block, consistent with having just moved down. The bottom bar's zero region grew by one cell (now cols 58–63), which appears to be a move/step counter, so I want to keep the remaining path tight.\n\nChecking this node's links: the cells to the right (rows 28–30, cols 24–26) are color 2 = open corridor, while below (rows 31–33, cols 21–23) are all 5 = wall. So continuing down is impossible here; RIGHT is both legal and exactly the third step of my planned route.\n\nRemaining plan after this: R, U, R, D, D, L, L, D, R, R, D, R, U, R, D — heading toward the 14-colored goal at rows 46–48, cols 45–47, which must be entered from above via node (4,5).\n\nNext action: ACTION4 (RIGHT).",
+  "raw_response": "I've arrived at node (2,1) — the 9-block now occupies rows 28–30, cols 21–23, with the 4 marker at the bottom of the block, consistent with having just moved down. The bottom bar's zero region grew by one cell (now cols 58–63), which appears to be a move/step counter, so I want to keep the remaining path tight.\n\nChecking this node's links: the cells to the right (rows 28–30, cols 24–26) are color 2 = open corridor, while below (rows 31–33, cols 21–23) are all 5 = wall. So continuing down is impossible here; RIGHT is both legal and exactly the third step of my planned route.\n\nRemaining plan after this: R, U, R, D, D, L, L, D, R, R, D, R, U, R, D — heading toward the 14-colored goal at rows 46–48, cols 45–47, which must be entered from above via node (4,5).\n\nNext action: ACTION4 (RIGHT).",
+  "seen_frame_idx": 5,
+  "seen_frame_hash": "de16669b28e74704f40028d0932bae5de890030f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 9,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(27_28)_(27_22);bbox(3_3);level(1)]:The player moves up from (27,28) to (27,22).",
+   "[rotate]:[player]:[angle(90)_(0);position(27_27);bbox(3_3);level(1)]:The player at (27,27) turns from facing right to facing up.",
+   "[change]:[steps]:[count(43)_(42);level(1)]:The magenta step bar at the bottom shrinks from the right (55→54 px)."
+  ],
+  "predicted_action_log": "The UP move succeeded: the player block now occupies rows 22–24, cols 27–29, i.e. node (1,2), with the 4 marker at the top edge confirming the direction. The multi-grid frame shows the block sliding through the vertical corridor at rows 25–27, cols 27–29.\n\nChecking links at (1,2) in the final grid: right (rows 22–24, cols 30–32) = 2 → open to (1,3); left (cols 24–26) = 5 → wall; down back to (2,2) is where I came from. So RIGHT is the correct and only forward move.\n\nVerified continuation from (1,3): down 25–27/33–35 = 2 → (2,3); down 31–33/33–35 = 2 → (3,3); left twice (34–36 cols 30–32 and 24–26 both = 2) → (3,1); down 37–39/21–23 = 2 → (4,1); right twice (40–42 cols 24–26 and 30–32 = 2) → (4,3); down 43–45/33–35 = 2 → (5,3); right 46–48/36–38 = 2 → (5,4); up 43–45/39–41 = 2 → (4,4); right 40–42/42–44 = 2 → (4,5); down 43–45/45–47 = 2 → goal at rows 46–48, cols 45–47. That's 13 moves after this one.\n\nOne caution: the bottom row-63 bar of 0s grew from 9 to 10 cells, so it likely counts actions spent — another reason to avoid wasted bumps like the earlier failed RIGHT.\n\nNext action: ACTION4 (RIGHT).",
+  "raw_response": "The UP move succeeded: the player block now occupies rows 22–24, cols 27–29, i.e. node (1,2), with the 4 marker at the top edge confirming the direction. The multi-grid frame shows the block sliding through the vertical corridor at rows 25–27, cols 27–29.\n\nChecking links at (1,2) in the final grid: right (rows 22–24, cols 30–32) = 2 → open to (1,3); left (cols 24–26) = 5 → wall; down back to (2,2) is where I came from. So RIGHT is the correct and only forward move.\n\nVerified continuation from (1,3): down 25–27/33–35 = 2 → (2,3); down 31–33/33–35 = 2 → (3,3); left twice (34–36 cols 30–32 and 24–26 both = 2) → (3,1); down 37–39/21–23 = 2 → (4,1); right twice (40–42 cols 24–26 and 30–32 = 2) → (4,3); down 43–45/33–35 = 2 → (5,3); right 46–48/36–38 = 2 → (5,4); up 43–45/39–41 = 2 → (4,4); right 40–42/42–44 = 2 → (4,5); down 43–45/45–47 = 2 → goal at rows 46–48, cols 45–47. That's 13 moves after this one.\n\nOne caution: the bottom row-63 bar of 0s grew from 9 to 10 cells, so it likely counts actions spent — another reason to avoid wasted bumps like the earlier failed RIGHT.\n\nNext action: ACTION4 (RIGHT).",
+  "seen_frame_idx": 8,
+  "seen_frame_hash": "c1077414c56a58aaaab867c6b4d4b3daaf73a4de",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 10,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(27_22)_(33_22);bbox(3_3);level(1)]:The player moves right from (27,22) to (33,22).",
+   "[rotate]:[player]:[angle(0)_(90);position(28_22);bbox(3_3);level(1)]:The player at (28,22) turns from facing up to facing right.",
+   "[change]:[steps]:[count(42)_(41);level(1)]:The magenta step bar at the bottom shrinks from the right (54→52 px)."
+  ],
+  "predicted_action_log": "The RIGHT worked: the block slid through the row-22–24 / cols 30–32 link and now sits at node (1,3) = rows 22–24, cols 33–35, with the 4 marker on its right edge. The intermediate grids show the smooth cell-by-cell slide, confirming links are traversed as corridors.\n\nRe-verifying links at (1,3) in the final grid: down (rows 25–27, cols 33–35) = 2 → open to (2,3); right (rows 22–24, cols 36–38) = 2 → open to (1,4); up (rows 19–21, cols 33–35) = 5 → wall; left is where I came from. My planned route uses DOWN here, then DOWN again (rows 31–33, cols 33–35 = 2) to reach (3,3), then two LEFTs to (3,1).\n\nNote the action counter on row 63 keeps growing (now 12 zeros), so each move is being tallied — the earlier wasted bump is already costing me. Sticking to the 13-move verified path: D, D, L, L, D, R, R, D, R, U, R, D.\n\nNext action: ACTION2 (DOWN).",
+  "raw_response": "The RIGHT worked: the block slid through the row-22–24 / cols 30–32 link and now sits at node (1,3) = rows 22–24, cols 33–35, with the 4 marker on its right edge. The intermediate grids show the smooth cell-by-cell slide, confirming links are traversed as corridors.\n\nRe-verifying links at (1,3) in the final grid: down (rows 25–27, cols 33–35) = 2 → open to (2,3); right (rows 22–24, cols 36–38) = 2 → open to (1,4); up (rows 19–21, cols 33–35) = 5 → wall; left is where I came from. My planned route uses DOWN here, then DOWN again (rows 31–33, cols 33–35 = 2) to reach (3,3), then two LEFTs to (3,1).\n\nNote the action counter on row 63 keeps growing (now 12 zeros), so each move is being tallied — the earlier wasted bump is already costing me. Sticking to the 13-move verified path: D, D, L, L, D, R, R, D, R, U, R, D.\n\nNext action: ACTION2 (DOWN).",
+  "seen_frame_idx": 9,
+  "seen_frame_hash": "a8a00835f67a9e9e6e41a2be0bc0bbf76f05de79",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 13,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(33_28)_(33_34);bbox(3_3);level(1)]:The player moves down from (33,28) to (33,34).",
+   "[change]:[steps]:[count(39)_(38);level(1)]:The magenta step bar at the bottom shrinks from the right (50→49 px)."
+  ],
+  "predicted_action_log": "Confirmed: the DOWN worked — the 4 marker is now at rows 34–36, cols 33–35, i.e. node (3,3). My earlier position tracking is back in sync with the grid.\n\nRe-verifying the remaining route link-by-link on this frame: LEFT link (row 34, cols 30–32 = 2) → (3,2); LEFT link (cols 24–26 = 2) → (3,1); DOWN (rows 37–39, cols 21–23 = 2) → (4,1); RIGHT (row 40, cols 24–26 = 2) → (4,2); RIGHT (cols 30–32 = 2) → (4,3); DOWN (rows 43–45, cols 33–35 = 2) → (5,3); RIGHT (row 46, cols 36–38 = 2) → (5,4); UP (rows 43–45, cols 39–41 = 2) → (4,4); RIGHT (row 40, cols 42–44 = 2) → (4,5); DOWN (rows 43–45, cols 45–47 = 2) → goal 14. All ten links check out, so 10 moves remain.\n\nNote the direct DOWN from (3,3) is blocked (rows 37–39, cols 33–35 = 5), which is why the detour left to column c1 is necessary. Next action: LEFT.",
+  "raw_response": "Confirmed: the DOWN worked — the 4 marker is now at rows 34–36, cols 33–35, i.e. node (3,3). My earlier position tracking is back in sync with the grid.\n\nRe-verifying the remaining route link-by-link on this frame: LEFT link (row 34, cols 30–32 = 2) → (3,2); LEFT link (cols 24–26 = 2) → (3,1); DOWN (rows 37–39, cols 21–23 = 2) → (4,1); RIGHT (row 40, cols 24–26 = 2) → (4,2); RIGHT (cols 30–32 = 2) → (4,3); DOWN (rows 43–45, cols 33–35 = 2) → (5,3); RIGHT (row 46, cols 36–38 = 2) → (5,4); UP (rows 43–45, cols 39–41 = 2) → (4,4); RIGHT (row 40, cols 42–44 = 2) → (4,5); DOWN (rows 43–45, cols 45–47 = 2) → goal 14. All ten links check out, so 10 moves remain.\n\nNote the direct DOWN from (3,3) is blocked (rows 37–39, cols 33–35 = 5), which is why the detour left to column c1 is necessary. Next action: LEFT.",
+  "seen_frame_idx": 12,
+  "seen_frame_hash": "3a54bf91c6eaa9ec38cc9650f0fa9b93a97e20e6",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 14,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(33_34)_(27_34);bbox(3_3);level(1)]:The player moves left from (33,34) to (27,34).",
+   "[rotate]:[player]:[angle(180)_(270);position(32_34);bbox(3_3);level(1)]:The player at (32,34) turns from facing down to facing left.",
+   "[change]:[steps]:[count(38)_(37);level(1)]:The magenta step bar at the bottom shrinks from the right (49→47 px)."
+  ],
+  "predicted_action_log": "Progress confirmed: the block slid one node left and now sits at rows 34–36, cols 27–29 = node (3,2), with the 4 marker at row 35, col 27. The multi-grid animation just shows the slide interpolating across cols 33→27.\n\nOne new detail worth noting: the bottom status bar is changing each action — the 0-filled segment on row 63 has grown leftward from col 50 → 49 → 47. That looks like a move/time budget indicator advancing, which reinforces that I should not waste any more actions on blocked directions.\n\nRemaining plan is unchanged and still 9 moves: LEFT to (3,1) via the row-34 link at cols 24–26 (= 2, open), then DOWN (rows 37–39, cols 21–23 = 2), RIGHT, RIGHT, DOWN, RIGHT, UP, RIGHT, DOWN into the 14 goal at rows 46–48, cols 45–47.\n\nNext action: LEFT.",
+  "raw_response": "Progress confirmed: the block slid one node left and now sits at rows 34–36, cols 27–29 = node (3,2), with the 4 marker at row 35, col 27. The multi-grid animation just shows the slide interpolating across cols 33→27.\n\nOne new detail worth noting: the bottom status bar is changing each action — the 0-filled segment on row 63 has grown leftward from col 50 → 49 → 47. That looks like a move/time budget indicator advancing, which reinforces that I should not waste any more actions on blocked directions.\n\nRemaining plan is unchanged and still 9 moves: LEFT to (3,1) via the row-34 link at cols 24–26 (= 2, open), then DOWN (rows 37–39, cols 21–23 = 2), RIGHT, RIGHT, DOWN, RIGHT, UP, RIGHT, DOWN into the 14 goal at rows 46–48, cols 45–47.\n\nNext action: LEFT.",
+  "seen_frame_idx": 13,
+  "seen_frame_hash": "422e47c88950331baba3e998f0ba76ca3cb3a6ad",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 17,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(21_40)_(27_40);bbox(3_3);level(1)]:The player moves right from (21,40) to (27,40).",
+   "[rotate]:[player]:[angle(180)_(90);position(22_40);bbox(3_3);level(1)]:The player at (22,40) turns from facing down to facing right.",
+   "[change]:[steps]:[count(35)_(34);level(1)]:The magenta step bar at the bottom shrinks from the right (45→44 px)."
+  ],
+  "predicted_action_log": "The RIGHT move animated the block sliding from cols 21–23 across to cols 27–29; in the final grid the 9-block with its 4 marker sits at rows 40–42, cols 27–29 = node (4,2). So one RIGHT = one node, as expected.\n\nFrom (4,2), checking the current frame:\n- RIGHT to (4,3): rows 40–42, cols 30–32 = 2 → open\n- Then DOWN to (5,3): rows 43–45, cols 33–35 = 2 → open\n- RIGHT to (5,4): rows 46–48, cols 36–38 = 2 → open\n- UP to (4,4): rows 43–45, cols 39–41 = 2 → open\n- RIGHT to (4,5): rows 40–42, cols 42–44 = 2 → open\n- DOWN to goal: rows 43–45, cols 45–47 = 2, landing on the 14 block at rows 46–48, cols 45–47\n\nThat's 6 moves left: R, D, R, U, R, D. Note row 40–42 at cols 36–38 is 5 (wall), confirming the detour down to row 5 and back up is mandatory rather than a straight run right.\n\nThe bottom status bar's 6s now extend to col 43 (zeros start at col 44), one cell further right than last turn — the timer/resource is still draining steadily, so I'll continue executing the path without any wasted probing moves.\n\nNext action: RIGHT.",
+  "raw_response": "The RIGHT move animated the block sliding from cols 21–23 across to cols 27–29; in the final grid the 9-block with its 4 marker sits at rows 40–42, cols 27–29 = node (4,2). So one RIGHT = one node, as expected.\n\nFrom (4,2), checking the current frame:\n- RIGHT to (4,3): rows 40–42, cols 30–32 = 2 → open\n- Then DOWN to (5,3): rows 43–45, cols 33–35 = 2 → open\n- RIGHT to (5,4): rows 46–48, cols 36–38 = 2 → open\n- UP to (4,4): rows 43–45, cols 39–41 = 2 → open\n- RIGHT to (4,5): rows 40–42, cols 42–44 = 2 → open\n- DOWN to goal: rows 43–45, cols 45–47 = 2, landing on the 14 block at rows 46–48, cols 45–47\n\nThat's 6 moves left: R, D, R, U, R, D. Note row 40–42 at cols 36–38 is 5 (wall), confirming the detour down to row 5 and back up is mandatory rather than a straight run right.\n\nThe bottom status bar's 6s now extend to col 43 (zeros start at col 44), one cell further right than last turn — the timer/resource is still draining steadily, so I'll continue executing the path without any wasted probing moves.\n\nNext action: RIGHT.",
+  "seen_frame_idx": 16,
+  "seen_frame_hash": "59d6993ab0e9d501f5c262792b9a8bac61f50a8c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 20,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(33_46)_(39_46);bbox(3_3);level(1)]:The player moves right from (33,46) to (39,46).",
+   "[rotate]:[player]:[angle(180)_(90);position(34_46);bbox(3_3);level(1)]:The player at (34,46) turns from facing down to facing right.",
+   "[change]:[steps]:[count(32)_(31);level(1)]:The magenta step bar at the bottom shrinks from the right (41→40 px)."
+  ],
+  "predicted_action_log": "The RIGHT move completed: the animation shows the block sliding from cols 33–35 across to cols 39–41, and in the final grid the 9s with the 4 marker sit at rows 46–48, cols 39–41. So I'm now on node (5,4), the row-5 cell directly below the row-4 node at cols 39–41.\n\nChecking the exits from here against my planned U, R, D finish:\n- Rows 43–45, cols 39–41 = 2 → the upward connector is open, leading to node (4,4) at rows 40–42, cols 39–41.\n- Continuing right along row 5 is dead: rows 46–48, cols 42–44 are all 5, confirming the goal cannot be reached along this row.\n- From (4,4), rows 40–42, cols 42–44 = 2 → rightward connector to node (4,5) at cols 45–47.\n- Then rows 43–45, cols 45–47 = 2 → downward connector into the 14-block goal at rows 46–48, cols 45–47.\n\nThe goal tile is unchanged at rows 46–48, cols 45–47, two nodes away diagonally, so the U-R-D detour around the col 42–44 wall is still exactly right, three moves left.\n\nBudget bar: the 6s now extend to col 39 with 0s from col 40, so it shrank by one again — roughly 40 units remain against 3 needed. No pressure, but no reason to waste a step either.\n\nNext action: UP, into node (4,4).",
+  "raw_response": "The RIGHT move completed: the animation shows the block sliding from cols 33–35 across to cols 39–41, and in the final grid the 9s with the 4 marker sit at rows 46–48, cols 39–41. So I'm now on node (5,4), the row-5 cell directly below the row-4 node at cols 39–41.\n\nChecking the exits from here against my planned U, R, D finish:\n- Rows 43–45, cols 39–41 = 2 → the upward connector is open, leading to node (4,4) at rows 40–42, cols 39–41.\n- Continuing right along row 5 is dead: rows 46–48, cols 42–44 are all 5, confirming the goal cannot be reached along this row.\n- From (4,4), rows 40–42, cols 42–44 = 2 → rightward connector to node (4,5) at cols 45–47.\n- Then rows 43–45, cols 45–47 = 2 → downward connector into the 14-block goal at rows 46–48, cols 45–47.\n\nThe goal tile is unchanged at rows 46–48, cols 45–47, two nodes away diagonally, so the U-R-D detour around the col 42–44 wall is still exactly right, three moves left.\n\nBudget bar: the 6s now extend to col 39 with 0s from col 40, so it shrank by one again — roughly 40 units remain against 3 needed. No pressure, but no reason to waste a step either.\n\nNext action: UP, into node (4,4).",
+  "seen_frame_idx": 19,
+  "seen_frame_hash": "4c3a7f214a2f0bdd983e769790d326957147e745",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 23,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(45_40)_(45_46);bbox(3_3);level(1)]:The player moves down from (45,40) to (45,46).",
+   "[rotate]:[player]:[angle(90)_(180);position(45_41);bbox(3_3);level(1)]:The player at (45,41) turns from facing right to facing down.",
+   "[win]:[game]:[level(1)]:The level is cleared.",
+   "[level_transition]:[game]:[level(1)_(2)]:Transition to level 2 (board reconstructed).",
+   "[level_transition]:[steps]:[count(37)_(64);position(0_63);level(2)]:During the level transition, the bar-like strip at the bottom edge of the screen fully recovers (remaining 37→64)."
+  ],
+  "predicted_action_log": "Level 1 is solved (score 1), and Grid 8 shows a fresh maze with a new layout that I've re-parsed from scratch.\n\nNew mapping: node bands are 3 rows/cols wide as before. My block (9s with the 4 marker at row 33, col 13) sits at the node spanning rows 33–35, cols 12–14. The 14 goal is now far away at rows 21–23, cols 48–50.\n\nKey structural read:\n- My node's only exit is UP: row 33 shows 5s from col 15–23, so there's no rightward connector on my row, but rows 30–32, cols 12–14 are 2s — an open vertical connector.\n- The node band at rows 27–29 is a fully connected horizontal corridor: nodes at cols 12–14, 18–20, 24–26, 30–32, 36–38, 42–44, 48–50, with 2-connectors between every pair.\n- The goal at cols 48–50 has an open 2-connector directly beneath it (rows 24–26), joining that corridor's rightmost node.\n\nSo the plan is roughly UP, six RIGHTs along the corridor, then UP into the goal — about 8 moves. One caution: the corridor node at cols 36–38 holds 8s with a 15 at row 28, col 36, unlike the plain 0 nodes. That may be a hazard or a pickup. I checked for a bypass via the lower row (nodes at 24–26, 30–32, 36–38 are linked there), but that detour still re-enters the same 36–38 column band, so there's no avoiding it — I'll watch what it does when I get near rather than spending moves now.\n\nNext action: UP.",
+  "raw_response": "Level 1 is solved (score 1), and Grid 8 shows a fresh maze with a new layout that I've re-parsed from scratch.\n\nNew mapping: node bands are 3 rows/cols wide as before. My block (9s with the 4 marker at row 33, col 13) sits at the node spanning rows 33–35, cols 12–14. The 14 goal is now far away at rows 21–23, cols 48–50.\n\nKey structural read:\n- My node's only exit is UP: row 33 shows 5s from col 15–23, so there's no rightward connector on my row, but rows 30–32, cols 12–14 are 2s — an open vertical connector.\n- The node band at rows 27–29 is a fully connected horizontal corridor: nodes at cols 12–14, 18–20, 24–26, 30–32, 36–38, 42–44, 48–50, with 2-connectors between every pair.\n- The goal at cols 48–50 has an open 2-connector directly beneath it (rows 24–26), joining that corridor's rightmost node.\n\nSo the plan is roughly UP, six RIGHTs along the corridor, then UP into the goal — about 8 moves. One caution: the corridor node at cols 36–38 holds 8s with a 15 at row 28, col 36, unlike the plain 0 nodes. That may be a hazard or a pickup. I checked for a bypass via the lower row (nodes at 24–26, 30–32, 36–38 are linked there), but that detour still re-enters the same 36–38 column band, so there's no avoiding it — I'll watch what it does when I get near rather than spending moves now.\n\nNext action: UP.",
+  "seen_frame_idx": 22,
+  "seen_frame_hash": "69d534ae9f9571134d3dc47083fd3644307b86de",
+  "level": 2,
+  "is_transition_step": true
+ },
+ {
+  "step": 26,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(18_27)_(24_27);bbox(3_3);level(2)]:The player moves right from (18,27) to (24,27).",
+   "[change]:[steps]:[count(48)_(47);level(2)]:The magenta step bar at the bottom shrinks from the right (61→60 px)."
+  ],
+  "predicted_action_log": "I'm now at rows 27-29, cols 24-26 — corridor node 3 of 7, exactly as planned. The animation again confirms one ACTION4 = one 6-column node hop, sliding through cols 19-21, 20-22, 21-23, 22-24, 23-25, settling at 24-26.\n\nOne important new detail: the bottom status bar at row 63 has grown. It was `...6, 0, 0, 0` (three 0s at cols 61-63) and is now `...0, 0, 0, 0` (four 0s at cols 60-63). That's a progress/step counter ticking up with each move, and it's the same 0 glyph as the corridor floor. It's a HUD element, not terrain — worth watching in case it caps out, but nothing actionable yet.\n\nThe 8-block at cols 36-38 with its 15 at row 28 is completely unchanged across all 8 grids, still static. My next hop lands me at 30-32, which puts me directly adjacent to it, and the hop after that would enter it. Since I established that every route to the goal funnels through that single cell — the lower band's rightmost node dead-ends upward into it — there's no way to test it from safety; I have to arrive adjacent and then commit.\n\nThe encouraging read is the structural symmetry: my block is 9s with a 4 marker on its leading edge, and the 8-block is 8s with a 15 marker on its leading edge. Same shape, same marker-on-edge pattern. That strongly suggests 8/15 is an entity of my own class rather than wall — plausibly a pushable block or a keyed door, since walls here are uniformly 5 and connectors uniformly 2. If it's pushable, moving right into it should shove it along the corridor toward cols 42-44.\n\nTaking the safe hop to 30-32 now, which also gets me a final look at the 8 from point-blank range before I commit.\n\nNext action: RIGHT (to cols 30-32).",
+  "raw_response": "I'm now at rows 27-29, cols 24-26 — corridor node 3 of 7, exactly as planned. The animation again confirms one ACTION4 = one 6-column node hop, sliding through cols 19-21, 20-22, 21-23, 22-24, 23-25, settling at 24-26.\n\nOne important new detail: the bottom status bar at row 63 has grown. It was `...6, 0, 0, 0` (three 0s at cols 61-63) and is now `...0, 0, 0, 0` (four 0s at cols 60-63). That's a progress/step counter ticking up with each move, and it's the same 0 glyph as the corridor floor. It's a HUD element, not terrain — worth watching in case it caps out, but nothing actionable yet.\n\nThe 8-block at cols 36-38 with its 15 at row 28 is completely unchanged across all 8 grids, still static. My next hop lands me at 30-32, which puts me directly adjacent to it, and the hop after that would enter it. Since I established that every route to the goal funnels through that single cell — the lower band's rightmost node dead-ends upward into it — there's no way to test it from safety; I have to arrive adjacent and then commit.\n\nThe encouraging read is the structural symmetry: my block is 9s with a 4 marker on its leading edge, and the 8-block is 8s with a 15 marker on its leading edge. Same shape, same marker-on-edge pattern. That strongly suggests 8/15 is an entity of my own class rather than wall — plausibly a pushable block or a keyed door, since walls here are uniformly 5 and connectors uniformly 2. If it's pushable, moving right into it should shove it along the corridor toward cols 42-44.\n\nTaking the safe hop to 30-32 now, which also gets me a final look at the 8 from point-blank range before I commit.\n\nNext action: RIGHT (to cols 30-32).",
+  "seen_frame_idx": 25,
+  "seen_frame_hash": "d20a4f584e3f2d0823186518dd9ce5034b9dccbd",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 30,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(12_33)_(12_27);bbox(3_3);level(2)]:The player moves up from (12,33) to (12,27).",
+   "[change]:[steps]:[count(50)_(49);level(2)]:The magenta step bar at the bottom shrinks from the right (64→63 px)."
+  ],
+  "predicted_action_log": "Confirmed several things. My UP move succeeded: I'm now the 9-block at rows 27-29, cols 12-14 (top-band leftmost node), and the vacated lower-band cell at rows 33-35 cols 12-14 reverted to a plain 0-node. My marker 4 stayed at top-center (row 27, col 13), consistent with it encoding facing direction. The animation was 8 grids, which appears to be the normal baseline for a legal move — worth remembering, since last run's 15-grid frame was clearly abnormal.\n\nCritically, the 8-block did **not** move or change: still rows 27-29, cols 36-38 with its 15 at row 28, col 36. It did not track me, so it's not an active pursuer right now — it's a static obstacle that only woke up last time when I closed on it from the left. Also noting the bottom-right corner cell (63,63) flipped from 6 to 0, likely a move counter or state flag to watch.\n\nMap confirmed: top band nodes at cols 12-14, 18-20, 24-26, 30-32, [8 at 36-38], 42-44, 48-50, with the goal reached by going up from 48-50. Lower band (rows 33-35) has nodes at 24-26, 30-32, 36-38, and vertical connectors at cols 24-26, 30-32, 36-38. Since the lower band dead-ends at 36-38 directly *beneath* the 8, the 8's cell is genuinely the sole chokepoint — but it can be entered from below rather than head-on from the left.\n\nI'll take the flank route: right to 30-32, down to the lower band, right to 36-38, then up into the 8 from underneath. Pushing it upward has empty space at rows 21-23 to receive it, whereas shoving it right onto a connector may be illegal. Two extra actions is cheap insurance against repeating the fatal frontal contact.\n\nNext action: ACTION4 (right) to the node at cols 18-20.",
+  "raw_response": "Confirmed several things. My UP move succeeded: I'm now the 9-block at rows 27-29, cols 12-14 (top-band leftmost node), and the vacated lower-band cell at rows 33-35 cols 12-14 reverted to a plain 0-node. My marker 4 stayed at top-center (row 27, col 13), consistent with it encoding facing direction. The animation was 8 grids, which appears to be the normal baseline for a legal move — worth remembering, since last run's 15-grid frame was clearly abnormal.\n\nCritically, the 8-block did **not** move or change: still rows 27-29, cols 36-38 with its 15 at row 28, col 36. It did not track me, so it's not an active pursuer right now — it's a static obstacle that only woke up last time when I closed on it from the left. Also noting the bottom-right corner cell (63,63) flipped from 6 to 0, likely a move counter or state flag to watch.\n\nMap confirmed: top band nodes at cols 12-14, 18-20, 24-26, 30-32, [8 at 36-38], 42-44, 48-50, with the goal reached by going up from 48-50. Lower band (rows 33-35) has nodes at 24-26, 30-32, 36-38, and vertical connectors at cols 24-26, 30-32, 36-38. Since the lower band dead-ends at 36-38 directly *beneath* the 8, the 8's cell is genuinely the sole chokepoint — but it can be entered from below rather than head-on from the left.\n\nI'll take the flank route: right to 30-32, down to the lower band, right to 36-38, then up into the 8 from underneath. Pushing it upward has empty space at rows 21-23 to receive it, whereas shoving it right onto a connector may be illegal. Two extra actions is cheap insurance against repeating the fatal frontal contact.\n\nNext action: ACTION4 (right) to the node at cols 18-20.",
+  "seen_frame_idx": 29,
+  "seen_frame_hash": "014a761cbc8cd990ef6157fc974b3c579802cdf2",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 31,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(12_27)_(18_27);bbox(3_3);level(2)]:The player moves right from (12,27) to (18,27).",
+   "[rotate]:[player]:[angle(0)_(90);position(13_27);bbox(3_3);level(2)]:The player at (13,27) turns from facing up to facing right.",
+   "[change]:[steps]:[count(49)_(48);level(2)]:The magenta step bar at the bottom shrinks from the right (63→61 px)."
+  ],
+  "predicted_action_log": "Good progress: I'm now at the top-band node rows 27-29, cols 18-20, and the marker 4 moved to row 28, col 20 — the right-center edge, i.e. the direction I just traveled. That confirms the marker is a facing/heading indicator, not a fixed feature of my block. The animation also showed my block sliding through the 2-connector before settling in the node, so connectors are traversable corridors rather than walls.\n\nTwo more useful confirmations. The bottom-right counter went from a single 0 at (63,63) to three 0s at cols 61-63, so it's a move tally that now reads 3 — a cheap way to verify each action registered. And the 8-block at rows 27-29, cols 36-38 is still completely static with its 15 at row 28, col 36, unchanged across all 8 grids. It is not tracking me, so I have time to set up the approach rather than rush it.\n\nSticking with the flank plan. The next node right is cols 24-26, which is one of the three top-band nodes that has a vertical connector dropping to the lower band at rows 30-32. That makes it my staircase down. From there: down to lower 24-26, right to 30-32, right to 36-38, then up into the 8 from directly beneath, where the empty space at rows 21-23 gives the block somewhere to go if this is push mechanics.\n\nNext action: ACTION4 (right) into the node at cols 24-26.",
+  "raw_response": "Good progress: I'm now at the top-band node rows 27-29, cols 18-20, and the marker 4 moved to row 28, col 20 — the right-center edge, i.e. the direction I just traveled. That confirms the marker is a facing/heading indicator, not a fixed feature of my block. The animation also showed my block sliding through the 2-connector before settling in the node, so connectors are traversable corridors rather than walls.\n\nTwo more useful confirmations. The bottom-right counter went from a single 0 at (63,63) to three 0s at cols 61-63, so it's a move tally that now reads 3 — a cheap way to verify each action registered. And the 8-block at rows 27-29, cols 36-38 is still completely static with its 15 at row 28, col 36, unchanged across all 8 grids. It is not tracking me, so I have time to set up the approach rather than rush it.\n\nSticking with the flank plan. The next node right is cols 24-26, which is one of the three top-band nodes that has a vertical connector dropping to the lower band at rows 30-32. That makes it my staircase down. From there: down to lower 24-26, right to 30-32, right to 36-38, then up into the 8 from directly beneath, where the empty space at rows 21-23 gives the block somewhere to go if this is push mechanics.\n\nNext action: ACTION4 (right) into the node at cols 24-26.",
+  "seen_frame_idx": 30,
+  "seen_frame_hash": "e0d262afac413e8a7b9cdab4e407d883c0cc3b50",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 34,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(24_33)_(30_33);bbox(3_3);level(2)]:The player moves right from (24,33) to (30,33).",
+   "[rotate]:[player]:[angle(180)_(90);position(25_33);bbox(3_3);level(2)]:The player at (25,33) turns from facing down to facing right.",
+   "[change]:[steps]:[count(46)_(45);level(2)]:The magenta step bar at the bottom shrinks from the right (59→58 px)."
+  ],
+  "predicted_action_log": "I've advanced one more node right — I'm the 9-block at rows 33-35, cols 30-32, with the 4 marker at row 34, col 32 (right edge), again confirming the marker tracks my last direction. The counter at row 63 now reads six 0s. Notably the Score held at 1 despite gaining a node, so the earlier +1 wasn't a simple per-node reward; it more likely came from the descent itself or from first reaching the lower band. That means I shouldn't expect points from lateral moves and should just optimize for reaching the 14 goal.\n\nThe intervening animation grids are informative: they show my block sliding continuously across the 2-connector (partial 9s straddling cols 27-32), which confirms the 2s are traversable track and each action moves exactly one node.\n\nGeometry for the flank is fully confirmed. Row 34 shows the terminal lower node at cols 36-38 as 0s, one step right of me across the connector at cols 33-35. And rows 30-32, cols 36-38 are a vertical 2-connector running straight up into the 8's cell at rows 27-29. Above the 8, rows 21-23 at cols 36-38 remain empty 5s, so there's somewhere to displace it.\n\nThe 8 is still frozen with its 15 pinned at row 28, col 36 — five straight moves without motion, so no time pressure. Step right, then press up into it.\n\nNext action: ACTION4 (right) to the terminal node at cols 36-38.",
+  "raw_response": "I've advanced one more node right — I'm the 9-block at rows 33-35, cols 30-32, with the 4 marker at row 34, col 32 (right edge), again confirming the marker tracks my last direction. The counter at row 63 now reads six 0s. Notably the Score held at 1 despite gaining a node, so the earlier +1 wasn't a simple per-node reward; it more likely came from the descent itself or from first reaching the lower band. That means I shouldn't expect points from lateral moves and should just optimize for reaching the 14 goal.\n\nThe intervening animation grids are informative: they show my block sliding continuously across the 2-connector (partial 9s straddling cols 27-32), which confirms the 2s are traversable track and each action moves exactly one node.\n\nGeometry for the flank is fully confirmed. Row 34 shows the terminal lower node at cols 36-38 as 0s, one step right of me across the connector at cols 33-35. And rows 30-32, cols 36-38 are a vertical 2-connector running straight up into the 8's cell at rows 27-29. Above the 8, rows 21-23 at cols 36-38 remain empty 5s, so there's somewhere to displace it.\n\nThe 8 is still frozen with its 15 pinned at row 28, col 36 — five straight moves without motion, so no time pressure. Step right, then press up into it.\n\nNext action: ACTION4 (right) to the terminal node at cols 36-38.",
+  "seen_frame_idx": 33,
+  "seen_frame_hash": "bad9e8ee283abc254f078ea6a5dfad5f9d511cb9",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 40,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(42_42)_(42_36);bbox(3_3);level(3)]:The player moves up from (42,42) to (42,36).",
+   "[change]:[steps]:[count(35)_(34);level(3)]:The magenta step bar at the bottom shrinks from the right (64→62 px)."
+  ],
+  "predicted_action_log": "I've arrived at rows 36-38, cols 42-44 (marker 4 at row 36, col 43), and the score is still 2, confirming lateral/vertical travel doesn't score — only entering the 14 does. Now I can map a full route to the goal at rows 42-44, cols 24-26.\n\nKey finding: the direct approach is a trap. If I go straight down from here (2-connector at rows 39-41, then the 0 node at rows 42-44, cols 42-44), I'd be stuck — the bottom band is empty 5s across cols 27-41, so there's no leftward path to the 14 from that side. Likewise, going left along my current row 36-38 only reaches cols 30-32 before hitting the empty gap at cols 21-29.\n\nThe viable path uses the long trunk row: rows 30-32 is a continuous 0/2 corridor spanning cols 12-50. Directly above me is a 2-connector at rows 33-35, cols 42-44, feeding into that trunk. From the trunk I can run left to cols 18-20, then descend twice — 2-connector at rows 33-35, cols 18-20 into the 0 node at rows 36-38, then 2-connector at rows 39-41 into the 0 node at rows 42-44, cols 18-20 — which sits immediately left of the 2-connector at cols 21-23 that opens into the 14.\n\nNicely, this route never touches the three 8-blockers (cols 12-14 sits past my turn-down point), so I shouldn't need any ACTION5 clears this level.\n\nNext action: ACTION1 (up) onto the trunk row.",
+  "raw_response": "I've arrived at rows 36-38, cols 42-44 (marker 4 at row 36, col 43), and the score is still 2, confirming lateral/vertical travel doesn't score — only entering the 14 does. Now I can map a full route to the goal at rows 42-44, cols 24-26.\n\nKey finding: the direct approach is a trap. If I go straight down from here (2-connector at rows 39-41, then the 0 node at rows 42-44, cols 42-44), I'd be stuck — the bottom band is empty 5s across cols 27-41, so there's no leftward path to the 14 from that side. Likewise, going left along my current row 36-38 only reaches cols 30-32 before hitting the empty gap at cols 21-29.\n\nThe viable path uses the long trunk row: rows 30-32 is a continuous 0/2 corridor spanning cols 12-50. Directly above me is a 2-connector at rows 33-35, cols 42-44, feeding into that trunk. From the trunk I can run left to cols 18-20, then descend twice — 2-connector at rows 33-35, cols 18-20 into the 0 node at rows 36-38, then 2-connector at rows 39-41 into the 0 node at rows 42-44, cols 18-20 — which sits immediately left of the 2-connector at cols 21-23 that opens into the 14.\n\nNicely, this route never touches the three 8-blockers (cols 12-14 sits past my turn-down point), so I shouldn't need any ACTION5 clears this level.\n\nNext action: ACTION1 (up) onto the trunk row.",
+  "seen_frame_idx": 39,
+  "seen_frame_hash": "d0193144b368ffc8abf184bc3ff4d29f42eea881",
+  "level": 3,
+  "is_transition_step": false
+ },
+ {
+  "step": 46,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(42_42)_(42_36);bbox(3_3);level(3)]:The player moves up from (42,42) to (42,36).",
+   "[change]:[steps]:[count(35)_(34);level(3)]:The magenta step bar at the bottom shrinks from the right (64→62 px)."
+  ],
+  "predicted_action_log": "Calibration confirmed: one press = one node, and the 8-grid animation matched exactly one step. The marker moved from rows 42-44 to rows 36-38 (still cols 42-44), so slides are single-node hops, not run-until-blocked. That removes the main source of last run's uncertainty.\n\nCurrent position: node at rows 36-38, cols 42-44. Directly above is the 2-edge at rows 33-35 cols 42-44, feeding into the long trunk at rows 31-33 which spans cols 12-50 with nodes every 6 columns (12-14, 18-20, 24-26, 30-32, 36-38, 42-44, 48-50). So ACTION1 again puts me on the trunk at cols 42-44.\n\nRemaining plan from there: exactly four left presses (42→36→30→24→18) to land on the trunk node at cols 18-20 — and I must stop there, not a fifth, because cols 12-14 is the trunk's left end whose downward neighbor is the lethal 8 at rows 36-38. From cols 18-20 I descend twice (rows 36-38, then rows 42-44 via the 2-edges at rows 34-35 and 39-41) and finish with one right press onto the 14 at cols 24-26. That's 8 more actions; I'll verify the marker's column after each left rather than batching blindly.\n\nNext action: ACTION1 (up onto the trunk).",
+  "raw_response": "Calibration confirmed: one press = one node, and the 8-grid animation matched exactly one step. The marker moved from rows 42-44 to rows 36-38 (still cols 42-44), so slides are single-node hops, not run-until-blocked. That removes the main source of last run's uncertainty.\n\nCurrent position: node at rows 36-38, cols 42-44. Directly above is the 2-edge at rows 33-35 cols 42-44, feeding into the long trunk at rows 31-33 which spans cols 12-50 with nodes every 6 columns (12-14, 18-20, 24-26, 30-32, 36-38, 42-44, 48-50). So ACTION1 again puts me on the trunk at cols 42-44.\n\nRemaining plan from there: exactly four left presses (42→36→30→24→18) to land on the trunk node at cols 18-20 — and I must stop there, not a fifth, because cols 12-14 is the trunk's left end whose downward neighbor is the lethal 8 at rows 36-38. From cols 18-20 I descend twice (rows 36-38, then rows 42-44 via the 2-edges at rows 34-35 and 39-41) and finish with one right press onto the 14 at cols 24-26. That's 8 more actions; I'll verify the marker's column after each left rather than batching blindly.\n\nNext action: ACTION1 (up onto the trunk).",
+  "seen_frame_idx": 45,
+  "seen_frame_hash": "d0193144b368ffc8abf184bc3ff4d29f42eea881",
+  "level": 3,
+  "is_transition_step": false
+ },
+ {
+  "step": 47,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(42_36)_(42_30);bbox(3_3);level(3)]:The player moves up from (42,36) to (42,30).",
+   "[change]:[steps]:[count(34)_(33);level(3)]:The magenta step bar at the bottom shrinks from the right (62→60 px)."
+  ],
+  "predicted_action_log": "I'm on the long trunk now: the marker occupies rows 31-33, cols 42-44, with 2-edges immediately left (cols 45-47 to my right, cols 39-41 to my left), confirming the trunk is continuous in both directions from here. The two upward presses cost 2 actions and went exactly as predicted, one node each.\n\nThe plan from here is four left presses: 42-44 → 36-38 → 30-32 → 24-26 → 18-20. The critical discipline is stopping at cols 18-20 and not pressing left a fifth time, since cols 12-14 is the trunk's left terminus and its only downward continuation leads into the 8 hazard at rows 36-38 cols 12-14 — the exact trap that ended my previous attempt. The other 8 cluster (rows 24-26, cols 24-26 and 30-32) sits above the trunk, so as long as I never press up while traversing left, it can't touch me.\n\nOne thing to watch: the bottom border row is accumulating 0s at the right edge (now four), which looks like an action/step counter rather than anything threatening. It's been incrementing steadily with each press and hasn't changed the maze, so I'll treat it as cosmetic unless the maze geometry starts shifting.\n\nNext action: ACTION3 (left), expecting the marker at cols 36-38, rows 31-33.",
+  "raw_response": "I'm on the long trunk now: the marker occupies rows 31-33, cols 42-44, with 2-edges immediately left (cols 45-47 to my right, cols 39-41 to my left), confirming the trunk is continuous in both directions from here. The two upward presses cost 2 actions and went exactly as predicted, one node each.\n\nThe plan from here is four left presses: 42-44 → 36-38 → 30-32 → 24-26 → 18-20. The critical discipline is stopping at cols 18-20 and not pressing left a fifth time, since cols 12-14 is the trunk's left terminus and its only downward continuation leads into the 8 hazard at rows 36-38 cols 12-14 — the exact trap that ended my previous attempt. The other 8 cluster (rows 24-26, cols 24-26 and 30-32) sits above the trunk, so as long as I never press up while traversing left, it can't touch me.\n\nOne thing to watch: the bottom border row is accumulating 0s at the right edge (now four), which looks like an action/step counter rather than anything threatening. It's been incrementing steadily with each press and hasn't changed the maze, so I'll treat it as cosmetic unless the maze geometry starts shifting.\n\nNext action: ACTION3 (left), expecting the marker at cols 36-38, rows 31-33.",
+  "seen_frame_idx": 46,
+  "seen_frame_hash": "b32b9c240c8032facc9815b57f43b36614f75736",
+  "level": 3,
+  "is_transition_step": false
+ },
+ {
+  "step": 50,
+  "action_id": 1,
+  "actual_action_log": [
+   "[reset]:[game]:[level(3)]:The game state is reset."
+  ],
+  "predicted_action_log": "Fresh maze, and my spawn is different: the 4/9 marker is at rows 42-44, cols 42-44 (4 at row 42, col 43). Crucially, the 14 goal block sits at rows 42-44, cols 24-26 — the same row band as me, but the direct leftward stretch (cols 27-41 in rows 42-44) is all 5 filler, so there's no straight shot. I have to route up and over.\n\nRe-reading last game's animation, one press does equal one node hop of 6 columns; the intermediate frames were just the slide animation. My real mistake was stalling in a column with an 8 cluster above it while the cluster crept downward.\n\nMapped route: up the 2-corridor at rows 39-41 cols 42-44 to the node at rows 36-38 cols 42-44; left along that band (nodes at cols 36-38, then 30-32) — note it dead-ends at cols 21-29 which are 5, so I must not continue left past col 30. From (36-38, 30-32) go up the 2s at rows 33-35 to the long row 30-32 highway, which runs unbroken from col 12 to col 50. Travel left on it to the node at cols 18-20, then descend rows 33-35 → node (36-38,18-20) → rows 39-41 → node (42-44,18-20), then one right press into the 14.\n\nHazard watch: 8 blobs with 15 cores at rows 24-26 (cols 24-26 and 30-32) and rows 36-38 cols 12-14. My descent column of 18-20 passes within two cells of that lower-left 8 at cols 12-14, so I want to move through it without pausing, and I'll re-verify the 8 boundaries each frame rather than trusting this map.\n\nNext action: ACTION1 (up), expecting to land at rows 36-38, cols 42-44.",
+  "raw_response": "Fresh maze, and my spawn is different: the 4/9 marker is at rows 42-44, cols 42-44 (4 at row 42, col 43). Crucially, the 14 goal block sits at rows 42-44, cols 24-26 — the same row band as me, but the direct leftward stretch (cols 27-41 in rows 42-44) is all 5 filler, so there's no straight shot. I have to route up and over.\n\nRe-reading last game's animation, one press does equal one node hop of 6 columns; the intermediate frames were just the slide animation. My real mistake was stalling in a column with an 8 cluster above it while the cluster crept downward.\n\nMapped route: up the 2-corridor at rows 39-41 cols 42-44 to the node at rows 36-38 cols 42-44; left along that band (nodes at cols 36-38, then 30-32) — note it dead-ends at cols 21-29 which are 5, so I must not continue left past col 30. From (36-38, 30-32) go up the 2s at rows 33-35 to the long row 30-32 highway, which runs unbroken from col 12 to col 50. Travel left on it to the node at cols 18-20, then descend rows 33-35 → node (36-38,18-20) → rows 39-41 → node (42-44,18-20), then one right press into the 14.\n\nHazard watch: 8 blobs with 15 cores at rows 24-26 (cols 24-26 and 30-32) and rows 36-38 cols 12-14. My descent column of 18-20 passes within two cells of that lower-left 8 at cols 12-14, so I want to move through it without pausing, and I'll re-verify the 8 boundaries each frame rather than trusting this map.\n\nNext action: ACTION1 (up), expecting to land at rows 36-38, cols 42-44.",
+  "seen_frame_idx": 49,
+  "seen_frame_hash": "87c726931afd8b58d053347dfcc17111c0a05a51",
+  "level": 3,
+  "is_transition_step": false
+ }
+]

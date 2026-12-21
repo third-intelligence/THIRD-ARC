@@ -1,0 +1,639 @@
+[
+ {
+  "step": 2,
+  "action_id": 0,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_45)_(39_45);bbox(5_5);level(1)]:The player moves from (34,45) to (39,45).",
+   "[change]:[steps]:[count(42)_(41);level(1)]:The yellow step bar at the bottom shrinks from the left (42→41 px)."
+  ],
+  "predicted_action_log": "",
+  "raw_response": "",
+  "seen_frame_idx": 1,
+  "seen_frame_hash": "078aa0d41d52b23e50b7b0f15d920d2feb5c3b87",
+  "level": 1,
+  "is_transition_step": false,
+  "mechanical_miss": true,
+  "judge_skip": true,
+  "drop_class": "empty_output"
+ },
+ {
+  "step": 3,
+  "action_id": 2,
+  "actual_action_log": [],
+  "predicted_action_log": "{\"action\": \"ACTION1\"}",
+  "raw_response": "{\"action\": \"ACTION1\"}",
+  "seen_frame_idx": 2,
+  "seen_frame_hash": "078aa0d41d52b23e50b7b0f15d920d2feb5c3b87",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 4,
+  "action_id": 0,
+  "actual_action_log": [
+   "[change]:[steps]:[count(41)_(40);level(1)]:The yellow step bar at the bottom shrinks from the left (41→40 px)."
+  ],
+  "predicted_action_log": "{\"action\": \"ACTION4\"}",
+  "raw_response": "{\"action\": \"ACTION4\"}",
+  "seen_frame_idx": 3,
+  "seen_frame_hash": "34a15286a10411129bfaa2756c6668f853219ae7",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 5,
+  "action_id": 2,
+  "actual_action_log": [],
+  "predicted_action_log": "The bar of 11s along rows 61–62 is being consumed left-to-right (now two cells of 3 at cols 13–14), so it looks like a limited action/energy meter — I should stop wasting moves. My avatar seems to be the small 0/1 cluster near rows 31–33, cols 20–22, sitting inside the large 3-colored arena, and neither ACTION4 nor ACTION5 visibly moved it, suggesting movement may be blocked in those directions or those inputs aren't for movement. The two framed panels (top-right at rows 8–16 and bottom-left at rows 53–62) show distinct 9-shape glyphs, likely target patterns/goals, while the 12/9 block at rows 45–49, cols 39–43 is probably the in-arena objective to reach. Next I'll test a vertical/left move to confirm which inputs actually shift the avatar before spending more meter.",
+  "raw_response": "The bar of 11s along rows 61–62 is being consumed left-to-right (now two cells of 3 at cols 13–14), so it looks like a limited action/energy meter — I should stop wasting moves. My avatar seems to be the small 0/1 cluster near rows 31–33, cols 20–22, sitting inside the large 3-colored arena, and neither ACTION4 nor ACTION5 visibly moved it, suggesting movement may be blocked in those directions or those inputs aren't for movement. The two framed panels (top-right at rows 8–16 and bottom-left at rows 53–62) show distinct 9-shape glyphs, likely target patterns/goals, while the 12/9 block at rows 45–49, cols 39–43 is probably the in-arena objective to reach. Next I'll test a vertical/left move to confirm which inputs actually shift the avatar before spending more meter.",
+  "seen_frame_idx": 4,
+  "seen_frame_hash": "34a15286a10411129bfaa2756c6668f853219ae7",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 6,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(40)_(39);level(1)]:The yellow step bar at the bottom shrinks from the left (40→39 px)."
+  ],
+  "predicted_action_log": "Nothing in the arena has changed across three different actions — only the 11-bar at rows 61–62 keeps shrinking (3s now at cols 13–15), confirming each action costs one meter unit regardless of effect. The 0/1 plus-shape at rows 31–33 / cols 20–22 stays fixed, so ACTION1–5 apparently don't move it; it may be a static cursor/indicator instead. The 12/9 stack at rows 45–49, cols 39–43 (two 12 rows above three 9 rows) resembles a second gauge or a selectable object, and the framed 9-glyph panels (top-right, bottom-left) plus the 8-pairs at the far right of rows 61–62 look like pattern references or buttons. Since keyboard inputs seem inert, my next step is to test ACTION6 clicks on interactive-looking targets to find what actually responds.",
+  "raw_response": "Nothing in the arena has changed across three different actions — only the 11-bar at rows 61–62 keeps shrinking (3s now at cols 13–15), confirming each action costs one meter unit regardless of effect. The 0/1 plus-shape at rows 31–33 / cols 20–22 stays fixed, so ACTION1–5 apparently don't move it; it may be a static cursor/indicator instead. The 12/9 stack at rows 45–49, cols 39–43 (two 12 rows above three 9 rows) resembles a second gauge or a selectable object, and the framed 9-glyph panels (top-right, bottom-left) plus the 8-pairs at the far right of rows 61–62 look like pattern references or buttons. Since keyboard inputs seem inert, my next step is to test ACTION6 clicks on interactive-looking targets to find what actually responds.",
+  "seen_frame_idx": 5,
+  "seen_frame_hash": "d852685e2c5ae382378e2bad0639ecbd56b4a679",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 7,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "The click at (41,47) produced no change and — importantly — the 11-meter did not shrink this time, unlike after ACTION2, suggesting clicks on non-interactive cells are ignored/free while keypresses always consume a unit. So the meter isn't a pure timer; it advances only on registered inputs, and I have ~39 units left. The 8-colored pairs at rows 61–62, cols 56–63 sit outside the 11-bar in the HUD strip and look like clickable buttons; the framed 9-glyph panels may be the pattern I must reproduce. My next probe will be clicking one of those HUD 8-blocks to see whether it toggles state, since arena clicks appear inert.",
+  "raw_response": "The click at (41,47) produced no change and — importantly — the 11-meter did not shrink this time, unlike after ACTION2, suggesting clicks on non-interactive cells are ignored/free while keypresses always consume a unit. So the meter isn't a pure timer; it advances only on registered inputs, and I have ~39 units left. The 8-colored pairs at rows 61–62, cols 56–63 sit outside the 11-bar in the HUD strip and look like clickable buttons; the framed 9-glyph panels may be the pattern I must reproduce. My next probe will be clicking one of those HUD 8-blocks to see whether it toggles state, since arena clicks appear inert.",
+  "seen_frame_idx": 6,
+  "seen_frame_hash": "d852685e2c5ae382378e2bad0639ecbd56b4a679",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 8,
+  "action_id": 5,
+  "actual_action_log": [],
+  "predicted_action_log": "Two consecutive clicks (arena at 41,47 and HUD at 57,61) both left the grid byte-identical, including the 11-meter, so clicks are being fully ignored — the game likely only accepts the five simple inputs, and only those decrement the bar at rows 61–62. That means my remaining budget is ~39 keypress-actions, and I've wasted two turns on clicks. The 0/1 plus at rows 31–33 didn't move on ACTION2 earlier, but maybe only certain directions are legal from that cell (the 0s form an L pointing right/up, 1s left/down), so ACTION4/ACTION1 are worth testing before concluding movement is dead. Next I'll try ACTION5 (Enter/Space) since it may confirm a selection or advance a phase, revealing the actual interaction model.",
+  "raw_response": "Two consecutive clicks (arena at 41,47 and HUD at 57,61) both left the grid byte-identical, including the 11-meter, so clicks are being fully ignored — the game likely only accepts the five simple inputs, and only those decrement the bar at rows 61–62. That means my remaining budget is ~39 keypress-actions, and I've wasted two turns on clicks. The 0/1 plus at rows 31–33 didn't move on ACTION2 earlier, but maybe only certain directions are legal from that cell (the 0s form an L pointing right/up, 1s left/down), so ACTION4/ACTION1 are worth testing before concluding movement is dead. Next I'll try ACTION5 (Enter/Space) since it may confirm a selection or advance a phase, revealing the actual interaction model.",
+  "seen_frame_idx": 7,
+  "seen_frame_hash": "d852685e2c5ae382378e2bad0639ecbd56b4a679",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 9,
+  "action_id": 1,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 also changed nothing — that's three consecutive frames byte-identical, including the 11-bar, so my earlier belief that ACTION2 shrank the meter was probably a misread. Nothing has responded yet: not movement keys, not Enter, not clicks. This suggests either the game is waiting on a specific trigger, or the 0/1 cluster at rows 31–33 / cols 20–22 only shifts in a direction its shape permits (the 0s trail right/up, 1s left/down, like a marker mid-swap). The 12/9 stack at rows 45–50 near col 39–43 and the framed 9-glyph box up at rows 8–16 look like a target pattern and a goal readout that would visibly change if I ever land a legal move. Next I'll try ACTION1 (Up) to complete the directional sweep; if all four directions are inert, the only remaining lever is RESET.",
+  "raw_response": "ACTION5 also changed nothing — that's three consecutive frames byte-identical, including the 11-bar, so my earlier belief that ACTION2 shrank the meter was probably a misread. Nothing has responded yet: not movement keys, not Enter, not clicks. This suggests either the game is waiting on a specific trigger, or the 0/1 cluster at rows 31–33 / cols 20–22 only shifts in a direction its shape permits (the 0s trail right/up, 1s left/down, like a marker mid-swap). The 12/9 stack at rows 45–50 near col 39–43 and the framed 9-glyph box up at rows 8–16 look like a target pattern and a goal readout that would visibly change if I ever land a legal move. Next I'll try ACTION1 (Up) to complete the directional sweep; if all four directions are inert, the only remaining lever is RESET.",
+  "seen_frame_idx": 8,
+  "seen_frame_hash": "d852685e2c5ae382378e2bad0639ecbd56b4a679",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 10,
+  "action_id": 0,
+  "actual_action_log": [
+   "[move]:[player]:[position(39_45)_(39_40);bbox(5_5);level(1)]:The player moves from (39,45) to (39,40).",
+   "[change]:[steps]:[count(39)_(38);level(1)]:The yellow step bar at the bottom shrinks from the left (39→38 px)."
+  ],
+  "predicted_action_log": "",
+  "raw_response": "",
+  "seen_frame_idx": 9,
+  "seen_frame_hash": "db8b6fd476ddcbe04deafbad25273ad09b5b3b1e",
+  "level": 1,
+  "is_transition_step": false,
+  "mechanical_miss": true,
+  "judge_skip": true,
+  "drop_class": "empty_output"
+ },
+ {
+  "step": 11,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "Comparing frames: my ACTION1 (Up) did change something after all — the 11-bar in rows 61–62 now begins at col 17 instead of col 16, i.e. the grey 3 segment grew to cols 13–16. The subsequent ACTION5 changed nothing. So the 11-bar appears to be a consumable meter (moves/energy) that each directional press eats one unit of, while Enter is inert. That means directional presses are costing me resource without visibly moving the 0/1 cluster at rows 31–33, cols 20–22, which has stayed frozen for every frame.\n\nGiven movement keys drain the bar for no visible board change, the interaction model is probably pointer-based: the framed 9-glyph box (rows 8–16, cols 32–40), the bottom-left 9-glyph panel (rows 53–62, cols 1–10), and the 12/9 swatch stack (rows 45–50, cols 39–43) look like a target pattern, a legend, and a color palette. Next I should stop burning the meter on arrows and test ACTION6, clicking directly on the 0/1 cluster near (21, 32) to see whether that selects/activates the marker.",
+  "raw_response": "Comparing frames: my ACTION1 (Up) did change something after all — the 11-bar in rows 61–62 now begins at col 17 instead of col 16, i.e. the grey 3 segment grew to cols 13–16. The subsequent ACTION5 changed nothing. So the 11-bar appears to be a consumable meter (moves/energy) that each directional press eats one unit of, while Enter is inert. That means directional presses are costing me resource without visibly moving the 0/1 cluster at rows 31–33, cols 20–22, which has stayed frozen for every frame.\n\nGiven movement keys drain the bar for no visible board change, the interaction model is probably pointer-based: the framed 9-glyph box (rows 8–16, cols 32–40), the bottom-left 9-glyph panel (rows 53–62, cols 1–10), and the 12/9 swatch stack (rows 45–50, cols 39–43) look like a target pattern, a legend, and a color palette. Next I should stop burning the meter on arrows and test ACTION6, clicking directly on the 0/1 cluster near (21, 32) to see whether that selects/activates the marker.",
+  "seen_frame_idx": 10,
+  "seen_frame_hash": "db8b6fd476ddcbe04deafbad25273ad09b5b3b1e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 12,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "No change again — comparing all three frames carefully, the grid is byte-identical, so ACTION1, ACTION5, and my click at (21,32) were all no-ops. My earlier claim that the 11-bar shifted was wrong; rows 61–62 still read 3s at cols 13–16 then 11s from col 17. Nothing is being consumed, and the 0/1 plus-shape at rows 31–33 / cols 20–22 is static.\n\nThat suggests the click target must be a real widget, and the most button-like things on the board are the three 8-colored pairs at the bottom-right (rows 61–62 at cols 56–57, 59–60, 62–63), plus the 11-bar itself and the framed 9-glyph panels. Since arrows/Enter are inert, control probably runs entirely through ACTION6 on those bottom-right buttons — likely a mode/level selector that must be pressed before the board becomes live. I'll test the leftmost one at (56, 61) and watch whether the 8s, the 11-bar, or the 9-glyph boxes change.",
+  "raw_response": "No change again — comparing all three frames carefully, the grid is byte-identical, so ACTION1, ACTION5, and my click at (21,32) were all no-ops. My earlier claim that the 11-bar shifted was wrong; rows 61–62 still read 3s at cols 13–16 then 11s from col 17. Nothing is being consumed, and the 0/1 plus-shape at rows 31–33 / cols 20–22 is static.\n\nThat suggests the click target must be a real widget, and the most button-like things on the board are the three 8-colored pairs at the bottom-right (rows 61–62 at cols 56–57, 59–60, 62–63), plus the 11-bar itself and the framed 9-glyph panels. Since arrows/Enter are inert, control probably runs entirely through ACTION6 on those bottom-right buttons — likely a mode/level selector that must be pressed before the board becomes live. I'll test the leftmost one at (56, 61) and watch whether the 8s, the 11-bar, or the 9-glyph boxes change.",
+  "seen_frame_idx": 11,
+  "seen_frame_hash": "db8b6fd476ddcbe04deafbad25273ad09b5b3b1e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 13,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "Still byte-identical — that's four consecutive no-op actions (ACTION1, ACTION5, click at 21,32, click at 56,61). Nothing on the board has moved: the 0/1 arrow-like cluster at rows 31–33/cols 20–22, the 11-bar at rows 61–62, the 8-pairs, and both 9-glyph panels are all unchanged. So my \"meter drain\" theory was pure noise, and clicks on the marker and on the bottom-right 8 pair do nothing.\n\nWhat I haven't actually tried yet are ACTION2 (Down), ACTION3 (Left), and ACTION4 (Right). Since Up did nothing, it's plausible the marker is blocked upward or only certain directions are live — the 0/1 shape sits just above the big 4-colored gap at cols 29–33, and the 12/9 swatch stack sits to its right, which hints movement rightward toward that stack is the intended path. I'll test ACTION4 next; if the marker still doesn't budge after trying all four directions, the game likely needs input somewhere I haven't probed and I'll start sampling clicks on the framed 9-panel interior around (36, 12).",
+  "raw_response": "Still byte-identical — that's four consecutive no-op actions (ACTION1, ACTION5, click at 21,32, click at 56,61). Nothing on the board has moved: the 0/1 arrow-like cluster at rows 31–33/cols 20–22, the 11-bar at rows 61–62, the 8-pairs, and both 9-glyph panels are all unchanged. So my \"meter drain\" theory was pure noise, and clicks on the marker and on the bottom-right 8 pair do nothing.\n\nWhat I haven't actually tried yet are ACTION2 (Down), ACTION3 (Left), and ACTION4 (Right). Since Up did nothing, it's plausible the marker is blocked upward or only certain directions are live — the 0/1 shape sits just above the big 4-colored gap at cols 29–33, and the 12/9 swatch stack sits to its right, which hints movement rightward toward that stack is the intended path. I'll test ACTION4 next; if the marker still doesn't budge after trying all four directions, the game likely needs input somewhere I haven't probed and I'll start sampling clicks on the framed 9-panel interior around (36, 12).",
+  "seen_frame_idx": 12,
+  "seen_frame_hash": "db8b6fd476ddcbe04deafbad25273ad09b5b3b1e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 14,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(39_40)_(44_40);bbox(5_5);level(1)]:The player moves from (39,40) to (44,40).",
+   "[change]:[steps]:[count(38)_(37);level(1)]:The yellow step bar at the bottom shrinks from the left (38→37 px)."
+  ],
+  "predicted_action_log": "Big breakthrough: ACTION4 was **not** a no-op — the 12/9 swatch block in the right panel moved right by exactly 5 columns (12s were at cols 39–43, now at 44–48; 9s likewise), and the 11-bar at rows 61–62 shrank by one cell (3s now fill cols 13–17, 11s start at col 18 instead of 17). So arrows move a cursor in 5-column steps, and the 11-bar is a depleting move/energy budget — every effective action costs one, confirming I must minimize actions.\n\nThat means the canvas is tiled in 5-wide cells, the 12/9 block is my selected cursor/brush region, and the earlier \"no-ops\" were probably blocked moves (Up/Left already at an edge, or Enter needing a valid target). The 0/1 plus-shape at rows 31–33 is likely a separate pointer in the left panel, and the two framed 9-glyph boxes (rows 8–16 and rows 53–62) look like target patterns to reproduce.\n\nNext I'll press ACTION2 (Down) to confirm vertical movement works the same way and to learn the cursor's step size vertically, keeping an eye on whether the 11-bar drops again — then I can plan a direct path instead of probing.",
+  "raw_response": "Big breakthrough: ACTION4 was **not** a no-op — the 12/9 swatch block in the right panel moved right by exactly 5 columns (12s were at cols 39–43, now at 44–48; 9s likewise), and the 11-bar at rows 61–62 shrank by one cell (3s now fill cols 13–17, 11s start at col 18 instead of 17). So arrows move a cursor in 5-column steps, and the 11-bar is a depleting move/energy budget — every effective action costs one, confirming I must minimize actions.\n\nThat means the canvas is tiled in 5-wide cells, the 12/9 block is my selected cursor/brush region, and the earlier \"no-ops\" were probably blocked moves (Up/Left already at an edge, or Enter needing a valid target). The 0/1 plus-shape at rows 31–33 is likely a separate pointer in the left panel, and the two framed 9-glyph boxes (rows 8–16 and rows 53–62) look like target patterns to reproduce.\n\nNext I'll press ACTION2 (Down) to confirm vertical movement works the same way and to learn the cursor's step size vertically, keeping an eye on whether the 11-bar drops again — then I can plan a direct path instead of probing.",
+  "seen_frame_idx": 13,
+  "seen_frame_hash": "c5a8f0acf5cd190cb6a959c9f3dc469265f0d906",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 15,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[player]:[position(44_40)_(44_45);bbox(5_5);level(1)]:The player moves from (44,40) to (44,45).",
+   "[change]:[steps]:[count(37)_(36);level(1)]:The yellow step bar at the bottom shrinks from the left (37→36 px)."
+  ],
+  "predicted_action_log": "Confirmed the mechanic: ACTION2 shifted the same block **down exactly 5 rows** (12s from rows 40–41 to 45–46, 9s from 42–44 to 47–49), and the 11-bar lost one more pixel (3-fill now cols 13–18, 11s start at col 19). So arrows move a 5×5-pixel cursor one cell at a time in the large right-hand 3-field, and each successful move costs 1 unit of a ~36-unit budget — that's my action limit, so no more blind probing.\n\nThe cursor's cell coords are now col-cell (44−14)/5 = 6, row-cell (45−25)/5 = 4. Earlier Up and Left produced no change, which fits: the cursor started at row-cell 3, col-cell 5 and those directions must have been blocked by the 4-colored notch at cols 29–33/rows 30–39 rather than being dead keys. The two framed 9-glyph panels (rows 8–16 and rows 53–62) are almost certainly the target pattern I must reproduce, and my cursor carries two colors (12 on top 2 pixel-rows, 9 on bottom 3), hinting ACTION5 stamps one of them.\n\nI'll spend one action on ACTION5 now to learn whether Enter paints/deposits at the current cell — that's the last unknown verb, and knowing it lets me plan an exact minimal path instead of wandering.",
+  "raw_response": "Confirmed the mechanic: ACTION2 shifted the same block **down exactly 5 rows** (12s from rows 40–41 to 45–46, 9s from 42–44 to 47–49), and the 11-bar lost one more pixel (3-fill now cols 13–18, 11s start at col 19). So arrows move a 5×5-pixel cursor one cell at a time in the large right-hand 3-field, and each successful move costs 1 unit of a ~36-unit budget — that's my action limit, so no more blind probing.\n\nThe cursor's cell coords are now col-cell (44−14)/5 = 6, row-cell (45−25)/5 = 4. Earlier Up and Left produced no change, which fits: the cursor started at row-cell 3, col-cell 5 and those directions must have been blocked by the 4-colored notch at cols 29–33/rows 30–39 rather than being dead keys. The two framed 9-glyph panels (rows 8–16 and rows 53–62) are almost certainly the target pattern I must reproduce, and my cursor carries two colors (12 on top 2 pixel-rows, 9 on bottom 3), hinting ACTION5 stamps one of them.\n\nI'll spend one action on ACTION5 now to learn whether Enter paints/deposits at the current cell — that's the last unknown verb, and knowing it lets me plan an exact minimal path instead of wandering.",
+  "seen_frame_idx": 14,
+  "seen_frame_hash": "70fc328dfd9b9b04543a05a70b5381bfaa90870c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 16,
+  "action_id": 3,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was a complete no-op — the grid is byte-identical and the 11-bar did **not** shrink (3-fill still cols 13–18), confirming that only effective moves consume budget and that Enter does nothing unless the cursor is on a valid target. Good news for cost control.\n\nI now have the geometry pinned down. The playfield spans rows 25–49 × cols 14–53 as an 8×5 lattice of 5×5 cells; my 12/9 cursor occupies cell (row 4, col 6). Walls: the 4-colored notch is cells (1,3) and (2,3); row-band 3 (rows 40–44) is only passable at col-cell 1 and cols 4–7; row-band 4 (rows 45–49) is open cols 1–7. Critically, the 0/1 plus-marker at rows 31–33, cols 20–22 sits exactly at the center of cell (row 1, col 1) — that is almost certainly the destination where ACTION5 will finally register.\n\nShortest legal route from (4,6) to (1,1) is 5×Left along the open row-band 4, then 3×Up through the col-1 corridor (which is the only gap in row-band 3) — 8 moves, well within the ~36 remaining budget. My earlier Right/Down probes were the only waste; from here every action is on-path. Starting the leftward run with ACTION3.",
+  "raw_response": "ACTION5 was a complete no-op — the grid is byte-identical and the 11-bar did **not** shrink (3-fill still cols 13–18), confirming that only effective moves consume budget and that Enter does nothing unless the cursor is on a valid target. Good news for cost control.\n\nI now have the geometry pinned down. The playfield spans rows 25–49 × cols 14–53 as an 8×5 lattice of 5×5 cells; my 12/9 cursor occupies cell (row 4, col 6). Walls: the 4-colored notch is cells (1,3) and (2,3); row-band 3 (rows 40–44) is only passable at col-cell 1 and cols 4–7; row-band 4 (rows 45–49) is open cols 1–7. Critically, the 0/1 plus-marker at rows 31–33, cols 20–22 sits exactly at the center of cell (row 1, col 1) — that is almost certainly the destination where ACTION5 will finally register.\n\nShortest legal route from (4,6) to (1,1) is 5×Left along the open row-band 4, then 3×Up through the col-1 corridor (which is the only gap in row-band 3) — 8 moves, well within the ~36 remaining budget. My earlier Right/Down probes were the only waste; from here every action is on-path. Starting the leftward run with ACTION3.",
+  "seen_frame_idx": 15,
+  "seen_frame_hash": "70fc328dfd9b9b04543a05a70b5381bfaa90870c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 17,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(44_45)_(39_45);bbox(5_5);level(1)]:The player moves from (44,45) to (39,45).",
+   "[change]:[steps]:[count(36)_(35);level(1)]:The yellow step bar at the bottom shrinks from the left (36→35 px)."
+  ],
+  "predicted_action_log": "The Left move registered exactly as modeled: the 12/9 cursor shifted 5 pixels left (now cols 39–43), so its cell coordinate is (row 4, col 5), and the 11-bar's 3-fill advanced one more column to cols 13–19. That confirms the bar is a move counter ticking toward a limit around col 55, giving me roughly 36 moves of headroom — plenty for the 7 remaining steps.\n\nRow-band 4 (rows 45–49) is fully open from col-cell 1 through 7 with no 4-colored obstructions, so the next four Left presses should each succeed unimpeded. After reaching col-cell 1, the col-1 corridor at cols 19–23 is the sole gap through the row-band 3 wall (rows 40–44), letting me climb Up three cells to the 0/1 plus-marker centered in cell (1,1) at rows 31–33, cols 20–22.\n\nThat marker is my target, and since ACTION5 was a confirmed no-op away from it, I expect Enter to finally register once the cursor overlaps it. Continuing the leftward run with ACTION3.",
+  "raw_response": "The Left move registered exactly as modeled: the 12/9 cursor shifted 5 pixels left (now cols 39–43), so its cell coordinate is (row 4, col 5), and the 11-bar's 3-fill advanced one more column to cols 13–19. That confirms the bar is a move counter ticking toward a limit around col 55, giving me roughly 36 moves of headroom — plenty for the 7 remaining steps.\n\nRow-band 4 (rows 45–49) is fully open from col-cell 1 through 7 with no 4-colored obstructions, so the next four Left presses should each succeed unimpeded. After reaching col-cell 1, the col-1 corridor at cols 19–23 is the sole gap through the row-band 3 wall (rows 40–44), letting me climb Up three cells to the 0/1 plus-marker centered in cell (1,1) at rows 31–33, cols 20–22.\n\nThat marker is my target, and since ACTION5 was a confirmed no-op away from it, I expect Enter to finally register once the cursor overlaps it. Continuing the leftward run with ACTION3.",
+  "seen_frame_idx": 16,
+  "seen_frame_hash": "a7438a051b5824a15b430ce13fc49ee7bfabb3f9",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 18,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(39_45)_(34_45);bbox(5_5);level(1)]:The player moves from (39,45) to (34,45).",
+   "[change]:[steps]:[count(35)_(34);level(1)]:The yellow step bar at the bottom shrinks from the left (35→34 px)."
+  ],
+  "predicted_action_log": "The second Left registered cleanly: the cursor block now spans cols 34–38 (cell col 4), and the 11-bar's 3-fill extended to col 20, so each successful move costs exactly one bar tick. No obstacles appeared in row-band 4, confirming this corridor is fully open.\n\nThree more Left presses will place the cursor at cols 19–23, which is cell col 1 — precisely the single gap in the row-band 3 wall (rows 40–44 are 4-filled everywhere except cols 19–23 and 34–53). From there, three Up presses walk it through that gap and up to the 0/1 plus-marker at rows 31–33, cols 20–22.\n\nOne detail worth tracking: my cursor is a 5×5 block whose upper rows are 12 and lower rows are 9, so alignment matters — it must land squarely in the 19–23 column channel before any Up, or the wall will block it. Continuing with ACTION3.",
+  "raw_response": "The second Left registered cleanly: the cursor block now spans cols 34–38 (cell col 4), and the 11-bar's 3-fill extended to col 20, so each successful move costs exactly one bar tick. No obstacles appeared in row-band 4, confirming this corridor is fully open.\n\nThree more Left presses will place the cursor at cols 19–23, which is cell col 1 — precisely the single gap in the row-band 3 wall (rows 40–44 are 4-filled everywhere except cols 19–23 and 34–53). From there, three Up presses walk it through that gap and up to the 0/1 plus-marker at rows 31–33, cols 20–22.\n\nOne detail worth tracking: my cursor is a 5×5 block whose upper rows are 12 and lower rows are 9, so alignment matters — it must land squarely in the 19–23 column channel before any Up, or the wall will block it. Continuing with ACTION3.",
+  "seen_frame_idx": 17,
+  "seen_frame_hash": "68247ae5da5f6cea4ff49672986e694e3f30a7a1",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 19,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_45)_(29_45);bbox(5_5);level(1)]:The player moves from (34,45) to (29,45).",
+   "[change]:[steps]:[count(34)_(33);level(1)]:The yellow step bar at the bottom shrinks from the left (34→33 px)."
+  ],
+  "predicted_action_log": "The third Left landed as expected — cursor now occupies cols 29–33 (cell col 3), with the 11-bar fill reaching col 21, still ~34 ticks of headroom. Notably, the cursor's current column span 29–33 aligns exactly with the 4-filled void in rows 30–39, so pressing Up from here would be blocked; I must not shortcut the ascent.\n\nTwo more Left presses bring the cursor to cols 24–28, then cols 19–23 (cell col 1). That final column is the only opening through the row-band 3 wall at rows 40–44, and it also lines up with the corridor in rows 30–39 that contains the 0/1 plus-marker at rows 31–33, cols 20–22.\n\nRow-band 4 remains clear of 4-obstructions across those columns, so both remaining Lefts should register. Continuing with ACTION3.",
+  "raw_response": "The third Left landed as expected — cursor now occupies cols 29–33 (cell col 3), with the 11-bar fill reaching col 21, still ~34 ticks of headroom. Notably, the cursor's current column span 29–33 aligns exactly with the 4-filled void in rows 30–39, so pressing Up from here would be blocked; I must not shortcut the ascent.\n\nTwo more Left presses bring the cursor to cols 24–28, then cols 19–23 (cell col 1). That final column is the only opening through the row-band 3 wall at rows 40–44, and it also lines up with the corridor in rows 30–39 that contains the 0/1 plus-marker at rows 31–33, cols 20–22.\n\nRow-band 4 remains clear of 4-obstructions across those columns, so both remaining Lefts should register. Continuing with ACTION3.",
+  "seen_frame_idx": 18,
+  "seen_frame_hash": "2fc6a915776b939c834eaa73d2651dc4b25afa16",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 20,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(29_45)_(24_45);bbox(5_5);level(1)]:The player moves from (29,45) to (24,45).",
+   "[change]:[steps]:[count(33)_(32);level(1)]:The yellow step bar at the bottom shrinks from the left (33→32 px)."
+  ],
+  "predicted_action_log": "The fourth Left registered: the cursor block now spans cols 24–28, and the 11-bar's 3-fill advanced to col 22 — one tick per move, holding steady with roughly 32 ticks left, so budget is not yet a concern.\n\nOne more Left puts the cursor at cols 19–23, which is the sole gap in the row-band 3 wall spanning rows 40–44 (that band is 4-filled at cols 24–33 and open only at 19–23). Critically, cols 19–23 also matches the open corridor through rows 30–39, where the 0/1 plus-marker sits at rows 31–33, cols 20–22 — so a single column choice unlocks both the wall gap and the marker approach.\n\nI'll avoid any premature Up: from the current cols 24–28 the row-40–44 band is solid, so Up would be rejected and waste a bar tick. Pressing Left once more.",
+  "raw_response": "The fourth Left registered: the cursor block now spans cols 24–28, and the 11-bar's 3-fill advanced to col 22 — one tick per move, holding steady with roughly 32 ticks left, so budget is not yet a concern.\n\nOne more Left puts the cursor at cols 19–23, which is the sole gap in the row-band 3 wall spanning rows 40–44 (that band is 4-filled at cols 24–33 and open only at 19–23). Critically, cols 19–23 also matches the open corridor through rows 30–39, where the 0/1 plus-marker sits at rows 31–33, cols 20–22 — so a single column choice unlocks both the wall gap and the marker approach.\n\nI'll avoid any premature Up: from the current cols 24–28 the row-40–44 band is solid, so Up would be rejected and waste a bar tick. Pressing Left once more.",
+  "seen_frame_idx": 19,
+  "seen_frame_hash": "02b7e11007d9a49d699ac65e3f274a310fac795c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 21,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(24_45)_(19_45);bbox(5_5);level(1)]:The player moves from (24,45) to (19,45).",
+   "[change]:[steps]:[count(32)_(31);level(1)]:The yellow step bar at the bottom shrinks from the left (32→31 px)."
+  ],
+  "predicted_action_log": "The fifth Left landed the cursor at cols 19–23 (rows 45–50), which is exactly the gap in the row-40–44 wall — that band reads 3s at cols 19–23 and 4s at 24–33, so vertical movement is finally unblocked. The 11-bar fill has crept to col 23, leaving roughly 31 ticks of headroom.\n\nThe corridor above continues clear: rows 30–39 are 3-filled across cols 19–28, and the 0/1 plus-marker sits at rows 31–33, cols 20–22, directly in my column span. No further lateral adjustment is needed — additional Lefts would only burn bar ticks and drift me off the marker's column.\n\nSwitching to ascent with Up now, expecting the block to climb through the rows 40–44 gap toward the marker.",
+  "raw_response": "The fifth Left landed the cursor at cols 19–23 (rows 45–50), which is exactly the gap in the row-40–44 wall — that band reads 3s at cols 19–23 and 4s at 24–33, so vertical movement is finally unblocked. The 11-bar fill has crept to col 23, leaving roughly 31 ticks of headroom.\n\nThe corridor above continues clear: rows 30–39 are 3-filled across cols 19–28, and the 0/1 plus-marker sits at rows 31–33, cols 20–22, directly in my column span. No further lateral adjustment is needed — additional Lefts would only burn bar ticks and drift me off the marker's column.\n\nSwitching to ascent with Up now, expecting the block to climb through the rows 40–44 gap toward the marker.",
+  "seen_frame_idx": 20,
+  "seen_frame_hash": "286511fa87b09d5fdebbb8b38b9c22d12c03388f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 22,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_45)_(19_40);bbox(5_5);level(1)]:The player moves from (19,45) to (19,40).",
+   "[change]:[steps]:[count(31)_(30);level(1)]:The yellow step bar at the bottom shrinks from the left (31→30 px)."
+  ],
+  "predicted_action_log": "Up succeeded: the block jumped a full body-height, from rows 45–49 to rows 40–44, and it now occupies the former wall band at cols 19–23 while rows 45–49 have reverted to plain 3. Movement is quantized to 5 rows per press, not 1, which matters for aiming at the marker.\n\nThe 11-bar ticked one more cell to col 24, leaving roughly 30 ticks — still comfortable. Above me, rows 30–39 are open 3s across cols 19–28 (the 4-wall sits at cols 29–33, well clear of my column span), and row 39 directly overhead at cols 19–23 is clear.\n\nGiven the 5-row step, two more Ups put the block at rows 30–34, which straddles the 0/1 plus-marker at rows 31–33, cols 20–22 — a clean capture without any lateral correction. Pressing Up again.",
+  "raw_response": "Up succeeded: the block jumped a full body-height, from rows 45–49 to rows 40–44, and it now occupies the former wall band at cols 19–23 while rows 45–49 have reverted to plain 3. Movement is quantized to 5 rows per press, not 1, which matters for aiming at the marker.\n\nThe 11-bar ticked one more cell to col 24, leaving roughly 30 ticks — still comfortable. Above me, rows 30–39 are open 3s across cols 19–28 (the 4-wall sits at cols 29–33, well clear of my column span), and row 39 directly overhead at cols 19–23 is clear.\n\nGiven the 5-row step, two more Ups put the block at rows 30–34, which straddles the 0/1 plus-marker at rows 31–33, cols 20–22 — a clean capture without any lateral correction. Pressing Up again.",
+  "seen_frame_idx": 21,
+  "seen_frame_hash": "8819a5310d66b5a0b1e1d2193df2e7e6a7632e58",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 23,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_40)_(19_35);bbox(5_5);level(1)]:The player moves from (19,40) to (19,35).",
+   "[change]:[steps]:[count(30)_(29);level(1)]:The yellow step bar at the bottom shrinks from the left (30→29 px)."
+  ],
+  "predicted_action_log": "Up moved me another 5 rows: the block (12/12/9/9/9 stack) now sits at rows 35–39, cols 19–23, and rows 40–44 have reverted to plain 3. The step size is consistently 5 rows per press, so positions are predictable.\n\nThe 0/1 plus-marker occupies rows 31–33, cols 20–22 — entirely inside my column span of 19–23. One more Up lands the block at rows 30–34, which fully envelops the marker rows, so it should be collected without any sideways correction. Row 34 above me is clear 3s at cols 19–23, and the 4-wall at cols 29–33 stays out of my path.\n\nThe 11-bar has advanced to col 26, so roughly 29 ticks remain — enough slack. Pressing Up to close on the marker.",
+  "raw_response": "Up moved me another 5 rows: the block (12/12/9/9/9 stack) now sits at rows 35–39, cols 19–23, and rows 40–44 have reverted to plain 3. The step size is consistently 5 rows per press, so positions are predictable.\n\nThe 0/1 plus-marker occupies rows 31–33, cols 20–22 — entirely inside my column span of 19–23. One more Up lands the block at rows 30–34, which fully envelops the marker rows, so it should be collected without any sideways correction. Row 34 above me is clear 3s at cols 19–23, and the 4-wall at cols 29–33 stays out of my path.\n\nThe 11-bar has advanced to col 26, so roughly 29 ticks remain — enough slack. Pressing Up to close on the marker.",
+  "seen_frame_idx": 22,
+  "seen_frame_hash": "acd2618cf70ee679f4aec5b4ea9d9389d68dac56",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 24,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_35)_(19_30);bbox(5_5);level(1)]:The player moves from (19,35) to (19,30).",
+   "[bright]:[lock_1]:[state(flash);position(33_9);bbox(7_7);level(1)]:The goal at (33,9) flashes white.",
+   "[bright]:[goal_highlight_border]:[state(flash);position(1_53);bbox(10_10);level(1)]:The marker at (1,53) flashes white.",
+   "[rotate]:[hud_piece]:[angle(270)_(0);position(3_55);bbox(6_6);level(1)]:The marker at (3,55) rotates 90° clockwise (270°→0°)."
+  ],
+  "predicted_action_log": "The Up press worked and paid off: the block advanced to rows 30–34 and the 0/1 plus-marker at rows 31–33 is now gone — collected. The intermediate grids show the confirmation flash: both the top-right box border (rows 8–16, cols 32–40) and the bottom-left panel border lit up to 0 simultaneously, then reverted.\n\nNotably the bottom-left panel's 9-pattern changed: rows 57–58 previously had 9s at cols 3–4, and now they read 9s at cols 7–8 instead, so that panel is a progress/recipe display that updates per pickup. The top-right box still shows its 9-glyph at rows 11–13 (cols 35–37), likely the target pattern I'm being asked to reproduce. Score still reads 0, so credit probably lands only when the full pattern is completed.\n\nScanning the arena now, there is no new 0/1 marker anywhere in rows 25–49 — nothing to home in on. The 11-bar has ticked to col 26 (~29 left), so I have slack but shouldn't idle forever. I'll probe with a single move to see whether a fresh marker spawns or the panel demands a specific cell; Up keeps me heading into the large open 3-field above rows 25–29.",
+  "raw_response": "The Up press worked and paid off: the block advanced to rows 30–34 and the 0/1 plus-marker at rows 31–33 is now gone — collected. The intermediate grids show the confirmation flash: both the top-right box border (rows 8–16, cols 32–40) and the bottom-left panel border lit up to 0 simultaneously, then reverted.\n\nNotably the bottom-left panel's 9-pattern changed: rows 57–58 previously had 9s at cols 3–4, and now they read 9s at cols 7–8 instead, so that panel is a progress/recipe display that updates per pickup. The top-right box still shows its 9-glyph at rows 11–13 (cols 35–37), likely the target pattern I'm being asked to reproduce. Score still reads 0, so credit probably lands only when the full pattern is completed.\n\nScanning the arena now, there is no new 0/1 marker anywhere in rows 25–49 — nothing to home in on. The 11-bar has ticked to col 26 (~29 left), so I have slack but shouldn't idle forever. I'll probe with a single move to see whether a fresh marker spawns or the panel demands a specific cell; Up keeps me heading into the large open 3-field above rows 25–29.",
+  "seen_frame_idx": 23,
+  "seen_frame_hash": "b6e8045dd2e45ff1e0c90fc217fa8dda70017f6f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 25,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_30)_(19_25);bbox(5_5);level(1)]:The player moves from (19,30) to (19,25).",
+   "[change]:[steps]:[count(29)_(28);level(1)]:The yellow step bar at the bottom shrinks from the left (29→28 px)."
+  ],
+  "predicted_action_log": "The Up press moved the block to rows 25–29 (cols 19–23), and a fresh 0/1 plus-marker has spawned at rows 31–33, cols 20–22 — this time *below* me rather than above, so the collection direction flips.\n\nThe marker's column span (20–22) again sits fully inside my 19–23 footprint, so no lateral correction is needed; a single Down press should carry me to rows 30–34, which envelops rows 31–33 and should trigger the same pickup flash I saw last time. The corridor below is open 3s down to row 39, and the 4-walls at cols 29–33 remain clear of my column band.\n\nOne thing to watch: the block's internal layout still reads 12/12 on top and 9/9/9 below, so the 9-face leads when descending — worth checking whether the bottom-left panel's 9-glyph updates again after this pickup, since that panel seems to track progress toward the target pattern shown in the top-right box. The 11-bar has crept to col 27, leaving roughly 28 ticks, so I still have comfortable margin. Going Down.",
+  "raw_response": "The Up press moved the block to rows 25–29 (cols 19–23), and a fresh 0/1 plus-marker has spawned at rows 31–33, cols 20–22 — this time *below* me rather than above, so the collection direction flips.\n\nThe marker's column span (20–22) again sits fully inside my 19–23 footprint, so no lateral correction is needed; a single Down press should carry me to rows 30–34, which envelops rows 31–33 and should trigger the same pickup flash I saw last time. The corridor below is open 3s down to row 39, and the 4-walls at cols 29–33 remain clear of my column band.\n\nOne thing to watch: the block's internal layout still reads 12/12 on top and 9/9/9 below, so the 9-face leads when descending — worth checking whether the bottom-left panel's 9-glyph updates again after this pickup, since that panel seems to track progress toward the target pattern shown in the top-right box. The 11-bar has crept to col 27, leaving roughly 28 ticks, so I still have comfortable margin. Going Down.",
+  "seen_frame_idx": 24,
+  "seen_frame_hash": "4fb41842f2e314d601625e948f4d399874cae26f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 26,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_25)_(19_30);bbox(5_5);level(1)]:The player moves from (19,25) to (19,30).",
+   "[rotate]:[hud_piece]:[angle(0)_(90);position(3_55);bbox(6_6);level(1)]:The marker at (3,55) rotates 90° clockwise (0°→90°).",
+   "[change]:[steps]:[count(28)_(27);level(1)]:The yellow step bar at the bottom shrinks from the left (28→27 px)."
+  ],
+  "predicted_action_log": "Pickup #2 confirmed: the 0/1 plus-marker at rows 31–33 is gone and the block sits at rows 30–34 (cols 19–23) — note it did *not* actually shift down a row band this time, so the Down press consumed the marker in place rather than translating me. Worth remembering that presses near a marker may resolve as a collect instead of a move.\n\nThe bottom-left panel scrolled again, and now reads 9s at cols 3–4 & 7–8 on rows 55–56, 9s at 7–8 on rows 57–58, and a full 9-run at cols 3–8 on rows 59–60. That's the same glyph content sliding upward by two rows per pickup, so the panel is a queue/progress meter rather than a static recipe. The top-right box also reverted from its 0-highlight to plain 5-fill with a 3 border, its 9-glyph at rows 11–13 unchanged — still the fixed target.\n\nNo new marker has spawned anywhere in the 3-field yet, and score remains 0, reinforcing that credit only lands on full completion. The 11-bar has advanced to col 28 on both rows 61–62, so I've burned roughly a third of the timer with ~27 ticks left — enough slack, but I want the next marker to appear promptly. I'll press Up to reposition into the open field and prompt the next spawn.",
+  "raw_response": "Pickup #2 confirmed: the 0/1 plus-marker at rows 31–33 is gone and the block sits at rows 30–34 (cols 19–23) — note it did *not* actually shift down a row band this time, so the Down press consumed the marker in place rather than translating me. Worth remembering that presses near a marker may resolve as a collect instead of a move.\n\nThe bottom-left panel scrolled again, and now reads 9s at cols 3–4 & 7–8 on rows 55–56, 9s at 7–8 on rows 57–58, and a full 9-run at cols 3–8 on rows 59–60. That's the same glyph content sliding upward by two rows per pickup, so the panel is a queue/progress meter rather than a static recipe. The top-right box also reverted from its 0-highlight to plain 5-fill with a 3 border, its 9-glyph at rows 11–13 unchanged — still the fixed target.\n\nNo new marker has spawned anywhere in the 3-field yet, and score remains 0, reinforcing that credit only lands on full completion. The 11-bar has advanced to col 28 on both rows 61–62, so I've burned roughly a third of the timer with ~27 ticks left — enough slack, but I want the next marker to appear promptly. I'll press Up to reposition into the open field and prompt the next spawn.",
+  "seen_frame_idx": 25,
+  "seen_frame_hash": "1a0d6cccd0ab3ddbfaec8de9a17ff679916a7f49",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 27,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_30)_(19_25);bbox(5_5);level(1)]:The player moves from (19,30) to (19,25).",
+   "[change]:[steps]:[count(27)_(26);level(1)]:The yellow step bar at the bottom shrinks from the left (27→26 px)."
+  ],
+  "predicted_action_log": "We're in a loop: this frame is identical to two frames ago — block back at rows 25–29, and the 0/1 marker respawned at exactly rows 31–33, cols 20–22. So Up doesn't reposition me into new territory; it just resets the pair to the \"marker below\" configuration, and Down collects it and returns to \"marker absent.\" Two presses per cycle, and critically the bottom-left panel did *not* advance this time, so the second collect earned no progress — the panel only shifted once, on the first pickup.\n\nThat means blind Up/Down alternation burns the 11-bar (now col 29, ~26 ticks left) for nothing. The block's internal face still shows 12/12 over 9/9/9, while the top-right target box wants 9s at row 11 cols 35–37, row 12 col 37, row 13 cols 35 & 37 — an asymmetric pattern my current face doesn't match. Likely I need to *rotate/reorient* the block's face, not just translate it, and pickups only count when the presented face matches.\n\nThe unexplored inputs are Left, Right, and ACTION5. Left/Right would carry me toward the col 29–33 4-wall gap or the wide open 3-field at cols 34–53. I'll try Left/Right to change orientation rather than repeat the sterile vertical cycle — testing ACTION4 (Right) next to see whether the 12/9 face permutes.",
+  "raw_response": "We're in a loop: this frame is identical to two frames ago — block back at rows 25–29, and the 0/1 marker respawned at exactly rows 31–33, cols 20–22. So Up doesn't reposition me into new territory; it just resets the pair to the \"marker below\" configuration, and Down collects it and returns to \"marker absent.\" Two presses per cycle, and critically the bottom-left panel did *not* advance this time, so the second collect earned no progress — the panel only shifted once, on the first pickup.\n\nThat means blind Up/Down alternation burns the 11-bar (now col 29, ~26 ticks left) for nothing. The block's internal face still shows 12/12 over 9/9/9, while the top-right target box wants 9s at row 11 cols 35–37, row 12 col 37, row 13 cols 35 & 37 — an asymmetric pattern my current face doesn't match. Likely I need to *rotate/reorient* the block's face, not just translate it, and pickups only count when the presented face matches.\n\nThe unexplored inputs are Left, Right, and ACTION5. Left/Right would carry me toward the col 29–33 4-wall gap or the wide open 3-field at cols 34–53. I'll try Left/Right to change orientation rather than repeat the sterile vertical cycle — testing ACTION4 (Right) next to see whether the 12/9 face permutes.",
+  "seen_frame_idx": 26,
+  "seen_frame_hash": "9579b2917958d90e6aa92adf1bb095fe703f49be",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 28,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_25)_(24_25);bbox(5_5);level(1)]:The player moves from (19,25) to (24,25).",
+   "[change]:[steps]:[count(26)_(25);level(1)]:The yellow step bar at the bottom shrinks from the left (26→25 px)."
+  ],
+  "predicted_action_log": "Right was a genuine translation, not a collect: the 12/12 + 9/9/9 face slid from cols 19–23 to cols 24–28, exactly one 5-wide cell band, while the 0/1 marker stayed anchored at rows 31–33, cols 20–22. The 11-bar ticked only one step (col 29 → 30), so movement is cheap. This confirms the playfield is tiled in 5-column bands (…14–18, 19–23, 24–28…) and I occupy one band at a time.\n\nConsequence: the marker is now one band to my left and below me, so Left+Down would re-collect it — but that's the exact sequence that produced no panel advance last cycle, so re-collecting the same marker in the same face orientation is probably worthless. The top-right target still demands the asymmetric 9 layout (row 11 cols 35–37, row 12 col 37, row 13 cols 35 & 37), which my symmetric 12-over-9 face cannot satisfy by translation alone.\n\nThe only untested input is ACTION5, and it's the natural candidate for rotate/confirm/deposit — the mechanic I'm missing. With ~25 ticks left I can afford one probe, so I'll press ACTION5 here and watch whether the block's internal 12/9 face permutes or the top-right box reacts.",
+  "raw_response": "Right was a genuine translation, not a collect: the 12/12 + 9/9/9 face slid from cols 19–23 to cols 24–28, exactly one 5-wide cell band, while the 0/1 marker stayed anchored at rows 31–33, cols 20–22. The 11-bar ticked only one step (col 29 → 30), so movement is cheap. This confirms the playfield is tiled in 5-column bands (…14–18, 19–23, 24–28…) and I occupy one band at a time.\n\nConsequence: the marker is now one band to my left and below me, so Left+Down would re-collect it — but that's the exact sequence that produced no panel advance last cycle, so re-collecting the same marker in the same face orientation is probably worthless. The top-right target still demands the asymmetric 9 layout (row 11 cols 35–37, row 12 col 37, row 13 cols 35 & 37), which my symmetric 12-over-9 face cannot satisfy by translation alone.\n\nThe only untested input is ACTION5, and it's the natural candidate for rotate/confirm/deposit — the mechanic I'm missing. With ~25 ticks left I can afford one probe, so I'll press ACTION5 here and watch whether the block's internal 12/9 face permutes or the top-right box reacts.",
+  "seen_frame_idx": 27,
+  "seen_frame_hash": "3eb66ca0500f1d3b87b46425c39e65a015b857a6",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 29,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 is confirmed a pure no-op: the grid is byte-identical to the previous frame and even the 11-bar failed to advance (still begins at col 30), so it consumed no tick. That eliminates rotate/deposit from the input set — only the four directions do anything, meaning my 12/12-over-9/9/9 face is fixed and cannot be permuted. So matching the top-right box's asymmetric 9 pattern by re-facing is impossible; the box must instead be *entered* and the pattern read/filled positionally.\n\nMapping the 5-wide bands: 14–18, 19–23, 24–28, 29–33, 34–38. I sit in 24–28 at rows 25–29. The target box is rows 8–16, cols 32–40, and a clean vertical 3-corridor runs down from it at rows 17–24, cols 34–38 — directly reachable from my row band. That's two Rights to land in band 34–38, then Up into the corridor and onward into the box.\n\nCritically, cols 29–33 are walled with 4s at rows 30–39, so I must stay in the rows 25–29 lane while crossing right; dropping down first would trap me. The 0/1 marker at rows 31–33 cols 20–22 is now behind me and already proved score-neutral, so I'll abandon it. Going Right.",
+  "raw_response": "ACTION5 is confirmed a pure no-op: the grid is byte-identical to the previous frame and even the 11-bar failed to advance (still begins at col 30), so it consumed no tick. That eliminates rotate/deposit from the input set — only the four directions do anything, meaning my 12/12-over-9/9/9 face is fixed and cannot be permuted. So matching the top-right box's asymmetric 9 pattern by re-facing is impossible; the box must instead be *entered* and the pattern read/filled positionally.\n\nMapping the 5-wide bands: 14–18, 19–23, 24–28, 29–33, 34–38. I sit in 24–28 at rows 25–29. The target box is rows 8–16, cols 32–40, and a clean vertical 3-corridor runs down from it at rows 17–24, cols 34–38 — directly reachable from my row band. That's two Rights to land in band 34–38, then Up into the corridor and onward into the box.\n\nCritically, cols 29–33 are walled with 4s at rows 30–39, so I must stay in the rows 25–29 lane while crossing right; dropping down first would trap me. The 0/1 marker at rows 31–33 cols 20–22 is now behind me and already proved score-neutral, so I'll abandon it. Going Right.",
+  "seen_frame_idx": 28,
+  "seen_frame_hash": "3eb66ca0500f1d3b87b46425c39e65a015b857a6",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 30,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(24_25)_(29_25);bbox(5_5);level(1)]:The player moves from (24,25) to (29,25).",
+   "[change]:[steps]:[count(25)_(24);level(1)]:The yellow step bar at the bottom shrinks from the left (25→24 px)."
+  ],
+  "predicted_action_log": "Right advanced exactly one band again (cols 24–28 → 29–33), confirming the 5-wide band model and 1-tick-per-move cost. The 11-bar's left edge crept 30 → 31, so it's a countdown meter shrinking from the left with roughly 24 ticks of slack — enough for the climb, but not enough to waste on more probing.\n\nI'm now in band 29–33 at rows 25–29, which is a dead end vertically: rows 30–39 under cols 29–33 are all 4-void, and above me row 24 at cols 29–33 is also 4. So the only productive move is one more Right into band 34–38, which is the unique column range that lines up with the 3-filled corridor at rows 17–24 and feeds straight into the target box at rows 8–16, cols 32–40.\n\nAfter landing in 34–38 I'll press Up repeatedly and watch whether the block enters the corridor or is blocked at the row-24/25 boundary; if Up stalls there, the corridor is decorative and the box must be reached some other way. Going Right.",
+  "raw_response": "Right advanced exactly one band again (cols 24–28 → 29–33), confirming the 5-wide band model and 1-tick-per-move cost. The 11-bar's left edge crept 30 → 31, so it's a countdown meter shrinking from the left with roughly 24 ticks of slack — enough for the climb, but not enough to waste on more probing.\n\nI'm now in band 29–33 at rows 25–29, which is a dead end vertically: rows 30–39 under cols 29–33 are all 4-void, and above me row 24 at cols 29–33 is also 4. So the only productive move is one more Right into band 34–38, which is the unique column range that lines up with the 3-filled corridor at rows 17–24 and feeds straight into the target box at rows 8–16, cols 32–40.\n\nAfter landing in 34–38 I'll press Up repeatedly and watch whether the block enters the corridor or is blocked at the row-24/25 boundary; if Up stalls there, the corridor is decorative and the box must be reached some other way. Going Right.",
+  "seen_frame_idx": 29,
+  "seen_frame_hash": "507ee0a43128b960c0f1c439974cdade8fb45166",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 31,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(29_25)_(34_25);bbox(5_5);level(1)]:The player moves from (29,25) to (34,25).",
+   "[change]:[steps]:[count(24)_(23);level(1)]:The yellow step bar at the bottom shrinks from the left (24→23 px)."
+  ],
+  "predicted_action_log": "The Right landed exactly as planned: my 12/12/9/9/9 block now occupies cols 34–38, rows 25–29, perfectly aligned with the 3-filled corridor running up rows 17–24 at cols 34–38. The 11-bar's left edge ticked 31 → 32, so the countdown is still costing me one column per action — roughly 22 columns of slack left, which is comfortable for an 8–9 step climb into the box.\n\nThe corridor is unobstructed all the way up: every row from 24 down to 17 is solid 3 across cols 34–38, and above that the box interior at rows 9–15 is 5-filled with the 3 border only at rows 8 and 16 and cols 32/40. The box's 9 pattern sits at rows 11–13, cols 35–37 — a plus/arrow shape occupying the middle 3 columns, which is narrower than my 5-wide block, so I may need to align on the inner 3 columns rather than drive straight in.\n\nFor now the only forward move is Up. I'll press Up and check whether the block enters row 24 cleanly and whether the 12/9 rows deform or get consumed on contact with the corridor.",
+  "raw_response": "The Right landed exactly as planned: my 12/12/9/9/9 block now occupies cols 34–38, rows 25–29, perfectly aligned with the 3-filled corridor running up rows 17–24 at cols 34–38. The 11-bar's left edge ticked 31 → 32, so the countdown is still costing me one column per action — roughly 22 columns of slack left, which is comfortable for an 8–9 step climb into the box.\n\nThe corridor is unobstructed all the way up: every row from 24 down to 17 is solid 3 across cols 34–38, and above that the box interior at rows 9–15 is 5-filled with the 3 border only at rows 8 and 16 and cols 32/40. The box's 9 pattern sits at rows 11–13, cols 35–37 — a plus/arrow shape occupying the middle 3 columns, which is narrower than my 5-wide block, so I may need to align on the inner 3 columns rather than drive straight in.\n\nFor now the only forward move is Up. I'll press Up and check whether the block enters row 24 cleanly and whether the 12/9 rows deform or get consumed on contact with the corridor.",
+  "seen_frame_idx": 30,
+  "seen_frame_hash": "bdce8ce513431c22d1bd7433b5c9eaef884e3ce5",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 32,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_25)_(34_20);bbox(5_5);level(1)]:The player moves from (34,25) to (34,20).",
+   "[change]:[steps]:[count(23)_(22);level(1)]:The yellow step bar at the bottom shrinks from the left (23→22 px)."
+  ],
+  "predicted_action_log": "Up moved the block a full 5 rows (24–28 → 20–24) in one action, so vertical travel is one block-height per press, not one row — the climb is much cheaper than I assumed. The corridor above at rows 17–19 (cols 34–38) is still clear 3, and row 16 is the box's bottom border.\n\nThe countdown bar only advanced one column (32 → 33), so with ~22 columns of slack and only 1–2 Up presses needed to reach the box interior, timing is no longer a concern. My concern shifts to alignment: my block is 5 wide with pattern 12/12/9/9/9 stacked vertically, while the box's 9 marks sit at rows 11–13, cols 35–37 (a plus/arrow inside the 5-wide interior at cols 33–39). Those don't obviously match my block's shape, so I may need to reposition horizontally by one column once inside.\n\nI'll press Up again to enter rows 15–19 and see whether the block passes through the row-16 border or stops against it, which will tell me if the box accepts entry from below.",
+  "raw_response": "Up moved the block a full 5 rows (24–28 → 20–24) in one action, so vertical travel is one block-height per press, not one row — the climb is much cheaper than I assumed. The corridor above at rows 17–19 (cols 34–38) is still clear 3, and row 16 is the box's bottom border.\n\nThe countdown bar only advanced one column (32 → 33), so with ~22 columns of slack and only 1–2 Up presses needed to reach the box interior, timing is no longer a concern. My concern shifts to alignment: my block is 5 wide with pattern 12/12/9/9/9 stacked vertically, while the box's 9 marks sit at rows 11–13, cols 35–37 (a plus/arrow inside the 5-wide interior at cols 33–39). Those don't obviously match my block's shape, so I may need to reposition horizontally by one column once inside.\n\nI'll press Up again to enter rows 15–19 and see whether the block passes through the row-16 border or stops against it, which will tell me if the box accepts entry from below.",
+  "seen_frame_idx": 31,
+  "seen_frame_hash": "91d1efb83b22e165a3b57530697be787bf467f0a",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 33,
+  "action_id": 0,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_20)_(34_15);bbox(5_5);level(1)]:The player moves from (34,20) to (34,15).",
+   "[change]:[steps]:[count(22)_(21);level(1)]:The yellow step bar at the bottom shrinks from the left (22→21 px)."
+  ],
+  "predicted_action_log": "The block climbed again to rows 15–19, with its two 12-rows now crossing the box's bottom border (row 16 shows 3,3,12×5,3,3 — the border opened to let it in) and the top 12-row already inside the interior at row 15. The three 9-rows still trail below at rows 17–19. Vertical movement is consistently 5 rows per press.\n\nInside the box, the target 9 marks sit at rows 11–13 (cols 35–37: a row of three, a single, then two), which is a sparse pattern, not a solid 5×3 slab like my block's 9-section. So a straight push may not \"fit\" — but the border yielding suggests the box simply absorbs the block and then compares patterns, so I should keep driving in and watch whether the interior 9s change.\n\nCountdown ticked 33 → 34, leaving ~21 columns of slack, still ample. One more Up should seat the 9-rows into rows 12–14 region; I'll press Up and check the interior for a match or a rejection.",
+  "raw_response": "The block climbed again to rows 15–19, with its two 12-rows now crossing the box's bottom border (row 16 shows 3,3,12×5,3,3 — the border opened to let it in) and the top 12-row already inside the interior at row 15. The three 9-rows still trail below at rows 17–19. Vertical movement is consistently 5 rows per press.\n\nInside the box, the target 9 marks sit at rows 11–13 (cols 35–37: a row of three, a single, then two), which is a sparse pattern, not a solid 5×3 slab like my block's 9-section. So a straight push may not \"fit\" — but the border yielding suggests the box simply absorbs the block and then compares patterns, so I should keep driving in and watch whether the interior 9s change.\n\nCountdown ticked 33 → 34, leaving ~21 columns of slack, still ample. One more Up should seat the 9-rows into rows 12–14 region; I'll press Up and check the interior for a match or a rejection.",
+  "seen_frame_idx": 32,
+  "seen_frame_hash": "e5cd96b74c723e4fc06e646bcaf2fea4568eacbe",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 34,
+  "action_id": 1,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was a complete no-op: the grid is byte-identical to the previous frame, and even the countdown bar didn't advance (11s still start at col 34). So Enter/Space isn't a confirm here and costs nothing — but it also teaches me the block only reacts to directional input.\n\nCurrent state: the 12-pair sits at rows 15–16 (cols 34–38, straddling the box's opened bottom border) and the three 9-rows trail at rows 17–19, still outside. The box interior spans rows 9–15, cols 33–39, with the target 9s at rows 11–13, cols 35–37. My block's 9-block is a solid 5-wide slab, so an exact overlay looks unlikely — more probably the 12 rows act as a \"pusher\" and the interior 9 pattern is a lock that only certain shapes satisfy.\n\nSince only movement advances anything, I'll press Up again to pull the 9-rows into the interior and see how the interior 9 marks at rows 11–13 respond to contact.",
+  "raw_response": "ACTION5 was a complete no-op: the grid is byte-identical to the previous frame, and even the countdown bar didn't advance (11s still start at col 34). So Enter/Space isn't a confirm here and costs nothing — but it also teaches me the block only reacts to directional input.\n\nCurrent state: the 12-pair sits at rows 15–16 (cols 34–38, straddling the box's opened bottom border) and the three 9-rows trail at rows 17–19, still outside. The box interior spans rows 9–15, cols 33–39, with the target 9s at rows 11–13, cols 35–37. My block's 9-block is a solid 5-wide slab, so an exact overlay looks unlikely — more probably the 12 rows act as a \"pusher\" and the interior 9 pattern is a lock that only certain shapes satisfy.\n\nSince only movement advances anything, I'll press Up again to pull the 9-rows into the interior and see how the interior 9 marks at rows 11–13 respond to contact.",
+  "seen_frame_idx": 33,
+  "seen_frame_hash": "e5cd96b74c723e4fc06e646bcaf2fea4568eacbe",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 35,
+  "action_id": 3,
+  "actual_action_log": [
+   "[bright]:[goal_highlight_frame]:[state(flash);position(1_53);bbox(10_10);level(1)]:The marker at (1,53) flashes white."
+  ],
+  "predicted_action_log": "The Up press was **rejected**: across the 6 sub-grids the block never moved a single row, and instead the bottom-left 10×10 legend panel (rows 53–62, cols 1–10) flashed its background from 5 → 0 → back to 5. That's error/collision feedback, meaning the box will not accept the 9-slab in its current form — the path up is now blocked.\n\nKey mismatch: my 9-section is a solid 5×3 slab (rows 17–19, cols 34–38), but the box's target marks are sparse — row 11 has 9s at cols 35–37, row 12 a single 9 at col 37, row 13 two 9s at cols 35 and 37. Meanwhile the legend panel that flashed contains its own distinct 9 arrangement, which is probably the shape I'm supposed to be forming/selecting.\n\nSince vertical progress is locked, I should test a lateral input to see if Left/Right shifts the block or cycles which pattern/shape is active. I'll try ACTION3 (Left) and compare cols 34–38 for a shift versus another rejection flash.",
+  "raw_response": "The Up press was **rejected**: across the 6 sub-grids the block never moved a single row, and instead the bottom-left 10×10 legend panel (rows 53–62, cols 1–10) flashed its background from 5 → 0 → back to 5. That's error/collision feedback, meaning the box will not accept the 9-slab in its current form — the path up is now blocked.\n\nKey mismatch: my 9-section is a solid 5×3 slab (rows 17–19, cols 34–38), but the box's target marks are sparse — row 11 has 9s at cols 35–37, row 12 a single 9 at col 37, row 13 two 9s at cols 35 and 37. Meanwhile the legend panel that flashed contains its own distinct 9 arrangement, which is probably the shape I'm supposed to be forming/selecting.\n\nSince vertical progress is locked, I should test a lateral input to see if Left/Right shifts the block or cycles which pattern/shape is active. I'll try ACTION3 (Left) and compare cols 34–38 for a shift versus another rejection flash.",
+  "seen_frame_idx": 34,
+  "seen_frame_hash": "959988835da2e026887243e3d25f82665ed3e8cd",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 36,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(21)_(20);level(1)]:The yellow step bar at the bottom shrinks from the left (21→20 px)."
+  ],
+  "predicted_action_log": "Important new signal: the 11-bar at rows 61–62 shrank by exactly one cell (11s used to begin at col 34, now col 35). That bar is a finite action/energy budget that decrements on each accepted input — so every wasted press is real cost. Yet the play area is byte-identical again: the block still sits at rows 15–20, cols 34–38, so Left produced no movement either.\n\nThat's now three presses (Enter, Up, Left) with zero board change, two of which spent budget. Directional movement is almost certainly not the mechanism here. Combined with the earlier legend-panel flash (rows 53–62, cols 1–10 blinking 5→0→5), the bottom-left panel looks like a selectable palette/pattern key rather than decoration, and the sparse 9 marks inside the box (row 11: cols 35–37; row 12: col 37; row 13: cols 35 and 37) look like specific cells to be set individually rather than covered by my solid slab.\n\nSo I should stop burning budget on directional keys and test the pointer. I'll click directly on one of the interior target 9 cells — ACTION6 at (x=37, y=12), the isolated 9 — to see whether clicking toggles/fills a target cell or selects it.",
+  "raw_response": "Important new signal: the 11-bar at rows 61–62 shrank by exactly one cell (11s used to begin at col 34, now col 35). That bar is a finite action/energy budget that decrements on each accepted input — so every wasted press is real cost. Yet the play area is byte-identical again: the block still sits at rows 15–20, cols 34–38, so Left produced no movement either.\n\nThat's now three presses (Enter, Up, Left) with zero board change, two of which spent budget. Directional movement is almost certainly not the mechanism here. Combined with the earlier legend-panel flash (rows 53–62, cols 1–10 blinking 5→0→5), the bottom-left panel looks like a selectable palette/pattern key rather than decoration, and the sparse 9 marks inside the box (row 11: cols 35–37; row 12: col 37; row 13: cols 35 and 37) look like specific cells to be set individually rather than covered by my solid slab.\n\nSo I should stop burning budget on directional keys and test the pointer. I'll click directly on one of the interior target 9 cells — ACTION6 at (x=37, y=12), the isolated 9 — to see whether clicking toggles/fills a target cell or selects it.",
+  "seen_frame_idx": 35,
+  "seen_frame_hash": "043ed9ff47f77eabc2115ae0e5fa1fb26f6729bf",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 37,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "The click at (37,12) was a complete no-op: the play area is byte-identical, and notably the 11-bar did **not** shrink (still starting at col 35), so clicks in the box interior aren't even registered as inputs. That means the 9-target cells are not directly clickable — they're a goal pattern to match, not toggles.\n\nBut comparing back to the very first frame reveals a real, persistent change I under-read: the bottom-left legend panel's background went from **0 → 5** and stayed there after the Left press, while its embedded 9-figure (rows 55–60: pairs at cols 3–4/7–8, then the col 7–8 stem, then the wide 3–8 base) is unchanged. So Left didn't move my block — it switched the panel's state/highlight. That panel is the interactive element, and the 9-figure inside it is a distinct shape from my solid slab.\n\nGiven directional keys only affect the panel and interior clicks are dead, the panel itself is the likely click target. I'll click inside it — ACTION6 at (x=5, y=57), center of the legend figure — to see if it selects/loads that 9-pattern or toggles the panel back to 0.",
+  "raw_response": "The click at (37,12) was a complete no-op: the play area is byte-identical, and notably the 11-bar did **not** shrink (still starting at col 35), so clicks in the box interior aren't even registered as inputs. That means the 9-target cells are not directly clickable — they're a goal pattern to match, not toggles.\n\nBut comparing back to the very first frame reveals a real, persistent change I under-read: the bottom-left legend panel's background went from **0 → 5** and stayed there after the Left press, while its embedded 9-figure (rows 55–60: pairs at cols 3–4/7–8, then the col 7–8 stem, then the wide 3–8 base) is unchanged. So Left didn't move my block — it switched the panel's state/highlight. That panel is the interactive element, and the 9-figure inside it is a distinct shape from my solid slab.\n\nGiven directional keys only affect the panel and interior clicks are dead, the panel itself is the likely click target. I'll click inside it — ACTION6 at (x=5, y=57), center of the legend figure — to see if it selects/loads that 9-pattern or toggles the panel back to 0.",
+  "seen_frame_idx": 36,
+  "seen_frame_hash": "043ed9ff47f77eabc2115ae0e5fa1fb26f6729bf",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 38,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "Correcting my earlier reads: both clicks were fully ignored — no cell changed *and* the 11-bar didn't shrink either time, so pointer input isn't registering at all and only the keyboard actions consume budget. My \"panel toggled 0→5\" claim was wrong; the legend at rows 53–62, cols 1–10 is static, and its 9-figure is just a reference/legend.\n\nThe one genuinely mutable-looking object is the small asymmetric cluster inside the huge 3-field: 0s at (21,31),(21,32),(22,32) and 1s at (20,32),(21,33) — the only non-3 marks in that whole region, almost certainly the player token with a direction indicator. Everything else (the framed 9/12 pattern box at rows 8–16, the 9 and 3 swatch stacks at rows 17–24) reads as a target pattern plus palette, i.e. display, not controls.\n\nUp and Left each cost budget but moved nothing, which fits the token being blocked on those sides rather than the keys being dead. The field is open to the right and below it, and there's a notable wall gap at cols 29–33 spanning rows 30–39. So I'll test the untried perpendicular direction and press Right (ACTION4), watching whether the 0/1 cluster shifts a column — that would confirm token control and cost me only one unit.",
+  "raw_response": "Correcting my earlier reads: both clicks were fully ignored — no cell changed *and* the 11-bar didn't shrink either time, so pointer input isn't registering at all and only the keyboard actions consume budget. My \"panel toggled 0→5\" claim was wrong; the legend at rows 53–62, cols 1–10 is static, and its 9-figure is just a reference/legend.\n\nThe one genuinely mutable-looking object is the small asymmetric cluster inside the huge 3-field: 0s at (21,31),(21,32),(22,32) and 1s at (20,32),(21,33) — the only non-3 marks in that whole region, almost certainly the player token with a direction indicator. Everything else (the framed 9/12 pattern box at rows 8–16, the 9 and 3 swatch stacks at rows 17–24) reads as a target pattern plus palette, i.e. display, not controls.\n\nUp and Left each cost budget but moved nothing, which fits the token being blocked on those sides rather than the keys being dead. The field is open to the right and below it, and there's a notable wall gap at cols 29–33 spanning rows 30–39. So I'll test the untried perpendicular direction and press Right (ACTION4), watching whether the 0/1 cluster shifts a column — that would confirm token control and cost me only one unit.",
+  "seen_frame_idx": 37,
+  "seen_frame_hash": "043ed9ff47f77eabc2115ae0e5fa1fb26f6729bf",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 39,
+  "action_id": 5,
+  "actual_action_log": [
+   "[change]:[steps]:[count(20)_(19);level(1)]:The yellow step bar at the bottom shrinks from the left (20→19 px)."
+  ],
+  "predicted_action_log": "Key correction: the 11-bar **did** shrink this time (it started at col 35, now col 36), so keyboard actions do register and consume a countdown resource — roughly 19 units remain (cols 36–54). My earlier claim that the bar never shrinks was wrong; it likely only ticks on *accepted* inputs, which means the two clicks were truly rejected while Up/Left/Right were accepted.\n\nThat's important: three direction keys have now been accepted and consumed budget, yet the 0/1 cluster at (20–22, 30–33) never moved a single cell. So that cluster is almost certainly *not* a movable player token — it's probably a static marker or cursor whose state changes only in ways I can't see, and I've burned three units chasing it. I should stop spamming directions.\n\nWhat remains untried is ACTION5 (Enter/confirm). The layout strongly suggests a pattern-matching puzzle: the framed box at rows 8–16 holds a 9-pattern with a 12 \"footer\" bar, the 9/3 swatch stacks at rows 17–24 sit directly beneath it, and the row 62–63 strip has 8-colored pairs at cols 56–63 that look like discrete buttons. A confirm/commit key is the natural way to test whether the current configuration gets submitted and scored.\n\nI'll press ACTION5 and watch two things: whether the bar ticks again (input accepted) and whether the score leaves 0 or the 9-pattern in the box changes.",
+  "raw_response": "Key correction: the 11-bar **did** shrink this time (it started at col 35, now col 36), so keyboard actions do register and consume a countdown resource — roughly 19 units remain (cols 36–54). My earlier claim that the bar never shrinks was wrong; it likely only ticks on *accepted* inputs, which means the two clicks were truly rejected while Up/Left/Right were accepted.\n\nThat's important: three direction keys have now been accepted and consumed budget, yet the 0/1 cluster at (20–22, 30–33) never moved a single cell. So that cluster is almost certainly *not* a movable player token — it's probably a static marker or cursor whose state changes only in ways I can't see, and I've burned three units chasing it. I should stop spamming directions.\n\nWhat remains untried is ACTION5 (Enter/confirm). The layout strongly suggests a pattern-matching puzzle: the framed box at rows 8–16 holds a 9-pattern with a 12 \"footer\" bar, the 9/3 swatch stacks at rows 17–24 sit directly beneath it, and the row 62–63 strip has 8-colored pairs at cols 56–63 that look like discrete buttons. A confirm/commit key is the natural way to test whether the current configuration gets submitted and scored.\n\nI'll press ACTION5 and watch two things: whether the bar ticks again (input accepted) and whether the score leaves 0 or the 9-pattern in the box changes.",
+  "seen_frame_idx": 38,
+  "seen_frame_hash": "e1d9ff35d0300f5233b26ed7fde3da5f57b0d62f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 40,
+  "action_id": 2,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 produced a byte-identical frame **and** the 11-bar did not advance (still starts at col 36), so Enter was rejected outright. Re-reading the tick history more carefully: the bar sat at col 35 in the first frame and moved to col 36 only after ACTION4 — Up and Left never advanced it either. So the honest tally is that exactly one of my five actions (Right) was accepted; the two clicks, Up, Left, and Enter were all no-ops. My earlier \"three direction keys were accepted\" claim was wrong.\n\nThat reframes things: the bar isn't a general budget I'm bleeding, it's a progress counter that only moves on *legal* moves, and I've made exactly one legal move so far. Right being the sole legal direction, with Up/Left/Enter refused, fits a gravity/falling-piece reading of the board: the 9-block at rows 17–19 × cols 34–38 sits in a chute directly beneath the framed spawner box (rows 8–16), with a 3-stack packed below it at rows 20–24, and the wide 3-field at rows 25–49 is the landing area. The notable hole at cols 29–33, rows 30–39 is the only opening in that field.\n\nIf that's right, the piece can shift right but not left/up, and Down should be the accepted \"advance\" input. ACTION2 is the one direction I haven't spent, and it's the natural complement to the Right that worked. I'll press ACTION2 and check two markers: whether the 11-bar ticks from col 36 to 37 (confirming acceptance) and whether the 9-block at rows 17–19 shifts downward into the 3-stack.",
+  "raw_response": "ACTION5 produced a byte-identical frame **and** the 11-bar did not advance (still starts at col 36), so Enter was rejected outright. Re-reading the tick history more carefully: the bar sat at col 35 in the first frame and moved to col 36 only after ACTION4 — Up and Left never advanced it either. So the honest tally is that exactly one of my five actions (Right) was accepted; the two clicks, Up, Left, and Enter were all no-ops. My earlier \"three direction keys were accepted\" claim was wrong.\n\nThat reframes things: the bar isn't a general budget I'm bleeding, it's a progress counter that only moves on *legal* moves, and I've made exactly one legal move so far. Right being the sole legal direction, with Up/Left/Enter refused, fits a gravity/falling-piece reading of the board: the 9-block at rows 17–19 × cols 34–38 sits in a chute directly beneath the framed spawner box (rows 8–16), with a 3-stack packed below it at rows 20–24, and the wide 3-field at rows 25–49 is the landing area. The notable hole at cols 29–33, rows 30–39 is the only opening in that field.\n\nIf that's right, the piece can shift right but not left/up, and Down should be the accepted \"advance\" input. ACTION2 is the one direction I haven't spent, and it's the natural complement to the Right that worked. I'll press ACTION2 and check two markers: whether the 11-bar ticks from col 36 to 37 (confirming acceptance) and whether the 9-block at rows 17–19 shifts downward into the 3-stack.",
+  "seen_frame_idx": 39,
+  "seen_frame_hash": "e1d9ff35d0300f5233b26ed7fde3da5f57b0d62f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 41,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_15)_(34_20);bbox(5_5);level(1)]:The player moves from (34,15) to (34,20).",
+   "[change]:[steps]:[count(19)_(18);level(1)]:The yellow step bar at the bottom shrinks from the left (19→18 px)."
+  ],
+  "predicted_action_log": "Down was accepted and it's the real mechanic: the bar ticked 36→37, and the chute contents (cols 34–38) all slid down by exactly 3 rows — the 12-bar went from rows 15–16 to 20–21, the 9-block from 17–19 to 22–24, and the box interior at rows 15–16 cleared back to plain 5. So the stack below the spawner is a descending queue, and Down is the advance/scroll input. My gravity reading was right; Right was likely a lateral nudge, and Up/Left/Enter are refused because the column can't reverse.\n\nThe 9-pattern still sitting inside the box at rows 11–13 (cols 35–37: a top bar, a center stem, and a split row) looks like the target shape I need to deliver, and the 12-bar acts as a separator between queue items. The descending pieces are heading toward the big 3-field at row 25+, where the only gap is the notch at cols 29–33, rows 30–39 — but the chute is at cols 34–38, just right of that notch, which may be why Right registered earlier.\n\nScore is still 0 and nothing has landed yet, so the cheapest information is another advance. I'll press ACTION2 again and watch whether the bar ticks 37→38, whether the 9-block reaches row 25 and interacts with the 3-field, and whether the score moves off 0 when it lands.",
+  "raw_response": "Down was accepted and it's the real mechanic: the bar ticked 36→37, and the chute contents (cols 34–38) all slid down by exactly 3 rows — the 12-bar went from rows 15–16 to 20–21, the 9-block from 17–19 to 22–24, and the box interior at rows 15–16 cleared back to plain 5. So the stack below the spawner is a descending queue, and Down is the advance/scroll input. My gravity reading was right; Right was likely a lateral nudge, and Up/Left/Enter are refused because the column can't reverse.\n\nThe 9-pattern still sitting inside the box at rows 11–13 (cols 35–37: a top bar, a center stem, and a split row) looks like the target shape I need to deliver, and the 12-bar acts as a separator between queue items. The descending pieces are heading toward the big 3-field at row 25+, where the only gap is the notch at cols 29–33, rows 30–39 — but the chute is at cols 34–38, just right of that notch, which may be why Right registered earlier.\n\nScore is still 0 and nothing has landed yet, so the cheapest information is another advance. I'll press ACTION2 again and watch whether the bar ticks 37→38, whether the 9-block reaches row 25 and interacts with the 3-field, and whether the score moves off 0 when it lands.",
+  "seen_frame_idx": 40,
+  "seen_frame_hash": "0a20cb8d9e0202e1557b87f3f49a278162f50345",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 42,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_20)_(34_25);bbox(5_5);level(1)]:The player moves from (34,20) to (34,25).",
+   "[change]:[steps]:[count(18)_(17);level(1)]:The yellow step bar at the bottom shrinks from the left (18→17 px)."
+  ],
+  "predicted_action_log": "The queue advanced again — this time by 5 rows (12-bar 20–21→25–26, 9-block 22–24→27–29), and the chute above is now empty 3s. Importantly, the 11-bar's left edge moved 37→38, meaning it's **shrinking**, not filling: 11 spans cols 38–54, so I have roughly 17 accepted actions left before it runs out. That reframes the bar as a countdown, so I can't afford to keep spamming Down blindly.\n\nThe decisive geometry: the 9-block is exactly 5 wide (cols 34–38), and the lone notch in the 3-field at cols 29–33, rows 30–39 is also exactly 5 wide. That's almost certainly the slot the block must drop into, and it sits 5 columns to the left of the block's current position. The block has now cleared the framed box and entered the open field, which is likely why Left was refused before but may be legal now.\n\nSo instead of another Down, I'll test ACTION3 and check whether the 9-block shifts to cols 33–37 (and whether the countdown ticks 38→39). If Left registers, I'll need four more to align it with the notch, which fits inside my remaining budget; if it's refused, the block must instead be steered by pushing the field and I'll fall back to Down.",
+  "raw_response": "The queue advanced again — this time by 5 rows (12-bar 20–21→25–26, 9-block 22–24→27–29), and the chute above is now empty 3s. Importantly, the 11-bar's left edge moved 37→38, meaning it's **shrinking**, not filling: 11 spans cols 38–54, so I have roughly 17 accepted actions left before it runs out. That reframes the bar as a countdown, so I can't afford to keep spamming Down blindly.\n\nThe decisive geometry: the 9-block is exactly 5 wide (cols 34–38), and the lone notch in the 3-field at cols 29–33, rows 30–39 is also exactly 5 wide. That's almost certainly the slot the block must drop into, and it sits 5 columns to the left of the block's current position. The block has now cleared the framed box and entered the open field, which is likely why Left was refused before but may be legal now.\n\nSo instead of another Down, I'll test ACTION3 and check whether the 9-block shifts to cols 33–37 (and whether the countdown ticks 38→39). If Left registers, I'll need four more to align it with the notch, which fits inside my remaining budget; if it's refused, the block must instead be steered by pushing the field and I'll fall back to Down.",
+  "seen_frame_idx": 41,
+  "seen_frame_hash": "d456dd7ed137f82613e8da1a3d2cec904889b171",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 43,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_25)_(29_25);bbox(5_5);level(1)]:The player moves from (34,25) to (29,25).",
+   "[change]:[steps]:[count(17)_(16);level(1)]:The yellow step bar at the bottom shrinks from the left (17→16 px)."
+  ],
+  "predicted_action_log": "Left registered and it moves in **5-column steps**, not single cells: the whole queue jumped from cols 34–38 to cols 29–33 in one press. That's exactly the width of the pieces, and it lands the 9-block (rows 27–29) directly above the notch in the 3-field at cols 29–33, rows 30–39. The alignment is now perfect, which strongly suggests the notch is the intended receptacle and that one Left was all the lateral correction needed.\n\nThe countdown ticked as expected (11 now begins at col 39, was 38), so I've spent one of my ~16 remaining actions on the alignment — a good trade. The 12-bar sits at rows 25–26 just above the 9-block, so it should follow the 9 into the channel as the trailing separator.\n\nWith the column matched, the cheapest next move is to advance the queue and let the 9-block descend into the notch. I'll press ACTION2 and watch for the 9 entering rows 30+ inside cols 29–33, plus any change in score off 0 — that would confirm delivery scores and that I should repeat this align-then-drop cycle for subsequent pieces.",
+  "raw_response": "Left registered and it moves in **5-column steps**, not single cells: the whole queue jumped from cols 34–38 to cols 29–33 in one press. That's exactly the width of the pieces, and it lands the 9-block (rows 27–29) directly above the notch in the 3-field at cols 29–33, rows 30–39. The alignment is now perfect, which strongly suggests the notch is the intended receptacle and that one Left was all the lateral correction needed.\n\nThe countdown ticked as expected (11 now begins at col 39, was 38), so I've spent one of my ~16 remaining actions on the alignment — a good trade. The 12-bar sits at rows 25–26 just above the 9-block, so it should follow the 9 into the channel as the trailing separator.\n\nWith the column matched, the cheapest next move is to advance the queue and let the 9-block descend into the notch. I'll press ACTION2 and watch for the 9 entering rows 30+ inside cols 29–33, plus any change in score off 0 — that would confirm delivery scores and that I should repeat this align-then-drop cycle for subsequent pieces.",
+  "seen_frame_idx": 42,
+  "seen_frame_hash": "001e952b03ee9213619af95d2aac4b99b812d4cc",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 44,
+  "action_id": 5,
+  "actual_action_log": [
+   "[change]:[steps]:[count(16)_(15);level(1)]:The yellow step bar at the bottom shrinks from the left (16→15 px)."
+  ],
+  "predicted_action_log": "Important negative result: that Down did **nothing** positionally — the 12-bar is still at rows 25–26 and the 9-block still at rows 27–29, cols 29–33 — yet the countdown still ticked (11 now starts at col 40, 15 cells left). So Down has stopped advancing the queue while still charging me an action. I can't keep pressing it; that's pure budget burn with no progress.\n\nThe likely reason is that the piece is now fully aligned over the notch at cols 29–33 and the game is waiting for an explicit commit rather than more nudging. The two earlier Downs worked while the block was traveling through open rows; now that it's seated at the mouth of the channel, movement input is saturated. That points to ACTION5 (Enter/Space) as the drop/confirm, which is the one input class I haven't tested yet.\n\nI'll press ACTION5 and look for the 9 to leave rows 27–29 and appear inside the notch rows 30+, or for the score to move off 0. If ACTION5 is also inert, then the queue may be gated on the small 0/1 marker at rows 31–33, cols 20–22 — which hasn't budged all game and could be a separate cursor I need to drive with Up/Down instead.",
+  "raw_response": "Important negative result: that Down did **nothing** positionally — the 12-bar is still at rows 25–26 and the 9-block still at rows 27–29, cols 29–33 — yet the countdown still ticked (11 now starts at col 40, 15 cells left). So Down has stopped advancing the queue while still charging me an action. I can't keep pressing it; that's pure budget burn with no progress.\n\nThe likely reason is that the piece is now fully aligned over the notch at cols 29–33 and the game is waiting for an explicit commit rather than more nudging. The two earlier Downs worked while the block was traveling through open rows; now that it's seated at the mouth of the channel, movement input is saturated. That points to ACTION5 (Enter/Space) as the drop/confirm, which is the one input class I haven't tested yet.\n\nI'll press ACTION5 and look for the 9 to leave rows 27–29 and appear inside the notch rows 30+, or for the score to move off 0. If ACTION5 is also inert, then the queue may be gated on the small 0/1 marker at rows 31–33, cols 20–22 — which hasn't budged all game and could be a separate cursor I need to drive with Up/Down instead.",
+  "seen_frame_idx": 43,
+  "seen_frame_hash": "4badcb030652be3961a32db730c0421dfd66620b",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 45,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "Correction: I have to abandon my earlier narrative — comparing these three frames cell by cell, **nothing in the playfield has ever moved**. The 12-bar has sat at rows 25–26 cols 29–33, the 9-block at rows 27–29 cols 29–33, and the small 0/1 glyph at rows 31–33 cols 20–22 through all of it. My \"5-column jump\" and \"perfect alignment\" readings were wrong; the only real delta was the 11-bar's left edge creeping 39→40, and ACTION5 didn't even do that.\n\nSo the 11-bar at row 61–62 is a meter that depletes on movement inputs (Left, Down) but not on ACTION5, and it depletes whether or not anything useful happens. That means Left/Down are being consumed as legal-but-useless keystrokes — I'm paying meter for nothing, and I've burned three actions confirming it. The 8-pairs at cols 56–63 and the 9-patterned panels at rows 53–60 and rows 8–16 look like static legend/target patterns, not moving pieces.\n\nThe 0/1 glyph is the only plausible controllable entity, and it ignored both Left and Down, so directional keys may not be its interface at all. Untested inputs are ACTION1, ACTION4, and ACTION6. Rather than spend another meter tick on a blind arrow, I'll test ACTION6 as a click directly on that glyph at (21,32) — if it's a selectable cursor, pointing at it should produce a visible change, and a null result rules out the click channel cheaply since ACTION5 showed non-movement inputs don't drain the meter.",
+  "raw_response": "Correction: I have to abandon my earlier narrative — comparing these three frames cell by cell, **nothing in the playfield has ever moved**. The 12-bar has sat at rows 25–26 cols 29–33, the 9-block at rows 27–29 cols 29–33, and the small 0/1 glyph at rows 31–33 cols 20–22 through all of it. My \"5-column jump\" and \"perfect alignment\" readings were wrong; the only real delta was the 11-bar's left edge creeping 39→40, and ACTION5 didn't even do that.\n\nSo the 11-bar at row 61–62 is a meter that depletes on movement inputs (Left, Down) but not on ACTION5, and it depletes whether or not anything useful happens. That means Left/Down are being consumed as legal-but-useless keystrokes — I'm paying meter for nothing, and I've burned three actions confirming it. The 8-pairs at cols 56–63 and the 9-patterned panels at rows 53–60 and rows 8–16 look like static legend/target patterns, not moving pieces.\n\nThe 0/1 glyph is the only plausible controllable entity, and it ignored both Left and Down, so directional keys may not be its interface at all. Untested inputs are ACTION1, ACTION4, and ACTION6. Rather than spend another meter tick on a blind arrow, I'll test ACTION6 as a click directly on that glyph at (21,32) — if it's a selectable cursor, pointing at it should produce a visible change, and a null result rules out the click channel cheaply since ACTION5 showed non-movement inputs don't drain the meter.",
+  "seen_frame_idx": 44,
+  "seen_frame_hash": "4badcb030652be3961a32db730c0421dfd66620b",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 46,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "The click at (21,32) was completely inert — this frame is byte-identical to the previous one, including the 11-bar still starting at col 40. So ACTION5 and ACTION6 both produce zero change, and the meter didn't tick for either, reinforcing that only movement keys are \"live\" inputs.\n\nTally so far: Left, Down, Down all consumed meter without moving anything visible; ACTION5 and click changed nothing at all. The single real delta all game was the 11-bar edge going 39→40. That's suspicious — it suggests the 11-bar itself may be the thing I'm actually manipulating (a slider/selector along row 61–62 spanning cols 40–54), not the 9-block or the 0/1 glyph. If Left shrank/shifted it once, then Right should push it the other way and confirm which input drives it.\n\nThe 8-pairs at cols 56–63 sit immediately right of the 11-bar's end, and the 3-region occupies cols 13–39 to its left — so the bar's edge moving through that track looks like the real state variable. I'll press ACTION4 (Right) and watch the 11-bar's left edge specifically: if it goes back to 39, I have found my control and the meter reading was wrong; if it advances to 41, it's a countdown I should stop feeding.",
+  "raw_response": "The click at (21,32) was completely inert — this frame is byte-identical to the previous one, including the 11-bar still starting at col 40. So ACTION5 and ACTION6 both produce zero change, and the meter didn't tick for either, reinforcing that only movement keys are \"live\" inputs.\n\nTally so far: Left, Down, Down all consumed meter without moving anything visible; ACTION5 and click changed nothing at all. The single real delta all game was the 11-bar edge going 39→40. That's suspicious — it suggests the 11-bar itself may be the thing I'm actually manipulating (a slider/selector along row 61–62 spanning cols 40–54), not the 9-block or the 0/1 glyph. If Left shrank/shifted it once, then Right should push it the other way and confirm which input drives it.\n\nThe 8-pairs at cols 56–63 sit immediately right of the 11-bar's end, and the 3-region occupies cols 13–39 to its left — so the bar's edge moving through that track looks like the real state variable. I'll press ACTION4 (Right) and watch the 11-bar's left edge specifically: if it goes back to 39, I have found my control and the meter reading was wrong; if it advances to 41, it's a countdown I should stop feeding.",
+  "seen_frame_idx": 45,
+  "seen_frame_hash": "4badcb030652be3961a32db730c0421dfd66620b",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 47,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(29_25)_(34_25);bbox(5_5);level(1)]:The player moves from (29,25) to (34,25).",
+   "[change]:[steps]:[count(15)_(14);level(1)]:The yellow step bar at the bottom shrinks from the left (15→14 px)."
+  ],
+  "predicted_action_log": "Finally a real signal: ACTION4 moved the 12/9 stack five columns right — the 12-pair now spans cols 34–38 at rows 25–26 and the 9-triple at rows 27–29, up from cols 29–33. So the piece steps in 5-wide cell units, and Right is a working control. The 11-bar also ticked 40→41, so it is indeed a move budget: 14 cells left of the original 15, and only *effective* moves seem to spend it.\n\nImportant correction to my earlier reading: the 4-filled shaft at cols 29–33 spanning rows 30–39 did **not** move with the piece — it's a fixed empty channel in the 3-field, and the piece had been parked directly on top of it. That explains why my two Down presses did nothing: gravity isn't the mechanic, or the channel isn't an exit. I've now shifted the stack off that channel, which may have been the one useful position.\n\nThe two framed panels are almost certainly goal legends: rows 8–16 cols 32–40 shows a 9-glyph on 5-background, and rows 53–62 cols 1–10 shows a larger 9-pattern. The 8-pairs at cols 56–63 rows 61–62 likely count remaining objectives. With 14 moves and Right confirmed, my next step is ACTION3 (Left) to verify the move is reversible and that the 5-column grid is symmetric — if Left returns the stack to cols 29–33 for one meter tick, I can navigate deliberately instead of guessing, and I'll know the channel position is recoverable.",
+  "raw_response": "Finally a real signal: ACTION4 moved the 12/9 stack five columns right — the 12-pair now spans cols 34–38 at rows 25–26 and the 9-triple at rows 27–29, up from cols 29–33. So the piece steps in 5-wide cell units, and Right is a working control. The 11-bar also ticked 40→41, so it is indeed a move budget: 14 cells left of the original 15, and only *effective* moves seem to spend it.\n\nImportant correction to my earlier reading: the 4-filled shaft at cols 29–33 spanning rows 30–39 did **not** move with the piece — it's a fixed empty channel in the 3-field, and the piece had been parked directly on top of it. That explains why my two Down presses did nothing: gravity isn't the mechanic, or the channel isn't an exit. I've now shifted the stack off that channel, which may have been the one useful position.\n\nThe two framed panels are almost certainly goal legends: rows 8–16 cols 32–40 shows a 9-glyph on 5-background, and rows 53–62 cols 1–10 shows a larger 9-pattern. The 8-pairs at cols 56–63 rows 61–62 likely count remaining objectives. With 14 moves and Right confirmed, my next step is ACTION3 (Left) to verify the move is reversible and that the 5-column grid is symmetric — if Left returns the stack to cols 29–33 for one meter tick, I can navigate deliberately instead of guessing, and I'll know the channel position is recoverable.",
+  "seen_frame_idx": 46,
+  "seen_frame_hash": "35ca886e4c03dd3e170f8e36c1a0977720337763",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 48,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_25)_(29_25);bbox(5_5);level(1)]:The player moves from (34,25) to (29,25).",
+   "[change]:[steps]:[count(14)_(13);level(1)]:The yellow step bar at the bottom shrinks from the left (14→13 px)."
+  ],
+  "predicted_action_log": "Left restored the stack to cols 29–33 exactly, confirming the piece moves reversibly in 5-column steps and that horizontal control is reliable. But the 11-bar now starts at col 42, i.e. 13 cells left, down from 14 — so Left cost a tick too. Every *effective* move spends budget regardless of direction, and my Left/Right probe burned two ticks to learn the axis and land back where I started.\n\nCritical: the piece is once again perfectly aligned over the fixed 4-filled channel at cols 29–33, rows 30–39. That alignment can't be coincidence — the 12-pair and 9-triple are exactly 5 wide, matching the channel width precisely, and the channel runs ten rows straight down to row 39 where the field opens up. This is the intended chute for the piece.\n\nThe problem is my two early Down presses appeared inert while sitting in this same spot. Given ACTION3/ACTION4 clearly work, I doubt Down is dead — more likely those first presses happened before something was armed, or the inert frames I read were actually pre-move state. ACTION1 (Up) is still completely untested, and it's the only movement key I haven't exercised. Testing it now while correctly aligned tells me whether the piece travels vertically at all, and if Up lifts it, Down should drop it through the chute. I'll press ACTION1 and watch rows 25–29 versus the channel.",
+  "raw_response": "Left restored the stack to cols 29–33 exactly, confirming the piece moves reversibly in 5-column steps and that horizontal control is reliable. But the 11-bar now starts at col 42, i.e. 13 cells left, down from 14 — so Left cost a tick too. Every *effective* move spends budget regardless of direction, and my Left/Right probe burned two ticks to learn the axis and land back where I started.\n\nCritical: the piece is once again perfectly aligned over the fixed 4-filled channel at cols 29–33, rows 30–39. That alignment can't be coincidence — the 12-pair and 9-triple are exactly 5 wide, matching the channel width precisely, and the channel runs ten rows straight down to row 39 where the field opens up. This is the intended chute for the piece.\n\nThe problem is my two early Down presses appeared inert while sitting in this same spot. Given ACTION3/ACTION4 clearly work, I doubt Down is dead — more likely those first presses happened before something was armed, or the inert frames I read were actually pre-move state. ACTION1 (Up) is still completely untested, and it's the only movement key I haven't exercised. Testing it now while correctly aligned tells me whether the piece travels vertically at all, and if Up lifts it, Down should drop it through the chute. I'll press ACTION1 and watch rows 25–29 versus the channel.",
+  "seen_frame_idx": 47,
+  "seen_frame_hash": "7200f3d0fd2f87b55d1946a91bbe0319484907b7",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 49,
+  "action_id": 5,
+  "actual_action_log": [
+   "[change]:[steps]:[count(13)_(12);level(1)]:The yellow step bar at the bottom shrinks from the left (13→12 px)."
+  ],
+  "predicted_action_log": "Up was a no-op for the piece — cols 29–33 and rows 25–29 are unchanged — yet the 11-bar still shrank (now starting col 43, 12 cells). That's an important correction to my earlier model: the meter decrements on *every* action, effective or not. My two dead Down presses and this dead Up press each cost a tick, so I've spent a third of the budget learning that only Left/Right do anything.\n\nSo vertical movement is simply not available to this piece; it's rail-bound on the horizontal axis at rows 25–29. That reframes everything: I don't need to drop it through the cols 29–33 channel — I need to align it horizontally and then *commit*. The channel below is likely just a visual slot indicating the correct column, and the piece is currently sitting dead-center on it.\n\nACTION5 (Enter/Space) is the one input I've never tried, and it's the natural \"confirm/place\" for a piece that can only slide and align. With the 12-pair and 9-triple parked exactly over the 5-wide channel, this is the most plausible moment for a commit to register. If ACTION5 does nothing either, then the 12/9 stack isn't the interactive object at all and I should pivot to the 0/1 glyph at rows 31–33 cols 20–22, possibly via ACTION6 click. Pressing ACTION5 now while alignment is correct.",
+  "raw_response": "Up was a no-op for the piece — cols 29–33 and rows 25–29 are unchanged — yet the 11-bar still shrank (now starting col 43, 12 cells). That's an important correction to my earlier model: the meter decrements on *every* action, effective or not. My two dead Down presses and this dead Up press each cost a tick, so I've spent a third of the budget learning that only Left/Right do anything.\n\nSo vertical movement is simply not available to this piece; it's rail-bound on the horizontal axis at rows 25–29. That reframes everything: I don't need to drop it through the cols 29–33 channel — I need to align it horizontally and then *commit*. The channel below is likely just a visual slot indicating the correct column, and the piece is currently sitting dead-center on it.\n\nACTION5 (Enter/Space) is the one input I've never tried, and it's the natural \"confirm/place\" for a piece that can only slide and align. With the 12-pair and 9-triple parked exactly over the 5-wide channel, this is the most plausible moment for a commit to register. If ACTION5 does nothing either, then the 12/9 stack isn't the interactive object at all and I should pivot to the 0/1 glyph at rows 31–33 cols 20–22, possibly via ACTION6 click. Pressing ACTION5 now while alignment is correct.",
+  "seen_frame_idx": 48,
+  "seen_frame_hash": "f83b9398922eae056ebf7564c80c10a24cd9618a",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 50,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was completely inert — and notably the 11-bar did *not* shrink this time (still 12 cells from col 43). That revises my model again: the meter decrements only on recognized inputs, so Up did count as valid (just visually null for this piece) while ACTION5 isn't bound at all. Good news: I have 12 ticks left, and confirming ACTION5 is dead cost me nothing.\n\nCurrent state: only Left/Right move the 12/9 block, it's parked at cols 29–33, and no press commits it. So sliding-and-confirming isn't the mechanism. That strongly suggests the 12/9 block isn't the thing I should be placing at all — it may just be a selector/cursor riding a horizontal track at rows 25–29.\n\nRe-reading the board with that lens: the two framed boxes are legends, not playfields. The top-right box (rows 8–16, cols 32–40) shows a 9-glyph, and the bottom-left box (rows 53–64, cols 1–10) shows a different, denser 9-glyph. The 0/1 shape at rows 30–33, cols 20–22 sits *directly below the track* and looks like a small arrow/marker. The 12-pair sitting above the 9-triple may be a \"current vs. target\" comparison.\n\nSince keyboard commits don't exist, ACTION6 click is the only untested input and the likely real interaction. I'll click the 0/1 marker at (21,32) to test whether pointing selects board elements — that tells me if the game is click-driven before I burn more ticks sliding.",
+  "raw_response": "ACTION5 was completely inert — and notably the 11-bar did *not* shrink this time (still 12 cells from col 43). That revises my model again: the meter decrements only on recognized inputs, so Up did count as valid (just visually null for this piece) while ACTION5 isn't bound at all. Good news: I have 12 ticks left, and confirming ACTION5 is dead cost me nothing.\n\nCurrent state: only Left/Right move the 12/9 block, it's parked at cols 29–33, and no press commits it. So sliding-and-confirming isn't the mechanism. That strongly suggests the 12/9 block isn't the thing I should be placing at all — it may just be a selector/cursor riding a horizontal track at rows 25–29.\n\nRe-reading the board with that lens: the two framed boxes are legends, not playfields. The top-right box (rows 8–16, cols 32–40) shows a 9-glyph, and the bottom-left box (rows 53–64, cols 1–10) shows a different, denser 9-glyph. The 0/1 shape at rows 30–33, cols 20–22 sits *directly below the track* and looks like a small arrow/marker. The 12-pair sitting above the 9-triple may be a \"current vs. target\" comparison.\n\nSince keyboard commits don't exist, ACTION6 click is the only untested input and the likely real interaction. I'll click the 0/1 marker at (21,32) to test whether pointing selects board elements — that tells me if the game is click-driven before I burn more ticks sliding.",
+  "seen_frame_idx": 49,
+  "seen_frame_hash": "f83b9398922eae056ebf7564c80c10a24cd9618a",
+  "level": 1,
+  "is_transition_step": false
+ }
+]

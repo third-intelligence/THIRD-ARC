@@ -1,0 +1,15 @@
+--- a/gamesofts/modify/ka59/ka59.py
++++ b/gamesofts/modify/ka59/ka59.py
+@@ -2348,7 +2348,11 @@
+                     self._emit_collider_disappear_diff(_before_sprites)
+                     self._append_frame_logs(_before_sprites)
+                     return
+-                # No detonation: continue with the regular processing below.
++                # Push timing of revision d29c55b: a completed push without detonation ends the step here
++                # (the event lines of the step are written as above).
++                self._emit_collider_disappear_diff(_before_sprites)
++                self._append_frame_logs(_before_sprites)
++                return
+             else:
+                 # Push still running: only anim_frame advances; the player edges are
+                 # not updated. On the first frame the pushed sprite moves and the white

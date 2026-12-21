@@ -1,0 +1,642 @@
+[
+ {
+  "step": 2,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(128)_(127);level(1)]:The white step bar at the bottom shrinks from the left (64→63 px)."
+  ],
+  "predicted_action_log": "The only change from ACTION5 was in the bottom row: it went from all 0s to a single 3 at column 0, which looks like a step/energy counter ticking up (or a budget bar filling), meaning every action costs and I should stop probing blindly. Nothing else in the grid moved, so ACTION5 alone isn't a valid interaction here — no cursor or selection indicator appeared. Given the two right-panel templates (8-filled, rows 16-22, and 9-filled, rows 33-39) and the assorted left-panel tiles, the likely mechanic is pointing/clicking to select a matching tile, so ACTION6 on a specific object is the most informative next move. I'll target the 9-colored block at roughly (x=19, y=21), since 9 matches the lower template's fill color and is a clean, unambiguous test of whether clicking selects or moves an object.",
+  "raw_response": "The only change from ACTION5 was in the bottom row: it went from all 0s to a single 3 at column 0, which looks like a step/energy counter ticking up (or a budget bar filling), meaning every action costs and I should stop probing blindly. Nothing else in the grid moved, so ACTION5 alone isn't a valid interaction here — no cursor or selection indicator appeared. Given the two right-panel templates (8-filled, rows 16-22, and 9-filled, rows 33-39) and the assorted left-panel tiles, the likely mechanic is pointing/clicking to select a matching tile, so ACTION6 on a specific object is the most informative next move. I'll target the 9-colored block at roughly (x=19, y=21), since 9 matches the lower template's fill color and is a clean, unambiguous test of whether clicking selects or moves an object.",
+  "seen_frame_idx": 1,
+  "seen_frame_hash": "9f24fc8f41e5e1eb08ea78d3aa5c92a0a7160aa9",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 3,
+  "action_id": 1,
+  "actual_action_log": [],
+  "predicted_action_log": "Nothing changed at all from the click at (19,21) — the grid is byte-identical to the previous frame, and even the bottom-row counter stayed at a single 3 in column 0, so that click wasn't registered as a valid interaction (or clicks on non-interactive cells are free no-ops). That means the 9-block at rows 20-23 isn't directly clickable, and my model of \"click to select a tile\" is wrong or requires a cursor to exist first. Notably ACTION5 did advance the bottom counter while the click did not, hinting the directional/enter keys are the real input channel. I'll test ACTION1 (Up) to see whether any object shifts or a cursor appears, which should reveal what entity I actually control.",
+  "raw_response": "Nothing changed at all from the click at (19,21) — the grid is byte-identical to the previous frame, and even the bottom-row counter stayed at a single 3 in column 0, so that click wasn't registered as a valid interaction (or clicks on non-interactive cells are free no-ops). That means the 9-block at rows 20-23 isn't directly clickable, and my model of \"click to select a tile\" is wrong or requires a cursor to exist first. Notably ACTION5 did advance the bottom counter while the click did not, hinting the directional/enter keys are the real input channel. I'll test ACTION1 (Up) to see whether any object shifts or a cursor appears, which should reveal what entity I actually control.",
+  "seen_frame_idx": 2,
+  "seen_frame_hash": "9f24fc8f41e5e1eb08ea78d3aa5c92a0a7160aa9",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 4,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(10_40)_(10_38);bbox(2_2);level(1)]:Player moves from (10,40) to (10,38).",
+   "[change]:[steps]:[count(126)_(125);level(1)]:The white step bar at the bottom shrinks from the left (63→62 px)."
+  ],
+  "predicted_action_log": "ACTION1 produced a real change: inside the 2-colored box at rows 38-43, cols 8-13, the 14-colored 2x2 token jumped from rows 40-41 up to rows 38-39, and the bottom counter grew from one 3 to two 3s. So I control a 2x2 player token (color 14) that moves in 2-cell steps inside that bordered box, and the bottom bar is a move counter. The 11-colored 2x2 token at rows 20-21, cols 24-25 sits inside a similar 2-box (rows 18-23, cols 22-27) and may be a second token or a goal. The right panel's large 8 and 9 glyphs, plus the left-panel strips of 8/9/13 blocks, look like target patterns to match rather than things to click. Next I'll try ACTION4 to confirm horizontal movement and learn the box's walls before committing to a route.",
+  "raw_response": "ACTION1 produced a real change: inside the 2-colored box at rows 38-43, cols 8-13, the 14-colored 2x2 token jumped from rows 40-41 up to rows 38-39, and the bottom counter grew from one 3 to two 3s. So I control a 2x2 player token (color 14) that moves in 2-cell steps inside that bordered box, and the bottom bar is a move counter. The 11-colored 2x2 token at rows 20-21, cols 24-25 sits inside a similar 2-box (rows 18-23, cols 22-27) and may be a second token or a goal. The right panel's large 8 and 9 glyphs, plus the left-panel strips of 8/9/13 blocks, look like target patterns to match rather than things to click. Next I'll try ACTION4 to confirm horizontal movement and learn the box's walls before committing to a route.",
+  "seen_frame_idx": 3,
+  "seen_frame_hash": "5b609da121bd7ac383b0e6833f0562edbe168be3",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 5,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(10_38)_(12_38);bbox(2_2);level(1)]:Player moves from (10,38) to (12,38)."
+  ],
+  "predicted_action_log": "ACTION4 also worked: the 14 token slid from cols 10-11 to cols 12-13 within its 2-colored region (rows 38-39), overwriting the 2 cells it passes onto and leaving 2s behind — so the 2 area is a walkable track and the token is now flush against the right wall at col 13. Notably the bottom counter stayed at two 3s this time, so it isn't a simple move counter; it may count only certain events (ACTION5 presses or up-moves). There are two token/track assemblies on the left: my 14 token in the rows 38-43 box and an 11 token in the rows 18-23 box (with a 9-striped area at cols 18-21 adjacent to it), plus 8/13 and 9 pattern strips. The right panel's large framed 8 and 9 glyphs likely indicate which colored token/target pair is currently active. I'll press ACTION2 to test downward travel into the open lower part of my track and map the region's extent.",
+  "raw_response": "ACTION4 also worked: the 14 token slid from cols 10-11 to cols 12-13 within its 2-colored region (rows 38-39), overwriting the 2 cells it passes onto and leaving 2s behind — so the 2 area is a walkable track and the token is now flush against the right wall at col 13. Notably the bottom counter stayed at two 3s this time, so it isn't a simple move counter; it may count only certain events (ACTION5 presses or up-moves). There are two token/track assemblies on the left: my 14 token in the rows 38-43 box and an 11 token in the rows 18-23 box (with a 9-striped area at cols 18-21 adjacent to it), plus 8/13 and 9 pattern strips. The right panel's large framed 8 and 9 glyphs likely indicate which colored token/target pair is currently active. I'll press ACTION2 to test downward travel into the open lower part of my track and map the region's extent.",
+  "seen_frame_idx": 4,
+  "seen_frame_hash": "1835c3f79a352e9527efc8b7a675ded748017f8c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 6,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(12_38)_(12_40);bbox(2_2);level(1)]:Player moves from (12,38) to (12,40).",
+   "[change]:[steps]:[count(124)_(123);level(1)]:The white step bar at the bottom shrinks from the left (62→61 px)."
+  ],
+  "predicted_action_log": "The 14 token now sits at rows 40-41, cols 12-13, having moved down one 2-cell step; the region it walks in is the 2-colored rectangle rows 38-43 × cols 8-13, and the vacated cells revert to 2. The bottom bar grew to three 3s after this down-move but did not grow after the right-move, so it seems to tick only on vertical moves (or on entering new rows) — worth watching, since it may be a limited budget rather than a score. Above my box is a 9-checkerboard (rows 34-37, cols 8-11) and further up an 8/13 striped block (rows 30-33), which look like coded route/pattern hints matching the big framed 8 and 9 glyphs in the right panel. Next I'll press ACTION2 again to see whether the token can reach the bottom of the box (rows 42-43) and whether the counter ticks once more, confirming the vertical-tick hypothesis.",
+  "raw_response": "The 14 token now sits at rows 40-41, cols 12-13, having moved down one 2-cell step; the region it walks in is the 2-colored rectangle rows 38-43 × cols 8-13, and the vacated cells revert to 2. The bottom bar grew to three 3s after this down-move but did not grow after the right-move, so it seems to tick only on vertical moves (or on entering new rows) — worth watching, since it may be a limited budget rather than a score. Above my box is a 9-checkerboard (rows 34-37, cols 8-11) and further up an 8/13 striped block (rows 30-33), which look like coded route/pattern hints matching the big framed 8 and 9 glyphs in the right panel. Next I'll press ACTION2 again to see whether the token can reach the bottom of the box (rows 42-43) and whether the counter ticks once more, confirming the vertical-tick hypothesis.",
+  "seen_frame_idx": 5,
+  "seen_frame_hash": "7038e0173e428eb93339bcb46ccb0e9be20aa8ad",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 7,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[player]:[position(12_40)_(12_42);bbox(2_2);level(1)]:Player moves from (12,40) to (12,42)."
+  ],
+  "predicted_action_log": "The 14 token slid down again to rows 42-43, cols 12-13 — the bottom-right corner of its 2-colored room (rows 38-43 × cols 8-13) — so further down/right moves should now be blocked no-ops, which waste actions. The bottom-left bar did not grow this time (still three 3s), so the bar advances irregularly, perhaps only when the token enters a *new* cell region rather than per keypress; it's likely a limited resource, so I should avoid dead-end pushes. The corner position may be a designated slot: the mirrored 11 token sits in a similar 2-room up-right (rows 18-23, cols 22-27) and the right panel's framed 8/9 glyphs probably name which token is active. I'll press ACTION5 here to test whether the corner acts as a confirm/drop point before spending more directional moves.",
+  "raw_response": "The 14 token slid down again to rows 42-43, cols 12-13 — the bottom-right corner of its 2-colored room (rows 38-43 × cols 8-13) — so further down/right moves should now be blocked no-ops, which waste actions. The bottom-left bar did not grow this time (still three 3s), so the bar advances irregularly, perhaps only when the token enters a *new* cell region rather than per keypress; it's likely a limited resource, so I should avoid dead-end pushes. The corner position may be a designated slot: the mirrored 11 token sits in a similar 2-room up-right (rows 18-23, cols 22-27) and the right panel's framed 8/9 glyphs probably name which token is active. I'll press ACTION5 here to test whether the corner acts as a confirm/drop point before spending more directional moves.",
+  "seen_frame_idx": 6,
+  "seen_frame_hash": "a6d232730eb2d9a02e93548fb1a9e7a9b8b2f98e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 8,
+  "action_id": 1,
+  "actual_action_log": [
+   "[change]:[steps]:[count(122)_(121);level(1)]:The white step bar at the bottom shrinks from the left (61→60 px)."
+  ],
+  "predicted_action_log": "The bottom bar now has four 3s (0s start at col 4), meaning it grew even though ACTION5 changed nothing visible — so the bar counts *every* action taken, not just moves. That makes it a hard action budget/timer, and my ACTION5 probe was wasted; I must stop testing no-ops and only issue moves that visibly change state. The 14 token is still parked at rows 42-43 × cols 12-13, the bottom-right corner of its 2-room, so down and right are now exhausted directions. The only productive directions left are up (toward the 9-checkerboard at rows 34-37 and the 2/8/13 striped block at rows 30-33) or left within the room, so I'll press ACTION1 to head up and see if the token can exit the 2-room boundary at row 38.",
+  "raw_response": "The bottom bar now has four 3s (0s start at col 4), meaning it grew even though ACTION5 changed nothing visible — so the bar counts *every* action taken, not just moves. That makes it a hard action budget/timer, and my ACTION5 probe was wasted; I must stop testing no-ops and only issue moves that visibly change state. The 14 token is still parked at rows 42-43 × cols 12-13, the bottom-right corner of its 2-room, so down and right are now exhausted directions. The only productive directions left are up (toward the 9-checkerboard at rows 34-37 and the 2/8/13 striped block at rows 30-33) or left within the room, so I'll press ACTION1 to head up and see if the token can exit the 2-room boundary at row 38.",
+  "seen_frame_idx": 7,
+  "seen_frame_hash": "1b645f26b49256de4d64ec5f8d7cf21eb99e39c3",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 9,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(12_42)_(12_40);bbox(2_2);level(1)]:Player moves from (12,42) to (12,40)."
+  ],
+  "predicted_action_log": "The bar stayed at four 3s this time while the 14 token slid up from rows 42-43 to rows 40-41 — confirming the bar only grows on *wasted* actions (the blocked ACTION2 and the no-op ACTION5), so it's a strike/penalty counter, not a general timer. That means productive moves are free and I should keep the token moving in directions that actually change the grid. Up is clearly open: the token has two more rows (38-39) inside its 2-room before reaching the 9-checkerboard at rows 34-37, which likely acts as a gate or transformer. I'll press ACTION1 again to continue upward toward that boundary.",
+  "raw_response": "The bar stayed at four 3s this time while the 14 token slid up from rows 42-43 to rows 40-41 — confirming the bar only grows on *wasted* actions (the blocked ACTION2 and the no-op ACTION5), so it's a strike/penalty counter, not a general timer. That means productive moves are free and I should keep the token moving in directions that actually change the grid. Up is clearly open: the token has two more rows (38-39) inside its 2-room before reaching the 9-checkerboard at rows 34-37, which likely acts as a gate or transformer. I'll press ACTION1 again to continue upward toward that boundary.",
+  "seen_frame_idx": 8,
+  "seen_frame_hash": "d569ff64fb31ff5c6fec702a44f5fd3025b0c63a",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 10,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(12_40)_(12_38);bbox(2_2);level(1)]:Player moves from (12,40) to (12,38).",
+   "[change]:[steps]:[count(120)_(119);level(1)]:The white step bar at the bottom shrinks from the left (60→59 px)."
+  ],
+  "predicted_action_log": "The token advanced again from rows 40-41 to rows 38-39 (cols 12-13), and the bar ticked to five 3s — combined with earlier frames this looks like ~1 tick per two actions, i.e. a slow global timer rather than a strike counter, giving me roughly 100+ actions of budget. The token now sits at the top edge of its 2-room; directly above at rows 34-37, cols 12-13 is plain 4 background, while the 9-checkerboard occupies only cols 8-11. So continuing up should pop the token out of the room into open field, from which the striped 2/8/13 block at rows 30-33 and the big 8/9 panels on the right side become reachable targets. I'll press ACTION1 once more.",
+  "raw_response": "The token advanced again from rows 40-41 to rows 38-39 (cols 12-13), and the bar ticked to five 3s — combined with earlier frames this looks like ~1 tick per two actions, i.e. a slow global timer rather than a strike counter, giving me roughly 100+ actions of budget. The token now sits at the top edge of its 2-room; directly above at rows 34-37, cols 12-13 is plain 4 background, while the 9-checkerboard occupies only cols 8-11. So continuing up should pop the token out of the room into open field, from which the striped 2/8/13 block at rows 30-33 and the big 8/9 panels on the right side become reachable targets. I'll press ACTION1 once more.",
+  "seen_frame_idx": 9,
+  "seen_frame_hash": "d51fcae354ef29e09cb72bb57f60a6331a46b2f2",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 11,
+  "action_id": 3,
+  "actual_action_log": [],
+  "predicted_action_log": "The token did not move this frame — it's still at rows 38-39, cols 12-13 — and the bar also stayed at five 3s, which reinforces that the bar advances only on *effective* actions and that Up is now walled off at the top of this 2-room. That means the 14 token is confined to the 2-block spanning rows 38-43, cols 8-13, so my remaining options inside the room are left along cols 8-11 or back down. Going left lines the token up beneath the 9-checkerboard at rows 34-37, cols 8-11, which is the nearest structured feature and a plausible exit or key. I'll press ACTION3 to shift left.",
+  "raw_response": "The token did not move this frame — it's still at rows 38-39, cols 12-13 — and the bar also stayed at five 3s, which reinforces that the bar advances only on *effective* actions and that Up is now walled off at the top of this 2-room. That means the 14 token is confined to the 2-block spanning rows 38-43, cols 8-13, so my remaining options inside the room are left along cols 8-11 or back down. Going left lines the token up beneath the 9-checkerboard at rows 34-37, cols 8-11, which is the nearest structured feature and a plausible exit or key. I'll press ACTION3 to shift left.",
+  "seen_frame_idx": 10,
+  "seen_frame_hash": "d51fcae354ef29e09cb72bb57f60a6331a46b2f2",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 12,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(12_38)_(10_38);bbox(2_2);level(1)]:Player moves from (12,38) to (10,38).",
+   "[change]:[steps]:[count(118)_(117);level(1)]:The white step bar at the bottom shrinks from the left (59→58 px)."
+  ],
+  "predicted_action_log": "The token slid left as intended — it now occupies rows 38-39, cols 10-11 — and the bottom bar grew to six 3s, confirming the bar counts *successful* moves rather than penalties. Directly above at rows 34-37 the 9-checkerboard alternates (row 37 has 9 at col 10 but plain 4 at col 11; row 36 is the reverse), so an upward push may be partially blocked by the 9 cells, though the earlier full block at cols 12-13 suggests the checkerboard is the only route out of this room. Since the 2/8/13 striped panel at rows 30-33 lies just beyond it, testing Up here is the cheapest way to learn whether 9s are passable.",
+  "raw_response": "The token slid left as intended — it now occupies rows 38-39, cols 10-11 — and the bottom bar grew to six 3s, confirming the bar counts *successful* moves rather than penalties. Directly above at rows 34-37 the 9-checkerboard alternates (row 37 has 9 at col 10 but plain 4 at col 11; row 36 is the reverse), so an upward push may be partially blocked by the 9 cells, though the earlier full block at cols 12-13 suggests the checkerboard is the only route out of this room. Since the 2/8/13 striped panel at rows 30-33 lies just beyond it, testing Up here is the cheapest way to learn whether 9s are passable.",
+  "seen_frame_idx": 11,
+  "seen_frame_hash": "bedabd90737a2fbfce9f1068c9ed6e76fd6bff0f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 13,
+  "action_id": 3,
+  "actual_action_log": [],
+  "predicted_action_log": "Up failed again — the token is still at rows 38-39, cols 10-11 and the bar remains six 3s, so the 9-checkerboard at rows 34-37 is a solid wall, not a passage. That means the whole top edge of this 2-room is sealed and only left (cols 8-9) or down (rows 40-43) remain unexplored. Shifting left first keeps me adjacent to the room's west wall and lets me then probe up/down along that column, so I'll try ACTION3 again.",
+  "raw_response": "Up failed again — the token is still at rows 38-39, cols 10-11 and the bar remains six 3s, so the 9-checkerboard at rows 34-37 is a solid wall, not a passage. That means the whole top edge of this 2-room is sealed and only left (cols 8-9) or down (rows 40-43) remain unexplored. Shifting left first keeps me adjacent to the room's west wall and lets me then probe up/down along that column, so I'll try ACTION3 again.",
+  "seen_frame_idx": 12,
+  "seen_frame_hash": "bedabd90737a2fbfce9f1068c9ed6e76fd6bff0f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 14,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(10_38)_(8_38);bbox(2_2);level(1)]:Player moves from (10,38) to (8,38).",
+   "[change]:[steps]:[count(116)_(115);level(1)]:The white step bar at the bottom shrinks from the left (58→57 px)."
+  ],
+  "predicted_action_log": "The 14-token shifted left to cols 8-9 (rows 38-39), so it's now flush against the west wall of its 2-room, and the bar ticked to seven 3s — each successful move costs one tick, so wandering is expensive. Above me the 9-checkerboard (rows 34-37) is impassable, and cols 8-13 rows 40-43 are open 2-floor below. The large 8 and 9 glyph panels on the right half plus the small striped 2/8/13 strip at rows 30-33 suggest tokens must be delivered to matching colored bays, so I should head down to explore the remaining open floor rather than keep bumping walls.",
+  "raw_response": "The 14-token shifted left to cols 8-9 (rows 38-39), so it's now flush against the west wall of its 2-room, and the bar ticked to seven 3s — each successful move costs one tick, so wandering is expensive. Above me the 9-checkerboard (rows 34-37) is impassable, and cols 8-13 rows 40-43 are open 2-floor below. The large 8 and 9 glyph panels on the right half plus the small striped 2/8/13 strip at rows 30-33 suggest tokens must be delivered to matching colored bays, so I should head down to explore the remaining open floor rather than keep bumping walls.",
+  "seen_frame_idx": 13,
+  "seen_frame_hash": "23a76ab007c27e47c052bb8df4a2b6d7a75a8aeb",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 15,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(8_38)_(8_40);bbox(2_2);level(1)]:Player moves from (8,38) to (8,40)."
+  ],
+  "predicted_action_log": "The 14-token moved down to rows 40-41 (cols 8-9) and the bottom bar did NOT advance this time — so the counter seems to tick on blocked/failed moves, not successful ones, meaning legal moves are cheap and bumping walls is what costs me. Rows 42-43 at cols 8-13 are still open 2-floor, so another down step should succeed and bring me to the bottom of this room. I'll continue down to reach the room's south edge and look for an exit there.",
+  "raw_response": "The 14-token moved down to rows 40-41 (cols 8-9) and the bottom bar did NOT advance this time — so the counter seems to tick on blocked/failed moves, not successful ones, meaning legal moves are cheap and bumping walls is what costs me. Rows 42-43 at cols 8-13 are still open 2-floor, so another down step should succeed and bring me to the bottom of this room. I'll continue down to reach the room's south edge and look for an exit there.",
+  "seen_frame_idx": 14,
+  "seen_frame_hash": "1ed1a7b8fbf4f76c2a0c1bd1afb3bd311bac3377",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 16,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(8_40)_(8_42);bbox(2_2);level(1)]:Player moves from (8,40) to (8,42).",
+   "[change]:[steps]:[count(114)_(113);level(1)]:The white step bar at the bottom shrinks from the left (57→56 px)."
+  ],
+  "predicted_action_log": "The 14-token is now at rows 42–43 (cols 8–9) and row 44 is solid 4-wall, so down is exhausted — this 2-room (rows 38–43, cols 8–13) is closed except upward through the 9-checkerboard at rows 34–37. Meanwhile the bottom bar has eaten another 3 (now starting at col 8), confirming it advances every action regardless of success, so my budget is strictly per-move and I must stop probing dead ends. Since the room's only unexplored area is to the east (cols 10–13) and the checkerboard gate above, my next useful step is to move right along the floor toward col 13 or try ACTION5 here to test interaction with the 14 marker.",
+  "raw_response": "The 14-token is now at rows 42–43 (cols 8–9) and row 44 is solid 4-wall, so down is exhausted — this 2-room (rows 38–43, cols 8–13) is closed except upward through the 9-checkerboard at rows 34–37. Meanwhile the bottom bar has eaten another 3 (now starting at col 8), confirming it advances every action regardless of success, so my budget is strictly per-move and I must stop probing dead ends. Since the room's only unexplored area is to the east (cols 10–13) and the checkerboard gate above, my next useful step is to move right along the floor toward col 13 or try ACTION5 here to test interaction with the 14 marker.",
+  "seen_frame_idx": 15,
+  "seen_frame_hash": "13cad288694ad557c1c0fd8c7da329faed838f6d",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 17,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(8_42)_(10_42);bbox(2_2);level(1)]:Player moves from (8,42) to (10,42)."
+  ],
+  "predicted_action_log": "The 14-token successfully shifted right to cols 10–11 (rows 42–43), and the bottom bar stayed at col 8, so successful moves seem free while blocked bumps are what consume it — good news for careful navigation. The floor extends to col 13, so one more right step is legal, but that would just corner me in this closed 2-room whose only real exit is the 9-checkerboard gate at rows 34–37 above cols 8–11. Rather than waste moves eastward, I should head back up toward that gate, so a right step now only helps if col 12–13 has an upward opening — otherwise ACTION1 is the better next move.",
+  "raw_response": "The 14-token successfully shifted right to cols 10–11 (rows 42–43), and the bottom bar stayed at col 8, so successful moves seem free while blocked bumps are what consume it — good news for careful navigation. The floor extends to col 13, so one more right step is legal, but that would just corner me in this closed 2-room whose only real exit is the 9-checkerboard gate at rows 34–37 above cols 8–11. Rather than waste moves eastward, I should head back up toward that gate, so a right step now only helps if col 12–13 has an upward opening — otherwise ACTION1 is the better next move.",
+  "seen_frame_idx": 16,
+  "seen_frame_hash": "1ea8fd0d22cc5b8b668d0f2d15a2b4253a842142",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 18,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(10_42)_(10_40);bbox(2_2);level(1)]:Player moves from (10,42) to (10,40).",
+   "[change]:[steps]:[count(112)_(111);level(1)]:The white step bar at the bottom shrinks from the left (56→55 px)."
+  ],
+  "predicted_action_log": "The 14-block moved up to rows 40–41 (cols 10–11), and the bottom bar advanced one cell (now starting col 9), so vertical moves do cost budget while my earlier rightward move seemed free — possibly only progress toward/away from something is charged. Directly above lies the 9-checkerboard band at rows 34–37: cols 8–11 alternate 9s each row, so a 2x2 block pushing up will collide unless the checkerboard is a filter/gate that only lets a matching-shaped piece through. Since the 13/8/2 blocks at rows 30–33 and the 8- and 9-outlined chambers on the right panel look like destination templates, I should continue upward one more step (into the plain 2-area at rows 38–39) and observe whether the checkerboard reacts before spending more moves.",
+  "raw_response": "The 14-block moved up to rows 40–41 (cols 10–11), and the bottom bar advanced one cell (now starting col 9), so vertical moves do cost budget while my earlier rightward move seemed free — possibly only progress toward/away from something is charged. Directly above lies the 9-checkerboard band at rows 34–37: cols 8–11 alternate 9s each row, so a 2x2 block pushing up will collide unless the checkerboard is a filter/gate that only lets a matching-shaped piece through. Since the 13/8/2 blocks at rows 30–33 and the 8- and 9-outlined chambers on the right panel look like destination templates, I should continue upward one more step (into the plain 2-area at rows 38–39) and observe whether the checkerboard reacts before spending more moves.",
+  "seen_frame_idx": 17,
+  "seen_frame_hash": "cc82cbc9328b56773b3fdfd5431b42168165216c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 19,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(10_40)_(10_38);bbox(2_2);level(1)]:Player moves from (10,40) to (10,38)."
+  ],
+  "predicted_action_log": "The 14-block advanced up to rows 38–39 (cols 10–11) and this time the bottom bar did NOT extend, so budget seems consumed only on certain moves — upward progress may be free while other moves cost. Directly ahead at rows 36–37 the checkerboard has 9s at (37,10) and (36,11), so my 2x2 will overlap 9 cells; if 9s are passable/collectible this is the gate toward the 13/8/2 blocks at rows 30–33, whereas if they're walls I'll be stopped and learn that cheaply. The right panel's 8-chamber (rows 17–22) and 9-chamber (rows 34–39) look like scoring targets, so gathering the 9s may be exactly the intent — I'll press up again.",
+  "raw_response": "The 14-block advanced up to rows 38–39 (cols 10–11) and this time the bottom bar did NOT extend, so budget seems consumed only on certain moves — upward progress may be free while other moves cost. Directly ahead at rows 36–37 the checkerboard has 9s at (37,10) and (36,11), so my 2x2 will overlap 9 cells; if 9s are passable/collectible this is the gate toward the 13/8/2 blocks at rows 30–33, whereas if they're walls I'll be stopped and learn that cheaply. The right panel's 8-chamber (rows 17–22) and 9-chamber (rows 34–39) look like scoring targets, so gathering the 9s may be exactly the intent — I'll press up again.",
+  "seen_frame_idx": 18,
+  "seen_frame_hash": "0ac5aa1f50bc4fd122593a7a411fe686e74e9ceb",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 20,
+  "action_id": 4,
+  "actual_action_log": [
+   "[change]:[steps]:[count(110)_(109);level(1)]:The white step bar at the bottom shrinks from the left (55→54 px)."
+  ],
+  "predicted_action_log": "The up-move failed: the 14-block is unchanged at rows 38–39 and the bottom bar shrank another cell (now starting col 10), confirming the 9-checkerboard at rows 34–37 is a solid wall and that even blocked moves cost budget. So blind pushing is expensive — I have roughly 54 bar cells left and must stop wasting them on the vertical route. The 2-frame around the 14 extends cols 8–13 down to row 43, so lateral movement inside that pocket is possible; alternatively the 11-block in its own 2-frame (rows 20–21) suggests each colored block has its own frame and the right-hand 8/9 chambers are the destinations. Next I should test a horizontal action (right, toward the open 4-field at cols 14+) to learn whether the block can escape sideways instead of upward.",
+  "raw_response": "The up-move failed: the 14-block is unchanged at rows 38–39 and the bottom bar shrank another cell (now starting col 10), confirming the 9-checkerboard at rows 34–37 is a solid wall and that even blocked moves cost budget. So blind pushing is expensive — I have roughly 54 bar cells left and must stop wasting them on the vertical route. The 2-frame around the 14 extends cols 8–13 down to row 43, so lateral movement inside that pocket is possible; alternatively the 11-block in its own 2-frame (rows 20–21) suggests each colored block has its own frame and the right-hand 8/9 chambers are the destinations. Next I should test a horizontal action (right, toward the open 4-field at cols 14+) to learn whether the block can escape sideways instead of upward.",
+  "seen_frame_idx": 19,
+  "seen_frame_hash": "70088b8ae6a4a07c4c478aa7725172c02c57924a",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 21,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(10_38)_(12_38);bbox(2_2);level(1)]:Player moves from (10,38) to (12,38)."
+  ],
+  "predicted_action_log": "Good news: the right move succeeded — the 14 pair shifted from cols 10–11 to cols 12–13 (rows 38–39) — and the bottom bar did **not** shrink, confirming only blocked/failed moves cost budget. That's a key rule: legal moves are free, so I mainly need to avoid bumping walls. Now the 9-checkerboard (cols 8–11) is no longer overhead: rows 36–37 at cols 12–13 are open 4s, giving a clear lane upward toward the 8-strip (rows 30–33, cols 12–17) and the 13-strip (cols 18–21). Pushing up should be legal and moves me toward those colored targets, so I'll go up.",
+  "raw_response": "Good news: the right move succeeded — the 14 pair shifted from cols 10–11 to cols 12–13 (rows 38–39) — and the bottom bar did **not** shrink, confirming only blocked/failed moves cost budget. That's a key rule: legal moves are free, so I mainly need to avoid bumping walls. Now the 9-checkerboard (cols 8–11) is no longer overhead: rows 36–37 at cols 12–13 are open 4s, giving a clear lane upward toward the 8-strip (rows 30–33, cols 12–17) and the 13-strip (cols 18–21). Pushing up should be legal and moves me toward those colored targets, so I'll go up.",
+  "seen_frame_idx": 20,
+  "seen_frame_hash": "bd3fea19c292b397fbf1684ce37cc651716829e1",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 22,
+  "action_id": 0,
+  "actual_action_log": [
+   "[change]:[steps]:[count(108)_(107);level(1)]:The white step bar at the bottom shrinks from the left (54→53 px)."
+  ],
+  "predicted_action_log": "",
+  "raw_response": "",
+  "seen_frame_idx": 21,
+  "seen_frame_hash": "d401aaa87d3182d4169fd3b110e6f117ad3330ec",
+  "level": 1,
+  "is_transition_step": false,
+  "mechanical_miss": true,
+  "judge_skip": true,
+  "drop_class": "empty_output"
+ },
+ {
+  "step": 23,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "Comparing the three frames, ACTION4/ACTION1 produced no visible change in the puzzle layout — only the bottom row-63 bar shrank (started at col 10, now col 11), so my earlier \"the 14 pair moved\" read was wrong: that bar is a limited budget and directional keys are burning it for nothing. ACTION5 appears to be a true no-op (bar unchanged), which is useful as a safe probe. Since blind arrow presses aren't manipulating anything, the game likely requires selecting an object first: the left field (cols 0–31, color 4) holds candidate pieces (2/11 block at rows 18–23, the 8-strip and 13-strip at rows 30–33, the 9 checkerboard at rows 34–37, the 14 pair at rows 38–39), while the right field (color 5) has two 0-outlined cross-shaped sockets filled with 8 (rows 16–22) and 9 (rows 33–39). The natural next step is a click (ACTION6) on a left-side piece — e.g. the 8-strip around (14,31) — to see whether it highlights/selects, which would confirm click-to-select then arrow-to-move mechanics before I spend more budget.",
+  "raw_response": "Comparing the three frames, ACTION4/ACTION1 produced no visible change in the puzzle layout — only the bottom row-63 bar shrank (started at col 10, now col 11), so my earlier \"the 14 pair moved\" read was wrong: that bar is a limited budget and directional keys are burning it for nothing. ACTION5 appears to be a true no-op (bar unchanged), which is useful as a safe probe. Since blind arrow presses aren't manipulating anything, the game likely requires selecting an object first: the left field (cols 0–31, color 4) holds candidate pieces (2/11 block at rows 18–23, the 8-strip and 13-strip at rows 30–33, the 9 checkerboard at rows 34–37, the 14 pair at rows 38–39), while the right field (color 5) has two 0-outlined cross-shaped sockets filled with 8 (rows 16–22) and 9 (rows 33–39). The natural next step is a click (ACTION6) on a left-side piece — e.g. the 8-strip around (14,31) — to see whether it highlights/selects, which would confirm click-to-select then arrow-to-move mechanics before I spend more budget.",
+  "seen_frame_idx": 22,
+  "seen_frame_hash": "d401aaa87d3182d4169fd3b110e6f117ad3330ec",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 24,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(106)_(105);level(1)]:The white step bar at the bottom shrinks from the left (53→52 px)."
+  ],
+  "predicted_action_log": "The click on the left-panel 8-strip changed nothing except consuming budget: the bottom bar has retreated from col 10 → 11 → 12, confirming it is a countdown that every action (including no-op clicks and arrows) spends, leaving roughly 52 moves. Since the left panel (color 4) appears to be a static legend/scoreboard — a 2/11 block with a 9-strip, a 2/8/13 row-strip, a 9 checkerboard, and a 2/14 pair — and nothing there responds, the interactive elements are more likely the two 0-outlined cross sockets on the right field, one filled with 8 (rows 16–22) and one with 9 (rows 33–39). My next probe should be a click directly inside one of those crosses, e.g. the 8-filled cross center, to see whether the right-side objects are selectable/toggleable; if that also does nothing, I'll stop clicking and treat ACTION5 as the confirm key on a selected target.",
+  "raw_response": "The click on the left-panel 8-strip changed nothing except consuming budget: the bottom bar has retreated from col 10 → 11 → 12, confirming it is a countdown that every action (including no-op clicks and arrows) spends, leaving roughly 52 moves. Since the left panel (color 4) appears to be a static legend/scoreboard — a 2/11 block with a 9-strip, a 2/8/13 row-strip, a 9 checkerboard, and a 2/14 pair — and nothing there responds, the interactive elements are more likely the two 0-outlined cross sockets on the right field, one filled with 8 (rows 16–22) and one with 9 (rows 33–39). My next probe should be a click directly inside one of those crosses, e.g. the 8-filled cross center, to see whether the right-side objects are selectable/toggleable; if that also does nothing, I'll stop clicking and treat ACTION5 as the confirm key on a selected target.",
+  "seen_frame_idx": 23,
+  "seen_frame_hash": "67c25917dad19da94de5d60fe6ae8195692e09cf",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 25,
+  "action_id": 6,
+  "actual_action_log": [
+   "[rotate]:[course_gimmick]:[angle(0)_(90);position(12_24);bbox(10_10);level(1)]:The red gimmick at (12,24) rotates 90° around an off-center pivot (0°→90°).",
+   "[disappear]:[switch_highlight]:[position(41_16);bbox(15_7);level(1)]:The white highlight disappears from (41,16).",
+   "[disappear]:[switch_highlight]:[position(41_33);bbox(15_7);level(1)]:The white highlight disappears from (41,33).",
+   "[change]:[steps]:[count(105)_(103);level(1)]:The white step bar at the bottom shrinks from the left (52→51 px)."
+  ],
+  "predicted_action_log": "The click on the 8-cross worked and had a real effect: all the 0 outlines vanished from both right-field crosses, and in the left panel the 8-segment (24 cells) disappeared from the horizontal bar at rows 30–33/cols 12–17 and re-appeared as a vertical 8-block at rows 24–29/cols 18–21, slotting into the vertical stack between the 9-block (rows 20–23) and the 13-block (rows 30–33). So clicking a right-field colored shape transfers/registers its matching color into the left-panel stack while preserving its cell count — the left column looks like an inventory being assembled in order (9, 8, 13...). Score is still 0 and the countdown bar has retreated to col 13 (~50 actions left), so I should keep clicking productive targets rather than probing arrows: the obvious next move is the 9-filled cross around (48,36) to see if it likewise registers and whether completing both crosses scores.",
+  "raw_response": "The click on the 8-cross worked and had a real effect: all the 0 outlines vanished from both right-field crosses, and in the left panel the 8-segment (24 cells) disappeared from the horizontal bar at rows 30–33/cols 12–17 and re-appeared as a vertical 8-block at rows 24–29/cols 18–21, slotting into the vertical stack between the 9-block (rows 20–23) and the 13-block (rows 30–33). So clicking a right-field colored shape transfers/registers its matching color into the left-panel stack while preserving its cell count — the left column looks like an inventory being assembled in order (9, 8, 13...). Score is still 0 and the countdown bar has retreated to col 13 (~50 actions left), so I should keep clicking productive targets rather than probing arrows: the obvious next move is the 9-filled cross around (48,36) to see if it likewise registers and whether completing both crosses scores.",
+  "seen_frame_idx": 24,
+  "seen_frame_hash": "4b20c76ae5233c26ed38d480ad0b4abbacff91ea",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 26,
+  "action_id": 5,
+  "actual_action_log": [
+   "[change]:[course_gimmick]:[pattern(checkered)_(solid);position(8_34);bbox(4_4);level(1)]:The blue gimmick at (8,34) changes pattern from checkered to solid.",
+   "[change]:[course_gimmick]:[pattern(solid)_(checkered);position(18_20);bbox(4_4);level(1)]:The blue gimmick at (18,20) changes pattern from solid to checkered.",
+   "[change]:[steps]:[count(103)_(101);level(1)]:The white step bar at the bottom shrinks from the left (51→50 px)."
+  ],
+  "predicted_action_log": "Clicking the 9-cross again produced a swap rather than progress: the left panel's solid 9-block (rows 20–23, cols 18–21) became a checkerboard, while the checkerboard 9 at rows 34–37/cols 8–11 became solid — so my two clicks have effectively been toggling texture/pattern states between paired panel slots, and the right-field crosses have now both lost their 0 borders and sit inert. Score is still 0 with the countdown bar eaten to col 14 (~49 actions left), so blind clicking is costing more than it gains. The left panel's unique markers — the 11 pair at (24–25, 20–21) and the 14 pair at (12–13, 38–39) — look like the actual selection cursor/target indicators, and I haven't yet tested any of the simple keys. Next I'll press ACTION5 (Enter/confirm) to see whether the current selection commits and scores, since that costs the same as a click but probes an entirely untested input channel.",
+  "raw_response": "Clicking the 9-cross again produced a swap rather than progress: the left panel's solid 9-block (rows 20–23, cols 18–21) became a checkerboard, while the checkerboard 9 at rows 34–37/cols 8–11 became solid — so my two clicks have effectively been toggling texture/pattern states between paired panel slots, and the right-field crosses have now both lost their 0 borders and sit inert. Score is still 0 with the countdown bar eaten to col 14 (~49 actions left), so blind clicking is costing more than it gains. The left panel's unique markers — the 11 pair at (24–25, 20–21) and the 14 pair at (12–13, 38–39) — look like the actual selection cursor/target indicators, and I haven't yet tested any of the simple keys. Next I'll press ACTION5 (Enter/confirm) to see whether the current selection commits and scores, since that costs the same as a click but probes an entirely untested input channel.",
+  "seen_frame_idx": 25,
+  "seen_frame_hash": "cec92ad073db6c547f931d6b6004ad0c7da97d1e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 27,
+  "action_id": 1,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was a complete no-op: the grid is byte-identical and, notably, the countdown bar on row 63 did **not** advance (still starting at col 14), so ignored inputs appear to be free while clicks each consume one tick. That makes cheap probing of the simple keys attractive before spending more clicks. The board structure now reads as: a left workspace (cols 0–31) holding a vertical stack at cols 18–21 (9-checkerboard rows 20–23, solid 8 rows 24–29, 13 rows 30–33) plus a second column of pieces at cols 8–13, versus right-side templates (the 8-cross rows 17–22 and 9-cross rows 34–38), with 0-pairs studding the divider at cols 32–33 as possible row selectors. The 11 pair at rows 20–21/cols 24–25 and the 14 pair at rows 38–39/cols 12–13 are the only singleton markers and most likely the active cursor. I'll test ACTION1 (Up) next to see whether either marker shifts, which would confirm keyboard cursor control and let me aim clicks precisely instead of guessing.",
+  "raw_response": "ACTION5 was a complete no-op: the grid is byte-identical and, notably, the countdown bar on row 63 did **not** advance (still starting at col 14), so ignored inputs appear to be free while clicks each consume one tick. That makes cheap probing of the simple keys attractive before spending more clicks. The board structure now reads as: a left workspace (cols 0–31) holding a vertical stack at cols 18–21 (9-checkerboard rows 20–23, solid 8 rows 24–29, 13 rows 30–33) plus a second column of pieces at cols 8–13, versus right-side templates (the 8-cross rows 17–22 and 9-cross rows 34–38), with 0-pairs studding the divider at cols 32–33 as possible row selectors. The 11 pair at rows 20–21/cols 24–25 and the 14 pair at rows 38–39/cols 12–13 are the only singleton markers and most likely the active cursor. I'll test ACTION1 (Up) next to see whether either marker shifts, which would confirm keyboard cursor control and let me aim clicks precisely instead of guessing.",
+  "seen_frame_idx": 26,
+  "seen_frame_hash": "cec92ad073db6c547f931d6b6004ad0c7da97d1e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 28,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(100)_(99);level(1)]:The white step bar at the bottom shrinks from the left (50→49 px)."
+  ],
+  "predicted_action_log": "ACTION1 did register (the row-63 countdown ate another cell, now starting at col 15) yet produced zero visible change, while ACTION5 was truly ignored and cost nothing — so directional keys are being consumed without moving any cursor, meaning the 11 and 14 markers are probably static labels, not a movable selector. That kills my keyboard-cursor theory: this looks like a pure click/pointer puzzle where only ACTION6 mutates state, and my earlier two clicks did visibly flip the 9-block between solid and checkerboard, which is real feedback I should exploit rather than abandon.\n\nThe likely goal is matching left-panel pieces (the 8-solid at rows 24–29/cols 18–21, the 13-block rows 30–33, the 9 and 2 blocks at cols 8–13) to the right-field templates (8-cross rows 17–22, 9-cross rows 34–38). With ~47 ticks left and no score yet, I'll stop probing keys entirely and go back to clicking, testing the 8-solid block at around (19, 26) to see whether clicking a left piece that matches an existing right-side cross registers a match instead of a texture toggle.",
+  "raw_response": "ACTION1 did register (the row-63 countdown ate another cell, now starting at col 15) yet produced zero visible change, while ACTION5 was truly ignored and cost nothing — so directional keys are being consumed without moving any cursor, meaning the 11 and 14 markers are probably static labels, not a movable selector. That kills my keyboard-cursor theory: this looks like a pure click/pointer puzzle where only ACTION6 mutates state, and my earlier two clicks did visibly flip the 9-block between solid and checkerboard, which is real feedback I should exploit rather than abandon.\n\nThe likely goal is matching left-panel pieces (the 8-solid at rows 24–29/cols 18–21, the 13-block rows 30–33, the 9 and 2 blocks at cols 8–13) to the right-field templates (8-cross rows 17–22, 9-cross rows 34–38). With ~47 ticks left and no score yet, I'll stop probing keys entirely and go back to clicking, testing the 8-solid block at around (19, 26) to see whether clicking a left piece that matches an existing right-side cross registers a match instead of a texture toggle.",
+  "seen_frame_idx": 27,
+  "seen_frame_hash": "a5552b4c738e318682da8b3762a4ca9fc61a477f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 29,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "The click at (19,26) on the 8-solid block did nothing *and* the row-63 bar stayed at col 15 — so it wasn't consumed either. Combining all four turns: only ACTION1 advanced the bar (14→15), meaning that bar tracks consumed inputs and dead clicks are genuinely free. That's valuable: I can probe arbitrary coordinates at no cost, and my earlier belief that clicks toggled the 9-block texture was wrong — nothing has actually changed since the first frame, so score 0 with essentially no resource spent.\n\nThe real interactive candidates are the marker cells, not the plain blocks: the 11 pair at rows 20–21/cols 24–25 embedded in the 2-block (rows 18–23, cols 22–27), the 14 pair at rows 38–39/cols 12–13 in the lower 2-block (rows 38–43, cols 8–13), and the regular 0-pairs studding the divider at cols 32–33 every four rows. Those 0-pairs align suspiciously with block row-bands, so they may be per-row commit buttons. I'll probe the 11 marker at (24, 20) next, since it sits at the center of a bordered piece and is the most likely handle for selecting/placing a shape.",
+  "raw_response": "The click at (19,26) on the 8-solid block did nothing *and* the row-63 bar stayed at col 15 — so it wasn't consumed either. Combining all four turns: only ACTION1 advanced the bar (14→15), meaning that bar tracks consumed inputs and dead clicks are genuinely free. That's valuable: I can probe arbitrary coordinates at no cost, and my earlier belief that clicks toggled the 9-block texture was wrong — nothing has actually changed since the first frame, so score 0 with essentially no resource spent.\n\nThe real interactive candidates are the marker cells, not the plain blocks: the 11 pair at rows 20–21/cols 24–25 embedded in the 2-block (rows 18–23, cols 22–27), the 14 pair at rows 38–39/cols 12–13 in the lower 2-block (rows 38–43, cols 8–13), and the regular 0-pairs studding the divider at cols 32–33 every four rows. Those 0-pairs align suspiciously with block row-bands, so they may be per-row commit buttons. I'll probe the 11 marker at (24, 20) next, since it sits at the center of a bordered piece and is the most likely handle for selecting/placing a shape.",
+  "seen_frame_idx": 28,
+  "seen_frame_hash": "a5552b4c738e318682da8b3762a4ca9fc61a477f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 30,
+  "action_id": 4,
+  "actual_action_log": [
+   "[change]:[steps]:[count(98)_(97);level(1)]:The white step bar at the bottom shrinks from the left (49→48 px)."
+  ],
+  "predicted_action_log": "The 11-marker click at (24,20) *was* consumed — the row-63 bar retreated 15→16 — whereas my click on the plain 8-block at (19,26) cost nothing. That's the first real discrimination I've found: marker cells (11, and presumably 14) are live/clickable targets, while plain block interiors are inert. So the bar is a consumed-input counter (~47 ticks left), and dead clicks are free probes I can spend liberally to map the interactive set.\n\nThe likely model now: clicking 11 selected that piece, and the directional keys that previously seemed inert may now actually move it — my earlier ACTION1 test was done with nothing selected, which would explain the no-op. The 11 pair sits at rows 20–21/cols 24–25 inside the 2-block spanning rows 18–23/cols 22–27, so there's room to shift it within its frame. I'll press ACTION4 (right) to see whether the 11 cells slide toward cols 26–27, which would confirm select-then-move and give me a controllable cursor at last.",
+  "raw_response": "The 11-marker click at (24,20) *was* consumed — the row-63 bar retreated 15→16 — whereas my click on the plain 8-block at (19,26) cost nothing. That's the first real discrimination I've found: marker cells (11, and presumably 14) are live/clickable targets, while plain block interiors are inert. So the bar is a consumed-input counter (~47 ticks left), and dead clicks are free probes I can spend liberally to map the interactive set.\n\nThe likely model now: clicking 11 selected that piece, and the directional keys that previously seemed inert may now actually move it — my earlier ACTION1 test was done with nothing selected, which would explain the no-op. The 11 pair sits at rows 20–21/cols 24–25 inside the 2-block spanning rows 18–23/cols 22–27, so there's room to shift it within its frame. I'll press ACTION4 (right) to see whether the 11 cells slide toward cols 26–27, which would confirm select-then-move and give me a controllable cursor at last.",
+  "seen_frame_idx": 29,
+  "seen_frame_hash": "92fdca43eb2b99551a0427cb5a025d6ddd1f2f79",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 31,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION4 was a no-op: the 11 cells stayed at cols 24–25 and the row-63 bar held at col 16, so directional keys don't move a \"selected\" piece — my select-then-move hypothesis is dead. The only input that has ever changed anything is the 11-marker click, which advanced the bar by one; plain-block clicks and all four arrow keys leave the grid byte-identical.\n\nSo the bar looks like a countdown of *successful* marker interactions rather than a generic input meter, and nothing else in the board has visibly responded yet. The remaining untested live candidates are the 14 pair at rows 38–39/cols 12–13 and the 0-pairs studding the col 32–33 divider. I'll click the 14 marker at (12,38) next — if it also ticks the bar, then markers are a set of collectibles I should enumerate and clear, which would give me a concrete win path instead of blind probing.",
+  "raw_response": "ACTION4 was a no-op: the 11 cells stayed at cols 24–25 and the row-63 bar held at col 16, so directional keys don't move a \"selected\" piece — my select-then-move hypothesis is dead. The only input that has ever changed anything is the 11-marker click, which advanced the bar by one; plain-block clicks and all four arrow keys leave the grid byte-identical.\n\nSo the bar looks like a countdown of *successful* marker interactions rather than a generic input meter, and nothing else in the board has visibly responded yet. The remaining untested live candidates are the 14 pair at rows 38–39/cols 12–13 and the 0-pairs studding the col 32–33 divider. I'll click the 14 marker at (12,38) next — if it also ticks the bar, then markers are a set of collectibles I should enumerate and clear, which would give me a concrete win path instead of blind probing.",
+  "seen_frame_idx": 30,
+  "seen_frame_hash": "92fdca43eb2b99551a0427cb5a025d6ddd1f2f79",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 32,
+  "action_id": 5,
+  "actual_action_log": [
+   "[change]:[steps]:[count(96)_(95);level(1)]:The white step bar at the bottom shrinks from the left (48→47 px)."
+  ],
+  "predicted_action_log": "The 14-click also ticked the bar (16→17), confirming markers are the only responsive cells but each one just drains the meter with zero visible board change — I've now spent two ticks for nothing. That pattern says clicking markers blindly is a losing loop, not a collection mechanic; the markers may be *wrong* answers, or a click needs to be committed/paired with something else before it registers.\n\nThe board's real structure looks like a matching puzzle: the left panel holds distinct small blocks (2, 8 at rows 24–29, 13, 9 at rows 34–37, plus 11/14 markers), while the right panel shows two large arrow-like figures, one in 8 and one in 9. That suggests I should be identifying which left block corresponds to the displayed right-hand shape rather than poking markers.\n\nSince every click so far has either been inert or costly, I'll spend one action on the untested ACTION5 (Enter/confirm) to see whether it commits a selection or advances a stage — it's the only input I haven't tried, and if it's inert the bar should stay at col 17, which is itself useful information.",
+  "raw_response": "The 14-click also ticked the bar (16→17), confirming markers are the only responsive cells but each one just drains the meter with zero visible board change — I've now spent two ticks for nothing. That pattern says clicking markers blindly is a losing loop, not a collection mechanic; the markers may be *wrong* answers, or a click needs to be committed/paired with something else before it registers.\n\nThe board's real structure looks like a matching puzzle: the left panel holds distinct small blocks (2, 8 at rows 24–29, 13, 9 at rows 34–37, plus 11/14 markers), while the right panel shows two large arrow-like figures, one in 8 and one in 9. That suggests I should be identifying which left block corresponds to the displayed right-hand shape rather than poking markers.\n\nSince every click so far has either been inert or costly, I'll spend one action on the untested ACTION5 (Enter/confirm) to see whether it commits a selection or advances a stage — it's the only input I haven't tried, and if it's inert the bar should stay at col 17, which is itself useful information.",
+  "seen_frame_idx": 31,
+  "seen_frame_hash": "00bf63a7259fd2032ec1f32f8c9b4e7b23088467",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 33,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 is inert too — the bar held at col 17, so the confirmed input model is now: arrows and Enter do nothing, only clicks on the special markers (11, 14) register, each advancing the row-63 bar by exactly one cell. With 2 of ~46 remaining cells consumed and no board change, that bar is most likely a limited-attempts/timer track, so I should stop spending it on random pokes.\n\nStructurally the puzzle is left-panel inventory vs right-panel prompts: the right side displays exactly two large figures, one drawn in 8 (rows 17–21) and one in 9 (rows 34–38), both the same arrow-like silhouette. The left side contains candidate blocks in those same colors — an 8 block at cols 18–21/rows 24–29 and a 9 block at cols 8–11/rows 34–37 — plus 2/13-colored decoys and the 9-dot pattern at cols 18–21/rows 20–23.\n\nI've only ever clicked left-panel cells; the right-panel figures are completely untested. I'll click the center of the 8 figure at (48,20) to see whether the prompts themselves are selectable — if that leaves the bar at 17, then the right side is display-only and the answer must be submitted by clicking the matching left-panel color block.",
+  "raw_response": "ACTION5 is inert too — the bar held at col 17, so the confirmed input model is now: arrows and Enter do nothing, only clicks on the special markers (11, 14) register, each advancing the row-63 bar by exactly one cell. With 2 of ~46 remaining cells consumed and no board change, that bar is most likely a limited-attempts/timer track, so I should stop spending it on random pokes.\n\nStructurally the puzzle is left-panel inventory vs right-panel prompts: the right side displays exactly two large figures, one drawn in 8 (rows 17–21) and one in 9 (rows 34–38), both the same arrow-like silhouette. The left side contains candidate blocks in those same colors — an 8 block at cols 18–21/rows 24–29 and a 9 block at cols 8–11/rows 34–37 — plus 2/13-colored decoys and the 9-dot pattern at cols 18–21/rows 20–23.\n\nI've only ever clicked left-panel cells; the right-panel figures are completely untested. I'll click the center of the 8 figure at (48,20) to see whether the prompts themselves are selectable — if that leaves the bar at 17, then the right side is display-only and the answer must be submitted by clicking the matching left-panel color block.",
+  "seen_frame_idx": 32,
+  "seen_frame_hash": "00bf63a7259fd2032ec1f32f8c9b4e7b23088467",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 34,
+  "action_id": 6,
+  "actual_action_log": [
+   "[rotate]:[course_gimmick]:[angle(90)_(0);position(12_24);bbox(10_10);level(1)]:The red gimmick at (12,24) rotates 90° around an off-center pivot (90°→0°).",
+   "[change]:[steps]:[count(94)_(92);level(1)]:The white step bar at the bottom shrinks from the left (47→46 px)."
+  ],
+  "predicted_action_log": "Major breakthrough: clicking the right-panel 8 figure transformed the left 8 piece — the 4-wide×6-tall block at cols 18–21/rows 24–29 vanished and reappeared as a 6-wide×4-tall block at cols 12–17/rows 30–33. That's a 90° rotation plus a move that docks it flush against the left edge of the 13 block. So the right-panel figures aren't decoration or targets; they're actuators that rotate/place the matching-colored left piece.\n\nThe bar also ticked 17→18, so every registering click costs one unit — but this one bought real progress, which reframes the earlier 11/14 clicks as likely valid inputs whose effects I simply failed to spot at the time.\n\nThe remaining right-panel figure is the 9 arrow (rows 34–38), and the left panel still has an unrotated 9 block at cols 8–11/rows 34–37 sitting directly beneath the 2 and above the 14 markers. By the same rule, clicking the 9 figure should rotate that 9 piece into place, so I'll click its center around (48,36) and watch whether it lands adjacent to the newly-placed 8, which would confirm I'm assembling a single connected shape.",
+  "raw_response": "Major breakthrough: clicking the right-panel 8 figure transformed the left 8 piece — the 4-wide×6-tall block at cols 18–21/rows 24–29 vanished and reappeared as a 6-wide×4-tall block at cols 12–17/rows 30–33. That's a 90° rotation plus a move that docks it flush against the left edge of the 13 block. So the right-panel figures aren't decoration or targets; they're actuators that rotate/place the matching-colored left piece.\n\nThe bar also ticked 17→18, so every registering click costs one unit — but this one bought real progress, which reframes the earlier 11/14 clicks as likely valid inputs whose effects I simply failed to spot at the time.\n\nThe remaining right-panel figure is the 9 arrow (rows 34–38), and the left panel still has an unrotated 9 block at cols 8–11/rows 34–37 sitting directly beneath the 2 and above the 14 markers. By the same rule, clicking the 9 figure should rotate that 9 piece into place, so I'll click its center around (48,36) and watch whether it lands adjacent to the newly-placed 8, which would confirm I'm assembling a single connected shape.",
+  "seen_frame_idx": 33,
+  "seen_frame_hash": "9fcc7cc1d206a75c0cc931e60b883ddc9a1bc46d",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 35,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[course_gimmick]:[pattern(solid)_(checkered);position(8_34);bbox(4_4);level(1)]:The blue gimmick at (8,34) changes pattern from solid to checkered.",
+   "[change]:[course_gimmick]:[pattern(checkered)_(solid);position(18_20);bbox(4_4);level(1)]:The blue gimmick at (18,20) changes pattern from checkered to solid.",
+   "[change]:[steps]:[count(92)_(90);level(1)]:The white step bar at the bottom shrinks from the left (46→45 px)."
+  ],
+  "predicted_action_log": "Now the mechanic is clear, and it's a **swap**, not a rotation: clicking the right-panel 9 figure exchanged the solid 9 block (cols 8–11/rows 34–37) with the sparse 9 checkerboard \"ghost\" that had been sitting at cols 18–21/rows 20–23. The solid 9 now fills that ghost slot as a clean 4×4, and the dotted pattern got exiled to where the block came from. Re-reading the earlier 8 click the same way, it swapped the 8 block into the cols 12–17/rows 30–33 slot rather than rotating it.\n\nSo each right-panel figure is a one-click swap actuator for its color, and the ghost/dotted patterns mark destination slots. The solid 9 landing exactly in its 4×4 ghost footprint looks like a completed placement, stacked in the same cols 18–21 column as the 13 block at rows 30–33.\n\nThe danger is that these swaps are involutions — clicking 8 or 9 again would likely undo my progress and burn another bar unit (now 19 consumed). Since both right figures are spent, the untested elements are the leftover dotted 9 pattern at cols 8–11/rows 34–37 and the 11/14 markers embedded in the 2 blocks. I'll probe the displaced dot pattern at (9,35) to see whether ghosts themselves are clickable targets rather than spending another actuator click.",
+  "raw_response": "Now the mechanic is clear, and it's a **swap**, not a rotation: clicking the right-panel 9 figure exchanged the solid 9 block (cols 8–11/rows 34–37) with the sparse 9 checkerboard \"ghost\" that had been sitting at cols 18–21/rows 20–23. The solid 9 now fills that ghost slot as a clean 4×4, and the dotted pattern got exiled to where the block came from. Re-reading the earlier 8 click the same way, it swapped the 8 block into the cols 12–17/rows 30–33 slot rather than rotating it.\n\nSo each right-panel figure is a one-click swap actuator for its color, and the ghost/dotted patterns mark destination slots. The solid 9 landing exactly in its 4×4 ghost footprint looks like a completed placement, stacked in the same cols 18–21 column as the 13 block at rows 30–33.\n\nThe danger is that these swaps are involutions — clicking 8 or 9 again would likely undo my progress and burn another bar unit (now 19 consumed). Since both right figures are spent, the untested elements are the leftover dotted 9 pattern at cols 8–11/rows 34–37 and the 11/14 markers embedded in the 2 blocks. I'll probe the displaced dot pattern at (9,35) to see whether ghosts themselves are clickable targets rather than spending another actuator click.",
+  "seen_frame_idx": 34,
+  "seen_frame_hash": "f463255b4f6d4594377e62d46d11716e35f400d2",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 36,
+  "action_id": 5,
+  "actual_action_log": [
+   "[change]:[steps]:[count(90)_(89);level(1)]:The white step bar at the bottom shrinks from the left (45→44 px)."
+  ],
+  "predicted_action_log": "The probe cost me a unit and taught me a real constraint: the displaced dotted 9 pattern at cols 8–11/rows 34–37 is completely inert. The board is byte-identical to last frame except the bottom bar, whose zeros now begin at col 20 instead of 19. So ghost/dotted patterns are passive destination markers, not clickable targets — only the right-panel figures have ever produced a state change.\n\nThat also clarifies the bottom bar: it advances one column on *every* click, including no-ops, so it's a global timer/action budget rather than a cost tied to useful moves. It's marched 18→19→20 and started around col 0, so I likely have on the order of 40-odd clicks left — enough room to think, but not to keep blind-probing.\n\nBoth right-panel actuators (8 at rows 17–22, 9 at rows 34–38) appear spent, and their matching left blocks are now seated in their ghost slots. The untouched left-panel oddities are the 11 pair embedded in the 2 block at cols 24–25/rows 20–21, the 14 pair at cols 12–13/rows 38–39, and the 13 block at cols 18–21/rows 30–33. Since clicking has only ever worked on the right panel, I should stop spending clicks on the left and test whether the simple directional/confirm inputs do anything at all — I'll send ACTION5 as a one-unit probe for a commit/advance mechanic.",
+  "raw_response": "The probe cost me a unit and taught me a real constraint: the displaced dotted 9 pattern at cols 8–11/rows 34–37 is completely inert. The board is byte-identical to last frame except the bottom bar, whose zeros now begin at col 20 instead of 19. So ghost/dotted patterns are passive destination markers, not clickable targets — only the right-panel figures have ever produced a state change.\n\nThat also clarifies the bottom bar: it advances one column on *every* click, including no-ops, so it's a global timer/action budget rather than a cost tied to useful moves. It's marched 18→19→20 and started around col 0, so I likely have on the order of 40-odd clicks left — enough room to think, but not to keep blind-probing.\n\nBoth right-panel actuators (8 at rows 17–22, 9 at rows 34–38) appear spent, and their matching left blocks are now seated in their ghost slots. The untouched left-panel oddities are the 11 pair embedded in the 2 block at cols 24–25/rows 20–21, the 14 pair at cols 12–13/rows 38–39, and the 13 block at cols 18–21/rows 30–33. Since clicking has only ever worked on the right panel, I should stop spending clicks on the left and test whether the simple directional/confirm inputs do anything at all — I'll send ACTION5 as a one-unit probe for a commit/advance mechanic.",
+  "seen_frame_idx": 35,
+  "seen_frame_hash": "0fb5e5c7409784d30f0e2dba9c66cb3ac8c357ea",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 37,
+  "action_id": 1,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was a genuine null: the grid is byte-for-byte identical *and* the bottom bar stayed at col 20 rather than advancing. That's a valuable asymmetry — the bar only ticks on ACTION6 clicks, so simple inputs are free probes that cost nothing from my budget. My earlier read that the bar is a per-action timer was wrong; it's specifically a click counter.\n\nThat reframes the economics. I've burned 20 click-units, several on dead probes, but I can now test the directional inputs at zero cost before spending another click. If ACTION1–4 are also inert, then clicking is the only channel and I must reason the remaining targets out purely from the layout instead of probing.\n\nThe board state still looks like progress: solid 8 seated at cols 12–17/rows 30–33 and solid 9 at cols 18–21/rows 20–23, each adjacent to the 13 and 2 structures. The unexplained tokens are the 11 pair at cols 24–25/rows 20–21, the 14 pair at cols 12–13/rows 38–39, and the 13 block — these small 2-wide markers may be the actual scoring targets rather than the big blocks. I'll spend a free ACTION1 to check whether directional input moves a cursor or selection before committing another click.",
+  "raw_response": "ACTION5 was a genuine null: the grid is byte-for-byte identical *and* the bottom bar stayed at col 20 rather than advancing. That's a valuable asymmetry — the bar only ticks on ACTION6 clicks, so simple inputs are free probes that cost nothing from my budget. My earlier read that the bar is a per-action timer was wrong; it's specifically a click counter.\n\nThat reframes the economics. I've burned 20 click-units, several on dead probes, but I can now test the directional inputs at zero cost before spending another click. If ACTION1–4 are also inert, then clicking is the only channel and I must reason the remaining targets out purely from the layout instead of probing.\n\nThe board state still looks like progress: solid 8 seated at cols 12–17/rows 30–33 and solid 9 at cols 18–21/rows 20–23, each adjacent to the 13 and 2 structures. The unexplained tokens are the 11 pair at cols 24–25/rows 20–21, the 14 pair at cols 12–13/rows 38–39, and the 13 block — these small 2-wide markers may be the actual scoring targets rather than the big blocks. I'll spend a free ACTION1 to check whether directional input moves a cursor or selection before committing another click.",
+  "seen_frame_idx": 36,
+  "seen_frame_hash": "0fb5e5c7409784d30f0e2dba9c66cb3ac8c357ea",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 38,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(88)_(87);level(1)]:The white step bar at the bottom shrinks from the left (44→43 px)."
+  ],
+  "predicted_action_log": "Correction: ACTION1 *did* advance the bar (20→21), so my \"clicks are the only cost\" theory was wrong. The real pattern is that ACTION5 alone was free while both ACTION6 and ACTION1 ticked the counter. So the bar tracks recognized/consumed inputs, and only Enter is a true no-op. Directional input produced no visible change either, so ACTION1–4 are likely inert-but-costly — the worst category, and I should stop testing them.\n\nThe grid is otherwise unchanged for the third straight frame. That's now three consecutive wasted units (click on the dotted 9, ACTION1) against a bar that has crept from 18 to 21 out of 64. I have roughly 43 units of runway, which is comfortable, but I've learned nothing new in three moves and need to convert to a real hypothesis rather than more probing.\n\nThe stable structure is worth restating: solid 8 seated at cols 12–17/rows 30–33 with the 13 quad immediately right at cols 18–21, and solid 9 at cols 18–21/rows 20–23 with the 2 block and embedded 11 pair to its right at cols 22–27. Both right-panel figures (8, 9) match blocks already placed, so those pairings look complete. The odd numerics — 11, 13, 14 — sit exactly at the seams where a placed block meets its neighbor, which suggests they're join/count labels rather than clickable objects.\n\nGiven that, the untested high-value target is the 11 pair at cols 24–25/rows 20–21, embedded inside the 2 block rather than adjacent to it. I'll spend one click at (24,20) to see whether these seam markers respond at all; if it's inert like the dotted 9, I'll conclude the left panel is entirely passive and stop clicking it.",
+  "raw_response": "Correction: ACTION1 *did* advance the bar (20→21), so my \"clicks are the only cost\" theory was wrong. The real pattern is that ACTION5 alone was free while both ACTION6 and ACTION1 ticked the counter. So the bar tracks recognized/consumed inputs, and only Enter is a true no-op. Directional input produced no visible change either, so ACTION1–4 are likely inert-but-costly — the worst category, and I should stop testing them.\n\nThe grid is otherwise unchanged for the third straight frame. That's now three consecutive wasted units (click on the dotted 9, ACTION1) against a bar that has crept from 18 to 21 out of 64. I have roughly 43 units of runway, which is comfortable, but I've learned nothing new in three moves and need to convert to a real hypothesis rather than more probing.\n\nThe stable structure is worth restating: solid 8 seated at cols 12–17/rows 30–33 with the 13 quad immediately right at cols 18–21, and solid 9 at cols 18–21/rows 20–23 with the 2 block and embedded 11 pair to its right at cols 22–27. Both right-panel figures (8, 9) match blocks already placed, so those pairings look complete. The odd numerics — 11, 13, 14 — sit exactly at the seams where a placed block meets its neighbor, which suggests they're join/count labels rather than clickable objects.\n\nGiven that, the untested high-value target is the 11 pair at cols 24–25/rows 20–21, embedded inside the 2 block rather than adjacent to it. I'll spend one click at (24,20) to see whether these seam markers respond at all; if it's inert like the dotted 9, I'll conclude the left panel is entirely passive and stop clicking it.",
+  "seen_frame_idx": 37,
+  "seen_frame_hash": "e6dd6fcbf855057fbaa77fa3cf7ec5d1637641e7",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 39,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "Key new datum: the bar did **not** advance (still 21) after this click, whereas ACTION1 moved it 20→21. So rejected inputs are free and only *accepted* ones tick the counter. That reverses my last conclusion — clicking is a safe probe, and the four-frame freeze means every click I've tried has been rejected outright, not absorbed.\n\nThat tells me the left 4-panel is not the interactive surface. I've now had rejections on the dotted 9 at (9,34) and the 11 seam marker at (24,20), both inside the left panel. The consistent rejection pattern suggests the left panel is a *display* of assembled state, and the right 5-panel — which holds the free-standing 8 and 9 plus-shaped figures — is where selection happens.\n\nConcretely, the right panel figures are two-rectangle \"plus\" forms: the 8 spans cols 45–51/rows 17–19 with a wider bar at cols 42–54/rows 20–21, and the 9 mirrors it at rows 34–36 with its wide bar at cols 42–54/rows 37–38. These are the only objects sitting alone on background rather than butted against neighbors.\n\nSince probing is free when rejected, I'll test the right panel at the center of the 8 figure, around (48,20), to see whether it accepts a selection. If it ticks the bar or alters the grid, I've found the live surface; if it's rejected, I've lost nothing and can rule out the right panel too.",
+  "raw_response": "Key new datum: the bar did **not** advance (still 21) after this click, whereas ACTION1 moved it 20→21. So rejected inputs are free and only *accepted* ones tick the counter. That reverses my last conclusion — clicking is a safe probe, and the four-frame freeze means every click I've tried has been rejected outright, not absorbed.\n\nThat tells me the left 4-panel is not the interactive surface. I've now had rejections on the dotted 9 at (9,34) and the 11 seam marker at (24,20), both inside the left panel. The consistent rejection pattern suggests the left panel is a *display* of assembled state, and the right 5-panel — which holds the free-standing 8 and 9 plus-shaped figures — is where selection happens.\n\nConcretely, the right panel figures are two-rectangle \"plus\" forms: the 8 spans cols 45–51/rows 17–19 with a wider bar at cols 42–54/rows 20–21, and the 9 mirrors it at rows 34–36 with its wide bar at cols 42–54/rows 37–38. These are the only objects sitting alone on background rather than butted against neighbors.\n\nSince probing is free when rejected, I'll test the right panel at the center of the 8 figure, around (48,20), to see whether it accepts a selection. If it ticks the bar or alters the grid, I've found the live surface; if it's rejected, I've lost nothing and can rule out the right panel too.",
+  "seen_frame_idx": 38,
+  "seen_frame_hash": "e6dd6fcbf855057fbaa77fa3cf7ec5d1637641e7",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 40,
+  "action_id": 6,
+  "actual_action_log": [
+   "[rotate]:[course_gimmick]:[angle(0)_(90);position(12_24);bbox(10_10);level(1)]:The red gimmick at (12,24) rotates 90° around an off-center pivot (0°→90°).",
+   "[change]:[steps]:[count(86)_(84);level(1)]:The white step bar at the bottom shrinks from the left (43→42 px)."
+  ],
+  "predicted_action_log": "Major breakthrough — that click was accepted and produced the first real state change. The right-panel 8 figure is a **control**, not an inventory item: clicking it rotated the left-panel 8 block 90° (from 6 wide × 4 tall at cols 12–17/rows 30–33 into 4 wide × 6 tall at cols 18–21/rows 24–29) and relocated it. The right-panel 8 figure itself is unchanged, so it's a persistent button rather than a piece being consumed.\n\nThe result is meaningful: cols 18–21 now hold a clean vertical stack — 9 at rows 20–23, the newly rotated 8 at rows 24–29, and 13 at rows 30–33. Blocks appear to be assembling into a single column, and the 8 vacated its old slot beside the 2 anchor at cols 8–11. That suggests the goal is consolidating pieces into a contiguous stack rather than leaving them scattered beside the 2 anchors.\n\nAlso worth noting the meter moved 21→22, confirming only accepted actions cost budget while rejections are free. That's a good cost model: I can probe cheaply and only pay when something actually happens.\n\nThe obvious next probe is the analogous 9 control in the right panel — same cross shape, narrow part at cols 45–51/rows 34–36 with the wide bar at cols 42–54/rows 37–38. Since I hit the 8 in its wide bar at (48,20), I'll hit the 9 at the matching spot, (48,37), and see whether the left-panel 9 block moves or rotates the same way.",
+  "raw_response": "Major breakthrough — that click was accepted and produced the first real state change. The right-panel 8 figure is a **control**, not an inventory item: clicking it rotated the left-panel 8 block 90° (from 6 wide × 4 tall at cols 12–17/rows 30–33 into 4 wide × 6 tall at cols 18–21/rows 24–29) and relocated it. The right-panel 8 figure itself is unchanged, so it's a persistent button rather than a piece being consumed.\n\nThe result is meaningful: cols 18–21 now hold a clean vertical stack — 9 at rows 20–23, the newly rotated 8 at rows 24–29, and 13 at rows 30–33. Blocks appear to be assembling into a single column, and the 8 vacated its old slot beside the 2 anchor at cols 8–11. That suggests the goal is consolidating pieces into a contiguous stack rather than leaving them scattered beside the 2 anchors.\n\nAlso worth noting the meter moved 21→22, confirming only accepted actions cost budget while rejections are free. That's a good cost model: I can probe cheaply and only pay when something actually happens.\n\nThe obvious next probe is the analogous 9 control in the right panel — same cross shape, narrow part at cols 45–51/rows 34–36 with the wide bar at cols 42–54/rows 37–38. Since I hit the 8 in its wide bar at (48,20), I'll hit the 9 at the matching spot, (48,37), and see whether the left-panel 9 block moves or rotates the same way.",
+  "seen_frame_idx": 39,
+  "seen_frame_hash": "486e44d7a26b6625a685b99f4d45235a8a75b85e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 41,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[course_gimmick]:[pattern(checkered)_(solid);position(8_34);bbox(4_4);level(1)]:The blue gimmick at (8,34) changes pattern from checkered to solid.",
+   "[change]:[course_gimmick]:[pattern(solid)_(checkered);position(18_20);bbox(4_4);level(1)]:The blue gimmick at (18,20) changes pattern from solid to checkered.",
+   "[change]:[steps]:[count(84)_(82);level(1)]:The white step bar at the bottom shrinks from the left (42→41 px)."
+  ],
+  "predicted_action_log": "Clear pattern now: the right-panel color controls act on the matching-colored blocks in the left panel. The 9 control performed a **swap** — the solid 9 that was at cols 18–21/rows 20–23 and the dotted checkerboard 9 at cols 8–11/rows 34–37 have exchanged patterns, so now the stack holds the dotted version and the 2-framed slot holds a solid 4×4 nine.\n\nCritically, the bottom bar is a **depleting budget**, not a progress meter: the run of 0s started at col 21, then 22, now 23, so I'm losing one unit per accepted action. Rejected clicks are free, but I can't afford aimless accepted clicks — roughly 40 units left.\n\nThe assembly hypothesis is strengthening. Column band 18–21 now holds a contiguous stack: 9 at rows 20–23, the rotated 8 at rows 24–29, 13 at rows 30–33 — unbroken rows 20–33. Each accepted click has fed a piece into this column, so the win condition is likely completing that stack, possibly with all pieces in solid (not dotted) form.\n\nThat makes the dotted 9 now sitting in the stack a defect I just introduced — I traded a solid stack entry for a checkerboard one. The 8 and 9 controls appear to have distinct verbs (rotate/relocate vs. pattern-swap), so I should test whether different sub-regions of one control trigger different verbs. I'll click the 9 control's narrow upper arm at (48,35) rather than its wide bar at (48,37), and compare: if the narrow arm rotates instead of swaps, I have two independent tools per color and can repair the dotted entry deliberately.",
+  "raw_response": "Clear pattern now: the right-panel color controls act on the matching-colored blocks in the left panel. The 9 control performed a **swap** — the solid 9 that was at cols 18–21/rows 20–23 and the dotted checkerboard 9 at cols 8–11/rows 34–37 have exchanged patterns, so now the stack holds the dotted version and the 2-framed slot holds a solid 4×4 nine.\n\nCritically, the bottom bar is a **depleting budget**, not a progress meter: the run of 0s started at col 21, then 22, now 23, so I'm losing one unit per accepted action. Rejected clicks are free, but I can't afford aimless accepted clicks — roughly 40 units left.\n\nThe assembly hypothesis is strengthening. Column band 18–21 now holds a contiguous stack: 9 at rows 20–23, the rotated 8 at rows 24–29, 13 at rows 30–33 — unbroken rows 20–33. Each accepted click has fed a piece into this column, so the win condition is likely completing that stack, possibly with all pieces in solid (not dotted) form.\n\nThat makes the dotted 9 now sitting in the stack a defect I just introduced — I traded a solid stack entry for a checkerboard one. The 8 and 9 controls appear to have distinct verbs (rotate/relocate vs. pattern-swap), so I should test whether different sub-regions of one control trigger different verbs. I'll click the 9 control's narrow upper arm at (48,35) rather than its wide bar at (48,37), and compare: if the narrow arm rotates instead of swaps, I have two independent tools per color and can repair the dotted entry deliberately.",
+  "seen_frame_idx": 40,
+  "seen_frame_hash": "0a5f274339c31ccf0ba5b84ecfea128a981c4a3e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 42,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[course_gimmick]:[pattern(solid)_(checkered);position(8_34);bbox(4_4);level(1)]:The blue gimmick at (8,34) changes pattern from solid to checkered.",
+   "[change]:[course_gimmick]:[pattern(checkered)_(solid);position(18_20);bbox(4_4);level(1)]:The blue gimmick at (18,20) changes pattern from checkered to solid.",
+   "[change]:[steps]:[count(82)_(80);level(1)]:The white step bar at the bottom shrinks from the left (41→40 px)."
+  ],
+  "predicted_action_log": "That was an informative null: the (48,35) narrow-arm click produced the **exact inverse** of the (48,37) click — the solid 9 is back in the stack at cols 18–21/rows 20–23 and the dotted 9 is back at cols 8–11/rows 34–37. So the 9 control is a single toggle button, not two verbs; sub-region targeting within a control does nothing. I've now spent two units (23→24) to learn that and returned to the prior board state.\n\nRevised model: each right-panel color figure is one toggle that swaps state between the two like-colored blocks in the left panel. Toggles are reversible, so no move is fatal, but every accepted click burns budget — I have ~40 units and can't explore by toggling.\n\nThat reframes the goal. Since the controls only permute existing blocks, the actual objective probably involves the **2-colored frames**, which look like empty sockets: cols 22–27/rows 18–23 containing an 11 marker, cols 8–11/rows 30–33, and cols 8–13/rows 38–43 containing a 14 marker. The 11 and 14 inclusions are distinctive — they may be labels specifying which piece belongs in each socket, or unfilled targets.\n\nRather than burn more budget on the reversible color toggles, I'll probe the socket side directly and click the 11 marker at (24,20). If sockets are inert, the click gets rejected for free; if it's a selection target, I learn the real interaction verb and stop wasting toggles.",
+  "raw_response": "That was an informative null: the (48,35) narrow-arm click produced the **exact inverse** of the (48,37) click — the solid 9 is back in the stack at cols 18–21/rows 20–23 and the dotted 9 is back at cols 8–11/rows 34–37. So the 9 control is a single toggle button, not two verbs; sub-region targeting within a control does nothing. I've now spent two units (23→24) to learn that and returned to the prior board state.\n\nRevised model: each right-panel color figure is one toggle that swaps state between the two like-colored blocks in the left panel. Toggles are reversible, so no move is fatal, but every accepted click burns budget — I have ~40 units and can't explore by toggling.\n\nThat reframes the goal. Since the controls only permute existing blocks, the actual objective probably involves the **2-colored frames**, which look like empty sockets: cols 22–27/rows 18–23 containing an 11 marker, cols 8–11/rows 30–33, and cols 8–13/rows 38–43 containing a 14 marker. The 11 and 14 inclusions are distinctive — they may be labels specifying which piece belongs in each socket, or unfilled targets.\n\nRather than burn more budget on the reversible color toggles, I'll probe the socket side directly and click the 11 marker at (24,20). If sockets are inert, the click gets rejected for free; if it's a selection target, I learn the real interaction verb and stop wasting toggles.",
+  "seen_frame_idx": 41,
+  "seen_frame_hash": "17db6f9ce42ee4a50e8102e1a5ccc0954c98683e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 43,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(80)_(79);level(1)]:The white step bar at the bottom shrinks from the left (40→39 px)."
+  ],
+  "predicted_action_log": "That click was the most expensive kind of information: (24,20) on the 11 socket produced **zero visible change**, yet the bottom bar still advanced 24→25. So the bar is not a cost-per-accepted-action meter — it's a **global turn timer** that ticks on every action, including complete no-ops. My earlier assumption that rejected clicks were free was wrong, which means the two 9-toggle clicks I spent proving reversibility cost me real time. Roughly 39 ticks remain before the bar fills at col 63.\n\nConsequences: I can no longer afford exploratory probes at all. Every remaining action must be a committed guess at the win condition, and inert regions (the 2-framed sockets, the 11/14 markers) give me nothing back for the tick they consume. The sockets being non-interactive also weakens the \"fill the empty frames\" reading — if they were drop targets, a click on one would likely have registered selection state somewhere.\n\nWhat survives as the strongest structure is still the column band at cols 18–21, now holding an unbroken run rows 20–33: solid 9 (20–23), 8 (24–29), 13 (30–33). Every click that *did* change something moved a piece into or within that band. The 2-framed regions at cols 22–27 and cols 8–13 look more like the *sources* those pieces were drawn from than destinations.\n\nThe untested lever that is cheap in count and high in information-per-tick is the 8 figure in the right panel, since it is the one control I've seen produce a *relocation* rather than a reversible swap. If clicking it advances the stack downward past row 33 toward the 13/9 rows, the stack-completion hypothesis is confirmed and I follow it to the end; if it merely toggles like the 9 did, then all color controls are involutions and the win must lie in the ACTION1–5 simple inputs, which I have not tried once and which may be the actual intended verb set.",
+  "raw_response": "That click was the most expensive kind of information: (24,20) on the 11 socket produced **zero visible change**, yet the bottom bar still advanced 24→25. So the bar is not a cost-per-accepted-action meter — it's a **global turn timer** that ticks on every action, including complete no-ops. My earlier assumption that rejected clicks were free was wrong, which means the two 9-toggle clicks I spent proving reversibility cost me real time. Roughly 39 ticks remain before the bar fills at col 63.\n\nConsequences: I can no longer afford exploratory probes at all. Every remaining action must be a committed guess at the win condition, and inert regions (the 2-framed sockets, the 11/14 markers) give me nothing back for the tick they consume. The sockets being non-interactive also weakens the \"fill the empty frames\" reading — if they were drop targets, a click on one would likely have registered selection state somewhere.\n\nWhat survives as the strongest structure is still the column band at cols 18–21, now holding an unbroken run rows 20–33: solid 9 (20–23), 8 (24–29), 13 (30–33). Every click that *did* change something moved a piece into or within that band. The 2-framed regions at cols 22–27 and cols 8–13 look more like the *sources* those pieces were drawn from than destinations.\n\nThe untested lever that is cheap in count and high in information-per-tick is the 8 figure in the right panel, since it is the one control I've seen produce a *relocation* rather than a reversible swap. If clicking it advances the stack downward past row 33 toward the 13/9 rows, the stack-completion hypothesis is confirmed and I follow it to the end; if it merely toggles like the 9 did, then all color controls are involutions and the win must lie in the ACTION1–5 simple inputs, which I have not tried once and which may be the actual intended verb set.",
+  "seen_frame_idx": 42,
+  "seen_frame_hash": "c0f89f231735493ae0989ef17d5d0a3b5a0a1c55",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 44,
+  "action_id": 6,
+  "actual_action_log": [
+   "[rotate]:[course_gimmick]:[angle(90)_(0);position(12_24);bbox(10_10);level(1)]:The red gimmick at (12,24) rotates 90° around an off-center pivot (90°→0°).",
+   "[change]:[steps]:[count(79)_(77);level(1)]:The white step bar at the bottom shrinks from the left (39→38 px)."
+  ],
+  "predicted_action_log": "The 8 click did something genuinely new: the 8 piece left cols 18–21/rows 24–29 (4 wide × 6 tall) and reappeared at cols 12–17/rows 30–33 — **rotated 90°** (now 6 wide × 4 tall) and translated. So the right-panel figures are not all involutions; my \"everything is a reversible toggle\" generalization from the 9 was too broad. The 9 happens to be a two-state swap, but the 8 is a rotate-and-place.\n\nMore importantly, the result is suggestive: rows 30–33 now hold a contiguous band from col 8 to col 21 — the 2-framed socket (8–11), the freshly rotated 8 (12–17), and the 13 block (18–21). That looks like a row being assembled, and it's the first time a click has produced adjacency rather than just relocation. The right panel only has two figures to click, the 8 (rows 17–22) and the 9 (rows 34–38), so the interactive surface is much smaller than I'd assumed — the 0,0 pairs down cols 32–33 are probably divider ticks, not buttons.\n\nTimer is at 26 of 63, so ~37 ticks left. Caveat on the band reading: rows 30–33 span cols 8–21 but the socket at 8–11 is still empty 2-frame, so the band isn't actually complete, and I can't tell whether the 8 is meant to sit where it landed or to continue into that socket. Since the 8 responded to its control with a constructive move, I'll click the 9 figure at (48,37) next and watch whether the 9 piece also lands in the rows 30–33 band — if it does, \"assemble the band\" is the win condition; if it just swaps between its two old homes again, then the 8's rotation was position-dependent and I'll re-click the 8 to walk it further.",
+  "raw_response": "The 8 click did something genuinely new: the 8 piece left cols 18–21/rows 24–29 (4 wide × 6 tall) and reappeared at cols 12–17/rows 30–33 — **rotated 90°** (now 6 wide × 4 tall) and translated. So the right-panel figures are not all involutions; my \"everything is a reversible toggle\" generalization from the 9 was too broad. The 9 happens to be a two-state swap, but the 8 is a rotate-and-place.\n\nMore importantly, the result is suggestive: rows 30–33 now hold a contiguous band from col 8 to col 21 — the 2-framed socket (8–11), the freshly rotated 8 (12–17), and the 13 block (18–21). That looks like a row being assembled, and it's the first time a click has produced adjacency rather than just relocation. The right panel only has two figures to click, the 8 (rows 17–22) and the 9 (rows 34–38), so the interactive surface is much smaller than I'd assumed — the 0,0 pairs down cols 32–33 are probably divider ticks, not buttons.\n\nTimer is at 26 of 63, so ~37 ticks left. Caveat on the band reading: rows 30–33 span cols 8–21 but the socket at 8–11 is still empty 2-frame, so the band isn't actually complete, and I can't tell whether the 8 is meant to sit where it landed or to continue into that socket. Since the 8 responded to its control with a constructive move, I'll click the 9 figure at (48,37) next and watch whether the 9 piece also lands in the rows 30–33 band — if it does, \"assemble the band\" is the win condition; if it just swaps between its two old homes again, then the 8's rotation was position-dependent and I'll re-click the 8 to walk it further.",
+  "seen_frame_idx": 43,
+  "seen_frame_hash": "e8e31ffe230d53e6ce653d0623308fa405938aa6",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 45,
+  "action_id": 5,
+  "actual_action_log": [
+   "[change]:[course_gimmick]:[pattern(checkered)_(solid);position(8_34);bbox(4_4);level(1)]:The blue gimmick at (8,34) changes pattern from checkered to solid.",
+   "[change]:[course_gimmick]:[pattern(solid)_(checkered);position(18_20);bbox(4_4);level(1)]:The blue gimmick at (18,20) changes pattern from solid to checkered.",
+   "[change]:[steps]:[count(77)_(75);level(1)]:The white step bar at the bottom shrinks from the left (38→37 px)."
+  ],
+  "predicted_action_log": "The 9 click confirmed it's a two-state exchange, but direction matters more than I credited: the *solid* 9 block now sits at cols 8–11 rows 34–37 (in the left column with the 2-frames and the rotated 8), while the sparse checkered 9 pattern has moved up to cols 18–21 rows 20–23. So the checkered form reads as the \"empty/ghost\" state and the solid form as the \"placed\" state — and I've just moved a placed piece into the left column rather than out of it.\n\nThat makes the left column cols 8–17 the assembly area: rows 30–33 hold 2-frame + rotated 8, rows 34–37 hold solid 9, rows 38–43 hold more 2-frame with the 14 markers. The right panel's 8 and 9 figures are the two dispensers, and the 2-framed regions are the receiving slots.\n\nThe thing I keep failing to account for: **score is still 0 after 27 actions.** Nothing I've done — not the rotation, not the swaps — has registered any points. That's strong evidence clicks only stage a configuration and something else commits it, and I've never once pressed ACTION1–5. The timer is at 27 of 63, so ~36 ticks remain, and continuing to click dispensers while score stays pinned at zero is how I run the clock out with nothing.\n\nSo rather than another placement click, I'll spend one tick on ACTION5 (Enter/confirm) to test whether the current arrangement can be committed. If score moves, I've found the missing verb and the rest is placement-then-confirm; if nothing happens, I've cheaply eliminated the confirm hypothesis and can fall back to walking the 8 further along the rows 30–33 band.",
+  "raw_response": "The 9 click confirmed it's a two-state exchange, but direction matters more than I credited: the *solid* 9 block now sits at cols 8–11 rows 34–37 (in the left column with the 2-frames and the rotated 8), while the sparse checkered 9 pattern has moved up to cols 18–21 rows 20–23. So the checkered form reads as the \"empty/ghost\" state and the solid form as the \"placed\" state — and I've just moved a placed piece into the left column rather than out of it.\n\nThat makes the left column cols 8–17 the assembly area: rows 30–33 hold 2-frame + rotated 8, rows 34–37 hold solid 9, rows 38–43 hold more 2-frame with the 14 markers. The right panel's 8 and 9 figures are the two dispensers, and the 2-framed regions are the receiving slots.\n\nThe thing I keep failing to account for: **score is still 0 after 27 actions.** Nothing I've done — not the rotation, not the swaps — has registered any points. That's strong evidence clicks only stage a configuration and something else commits it, and I've never once pressed ACTION1–5. The timer is at 27 of 63, so ~36 ticks remain, and continuing to click dispensers while score stays pinned at zero is how I run the clock out with nothing.\n\nSo rather than another placement click, I'll spend one tick on ACTION5 (Enter/confirm) to test whether the current arrangement can be committed. If score moves, I've found the missing verb and the rest is placement-then-confirm; if nothing happens, I've cheaply eliminated the confirm hypothesis and can fall back to walking the 8 further along the rows 30–33 band.",
+  "seen_frame_idx": 44,
+  "seen_frame_hash": "d3eba9f8f1507e3caef671ca3460f5eaca1f066d",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 46,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was a true no-op: the grid is byte-identical to the previous frame, and critically the bottom bar at row 63 did **not** advance (zeros still start at col 27, same as after the 9-click, whereas the 8-click frame had them starting at col 26). So that bar increments only on *effective* actions, and invalid inputs are free. Two corrections to my earlier read: it's an action-budget meter rather than a wall-clock timer, and the \"confirm/commit\" hypothesis is dead — there is no separate commit verb, so clicks must be self-committing and score simply hasn't been earned yet.\n\nI should also walk back my last message's confidence: calling solid-9 \"placed\" and checkered-9 \"ghost\" was speculation dressed up as fact. All I actually know is the two 9 regions swap fill-styles.\n\nThe real gap is that **every click I've made has been on the right panel** — I've never touched the left panel at all. Looking there properly, the structure is more regular than I thought: two 6×6 boxes of color 2, each containing a unique 2×2 marker — box A at rows 18–23/cols 22–27 with 11 dead center, box B at rows 38–43/cols 8–13 with 14 in the top-right corner. Same container, marker in a different relative position. That smells like source/target: match B's marker placement to A's, or vice versa. The two right-panel glyphs (8 at rows 17–22, 9 at rows 34–38) are in fact the *same* T-shape in different colors, which supports them being a legend/palette rather than pieces.\n\nSince invalid actions are free but valid ones cost budget, I'll probe the unexplored left panel and click the unique 11 marker at (24,20) to see whether board cells are interactive at all.",
+  "raw_response": "ACTION5 was a true no-op: the grid is byte-identical to the previous frame, and critically the bottom bar at row 63 did **not** advance (zeros still start at col 27, same as after the 9-click, whereas the 8-click frame had them starting at col 26). So that bar increments only on *effective* actions, and invalid inputs are free. Two corrections to my earlier read: it's an action-budget meter rather than a wall-clock timer, and the \"confirm/commit\" hypothesis is dead — there is no separate commit verb, so clicks must be self-committing and score simply hasn't been earned yet.\n\nI should also walk back my last message's confidence: calling solid-9 \"placed\" and checkered-9 \"ghost\" was speculation dressed up as fact. All I actually know is the two 9 regions swap fill-styles.\n\nThe real gap is that **every click I've made has been on the right panel** — I've never touched the left panel at all. Looking there properly, the structure is more regular than I thought: two 6×6 boxes of color 2, each containing a unique 2×2 marker — box A at rows 18–23/cols 22–27 with 11 dead center, box B at rows 38–43/cols 8–13 with 14 in the top-right corner. Same container, marker in a different relative position. That smells like source/target: match B's marker placement to A's, or vice versa. The two right-panel glyphs (8 at rows 17–22, 9 at rows 34–38) are in fact the *same* T-shape in different colors, which supports them being a legend/palette rather than pieces.\n\nSince invalid actions are free but valid ones cost budget, I'll probe the unexplored left panel and click the unique 11 marker at (24,20) to see whether board cells are interactive at all.",
+  "seen_frame_idx": 45,
+  "seen_frame_hash": "d3eba9f8f1507e3caef671ca3460f5eaca1f066d",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 47,
+  "action_id": 4,
+  "actual_action_log": [
+   "[change]:[steps]:[count(74)_(73);level(1)]:The white step bar at the bottom shrinks from the left (37→36 px)."
+  ],
+  "predicted_action_log": "The 11-click was a wasted action, and it corrects my model of the counter: the bottom bar advanced (zeros now begin at col 28, up from 27) while the board is otherwise byte-identical to the prior frame. So the bar does **not** track \"effective\" actions as I claimed last turn — it tracks ACTION6 clicks specifically, since ACTION5 left it unchanged. Clicks cost budget whether or not they accomplish anything, so blind probing with ACTION6 is the expensive way to explore and I've now burned four clicks for zero score.\n\nWhat that also tells me: left-panel cells are not clickable targets. Only the two right-panel glyph clicks (8 at rows 17–22, 9 at rows 34–38) ever altered the grid. The left panel's contents — the 2-boxes with their 11 and 14 markers, the 8/13 strip at rows 30–33, the solid 9 block at rows 34–37 — are display, not input.\n\nThe genuinely untested lever is the direction keys: ACTION1–4 have never been sent once this episode, and ACTION5 proved that non-click actions are budget-free. That makes an arrow the cheapest possible probe — worst case it's another confirmed no-op costing nothing, best case it reveals a cursor or moves a selection I haven't been able to see. I'll send ACTION4 (Right) and diff the result against this frame, watching both the left-panel markers and the bar at row 63.",
+  "raw_response": "The 11-click was a wasted action, and it corrects my model of the counter: the bottom bar advanced (zeros now begin at col 28, up from 27) while the board is otherwise byte-identical to the prior frame. So the bar does **not** track \"effective\" actions as I claimed last turn — it tracks ACTION6 clicks specifically, since ACTION5 left it unchanged. Clicks cost budget whether or not they accomplish anything, so blind probing with ACTION6 is the expensive way to explore and I've now burned four clicks for zero score.\n\nWhat that also tells me: left-panel cells are not clickable targets. Only the two right-panel glyph clicks (8 at rows 17–22, 9 at rows 34–38) ever altered the grid. The left panel's contents — the 2-boxes with their 11 and 14 markers, the 8/13 strip at rows 30–33, the solid 9 block at rows 34–37 — are display, not input.\n\nThe genuinely untested lever is the direction keys: ACTION1–4 have never been sent once this episode, and ACTION5 proved that non-click actions are budget-free. That makes an arrow the cheapest possible probe — worst case it's another confirmed no-op costing nothing, best case it reveals a cursor or moves a selection I haven't been able to see. I'll send ACTION4 (Right) and diff the result against this frame, watching both the left-panel markers and the bar at row 63.",
+  "seen_frame_idx": 46,
+  "seen_frame_hash": "33fad3661bf406bf2b6d27316ae3c8c483a6bf37",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 48,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION4 was a confirmed no-op — grid byte-identical and the row-63 bar still starts at col 28 — so arrows join ACTION5 as free but inert. Combined with the earlier probes, the input model is now narrow: **only ACTION6 does anything, only the row-63 counter responds to it, and only two clicks ever changed pixels** (the 8 glyph at rows 17–22 and the 9 glyph at rows 34–38).\n\nWorth noting what those two clicks actually accomplished, which I'd mischaracterized: both right-panel glyphs are now *solid and geometrically identical* — 3 narrow rows (cols 45–51) stacked on 2 wide rows (cols 42–54). They started checkered/mismatched. So clicking a glyph toggles its fill, and I've already driven both into the same state, which is plausibly why nothing further happens when I re-click them.\n\nThe structural feature I've never touched is the divider itself: column 32–33 carries 0-pairs at rows 10–11, 14–15, 18–19, 22–23, 26–27, 30–31, 34–35, 38–39, 42–43, 46–47, 50–51 — a perfectly regular 2-on/2-off cadence down the whole seam. That reads as a row-selector or channel list rather than decoration, and it's the only untried clickable region. The left-panel legend (2 ×4, 8 ×6, 13 ×4 at rows 30–33; 9 ×4; 2 ×4 + 14 ×2) gives widths that may pick out which seam slot to use.\n\nI'll click a divider tab — (33,20), the pair adjacent to the 11-marker box — and diff for any change in the seam, the left boxes, or the glyphs.",
+  "raw_response": "ACTION4 was a confirmed no-op — grid byte-identical and the row-63 bar still starts at col 28 — so arrows join ACTION5 as free but inert. Combined with the earlier probes, the input model is now narrow: **only ACTION6 does anything, only the row-63 counter responds to it, and only two clicks ever changed pixels** (the 8 glyph at rows 17–22 and the 9 glyph at rows 34–38).\n\nWorth noting what those two clicks actually accomplished, which I'd mischaracterized: both right-panel glyphs are now *solid and geometrically identical* — 3 narrow rows (cols 45–51) stacked on 2 wide rows (cols 42–54). They started checkered/mismatched. So clicking a glyph toggles its fill, and I've already driven both into the same state, which is plausibly why nothing further happens when I re-click them.\n\nThe structural feature I've never touched is the divider itself: column 32–33 carries 0-pairs at rows 10–11, 14–15, 18–19, 22–23, 26–27, 30–31, 34–35, 38–39, 42–43, 46–47, 50–51 — a perfectly regular 2-on/2-off cadence down the whole seam. That reads as a row-selector or channel list rather than decoration, and it's the only untried clickable region. The left-panel legend (2 ×4, 8 ×6, 13 ×4 at rows 30–33; 9 ×4; 2 ×4 + 14 ×2) gives widths that may pick out which seam slot to use.\n\nI'll click a divider tab — (33,20), the pair adjacent to the 11-marker box — and diff for any change in the seam, the left boxes, or the glyphs.",
+  "seen_frame_idx": 47,
+  "seen_frame_hash": "33fad3661bf406bf2b6d27316ae3c8c483a6bf37",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 49,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(72)_(71);level(1)]:The white step bar at the bottom shrinks from the left (36→35 px)."
+  ],
+  "predicted_action_log": "Five clicks spent, score still 0, and this one was another pure no-op: the grid is byte-identical and only the row-63 bar advanced (col 28 → 29). That kills the divider-tab hypothesis — the 0-pairs along cols 32–33 are decoration marking row bands, not buttons. So the inert list now covers ACTION1–5 entirely, the left panel, and the seam.\n\nThe bar creeping rightward one cell per click is a consumable budget, not a score, and it's roughly a third gone. I can't keep paying to learn nothing.\n\nRe-reading the two glyphs as *shapes* rather than toggles: both the 8 (rows 17–22) and the 9 (rows 34–38) are the same figure — three narrow rows spanning cols 45–51, sitting on wide rows spanning cols 42–54. The left panel's legend strip at rows 30–33 gives widths (2 over cols 8–11, 8 over cols 12–17, 13 over cols 18–21), and the isolated markers — 11 inside the 2-box at rows 18–23, 14 at cols 12–13 rows 38–39 — look like counts or targets attached to specific colors. The 8 legend is 6 wide while the 8 glyph's narrow band is 7 wide, which is a near-miss worth testing.\n\nSince only glyph clicks have ever moved pixels, I'll click inside the 8 glyph's narrow band at (48,17) and check whether the shape grows/shrinks a row or column rather than merely filling — that distinguishes \"toggle\" from \"resize toward a target.\"",
+  "raw_response": "Five clicks spent, score still 0, and this one was another pure no-op: the grid is byte-identical and only the row-63 bar advanced (col 28 → 29). That kills the divider-tab hypothesis — the 0-pairs along cols 32–33 are decoration marking row bands, not buttons. So the inert list now covers ACTION1–5 entirely, the left panel, and the seam.\n\nThe bar creeping rightward one cell per click is a consumable budget, not a score, and it's roughly a third gone. I can't keep paying to learn nothing.\n\nRe-reading the two glyphs as *shapes* rather than toggles: both the 8 (rows 17–22) and the 9 (rows 34–38) are the same figure — three narrow rows spanning cols 45–51, sitting on wide rows spanning cols 42–54. The left panel's legend strip at rows 30–33 gives widths (2 over cols 8–11, 8 over cols 12–17, 13 over cols 18–21), and the isolated markers — 11 inside the 2-box at rows 18–23, 14 at cols 12–13 rows 38–39 — look like counts or targets attached to specific colors. The 8 legend is 6 wide while the 8 glyph's narrow band is 7 wide, which is a near-miss worth testing.\n\nSince only glyph clicks have ever moved pixels, I'll click inside the 8 glyph's narrow band at (48,17) and check whether the shape grows/shrinks a row or column rather than merely filling — that distinguishes \"toggle\" from \"resize toward a target.\"",
+  "seen_frame_idx": 48,
+  "seen_frame_hash": "311206c14241d6dbc79f43d9b574b4f9e64d27a5",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 50,
+  "action_id": 6,
+  "actual_action_log": [
+   "[rotate]:[course_gimmick]:[angle(0)_(90);position(12_24);bbox(10_10);level(1)]:The red gimmick at (12,24) rotates 90° around an off-center pivot (0°→90°).",
+   "[change]:[steps]:[count(71)_(69);level(1)]:The white step bar at the bottom shrinks from the left (35→34 px)."
+  ],
+  "predicted_action_log": "Major change at last — and it reframes everything. Clicking the 8 glyph didn't toggle fill; it **moved the 8 resource in the left panel**. The 8 block that sat at rows 30–33 × cols 12–17 (6 wide × 4 tall) is gone from the legend row, and an 8 block has appeared at rows 24–29 × cols 18–21 (4 wide × 6 tall). Same 24 cells, transposed and relocated into the column at cols 18–21.\n\nThat column is now a stack: the 9-diagonal marker at rows 20–23, the new 8 block rows 24–29, and the 13 block rows 30–33 — contiguous from row 20 down to row 33. So the right-panel glyphs are *dispensers*, and clicking one deposits that color into the cols 18–21 build column, rotated to fit its width. My earlier \"toggle fill\" reading was wrong; the first two clicks were probably doing this same thing and I misread them as cosmetic.\n\nThe 9 glyph (rows 34–38, cols 42–54) is the obvious next dispenser, and there's a 9 block still parked at rows 34–37 × cols 8–11 in the legend, plus the 14 pair at cols 12–13 and several 2 blocks. The 11 marker inside the 2-box at rows 20–23 cols 24–25 may be the target spec for what the stack should become.\n\nI'll click the 9 glyph at (48,35) and watch whether a 9 block lands in the cols 18–21 column continuing downward past row 33.",
+  "raw_response": "Major change at last — and it reframes everything. Clicking the 8 glyph didn't toggle fill; it **moved the 8 resource in the left panel**. The 8 block that sat at rows 30–33 × cols 12–17 (6 wide × 4 tall) is gone from the legend row, and an 8 block has appeared at rows 24–29 × cols 18–21 (4 wide × 6 tall). Same 24 cells, transposed and relocated into the column at cols 18–21.\n\nThat column is now a stack: the 9-diagonal marker at rows 20–23, the new 8 block rows 24–29, and the 13 block rows 30–33 — contiguous from row 20 down to row 33. So the right-panel glyphs are *dispensers*, and clicking one deposits that color into the cols 18–21 build column, rotated to fit its width. My earlier \"toggle fill\" reading was wrong; the first two clicks were probably doing this same thing and I misread them as cosmetic.\n\nThe 9 glyph (rows 34–38, cols 42–54) is the obvious next dispenser, and there's a 9 block still parked at rows 34–37 × cols 8–11 in the legend, plus the 14 pair at cols 12–13 and several 2 blocks. The 11 marker inside the 2-box at rows 20–23 cols 24–25 may be the target spec for what the stack should become.\n\nI'll click the 9 glyph at (48,35) and watch whether a 9 block lands in the cols 18–21 column continuing downward past row 33.",
+  "seen_frame_idx": 49,
+  "seen_frame_hash": "9b5671fc44b103184de5b74904c078557af037ba",
+  "level": 1,
+  "is_transition_step": false
+ }
+]

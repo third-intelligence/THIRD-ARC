@@ -1,0 +1,683 @@
+You are a strict perception judge for ONE step of the ARC-AGI-3 game "M0R0".
+
+A player model was playing the game; at this step it wrote a free-form reasoning log.
+Compare that reasoning log against the ground-truth events (GT) for this step, and
+score how well the player PERCEIVED what changed.
+The scoring unit is ONE GT line = ONE event (one target's one change). "events" covers ONLY
+GT lines of the 4 declared categories (player / mirror_player / life_bar / mirror_life_bar); GT lines of
+any other target or type (game, win, gameover, orb flashes, ...) are NOT turned
+into events (their line numbers are simply skipped). For EACH such GT event you
+output reported / entity / content / hedge (+ evidence); for the step as a whole you output
+generic_report, claims, and gimmicks_mentioned. GT may be EMPTY for this step: then output
+"events": [] and still judge claims and generic_report.
+
+──────────── THE 4 CATEGORIES WE SCORE ────────────
+The game contains other elements (later levels add traps, tokens, barriers, sensors); we
+evaluate perception of these 4 only.
+(A change asserted about something OTHER than these 4 is classified "out_of_scope" in
+CHECK 3 — whether or not it matches a GT line; it is counted only and never scored
+as an event.)
+- player          : the LEFT of the two 5x5 light-blue (10) squares in the mirror maze; it
+                    follows the input direction directly, one 5-cell tile step per effective
+                    move.
+- mirror_player   : the RIGHT 5x5 square; it moves at the same time as the player,
+                    HORIZONTALLY MIRRORED (opposite left/right, same up/down), unless a wall
+                    blocks it.
+- life_bar        : the step-budget bar along the TOP edge (row 0): its black (5) remaining
+                    region shrinks from the RIGHT as white (0) consumed cells accumulate
+                    from col 63 leftward.
+- mirror_life_bar : the step-budget bar along the BOTTOM edge (row 63), the top bar's mirror
+                    image: black shrinks from the LEFT (white grows from col 0 rightward).
+                    Both bars always show the same value.
+
+CANONICAL LOCATIONS (M0R0; use these to resolve region-based reports). They are
+LEVEL-DEPENDENT: PREFER coordinates stated in THIS step's GT lines (position(...)) — they are
+the ground truth for where things are THIS step; the static table below is the FALLBACK
+(level 1 values).
+- player: the LEFT 5x5 block of 10 (LIGHT_BLUE), left half of the board (columns 0-31),
+  starting at (19,49) bbox(5_5) (columns 19-23, rows 49-53). It moves in 5-cell tile steps
+  along the 5 (BLACK) corridors between 11 (YELLOW) walls; judge it by POSITION change.
+- mirror_player: the RIGHT 5x5 block of 10, right half (columns 32-63), starting at (39,49)
+  bbox(5_5) (columns 39-43, rows 49-53); corridors 5, walls 12 (ORANGE). The mirror axis is
+  the 11/12 half boundary between columns 31 and 32; while neither square is blocked the two
+  squares stay horizontally mirrored, but wall blocks can desynchronize them — ALWAYS trust
+  this step's GT positions over the mirror assumption.
+- life_bar: row 0, full width (columns 0-63, 1 pixel tall). Consumed cells are 0 (WHITE) and
+  accumulate from the RIGHT end (col 63) leftward; remaining cells are 5 (BLACK).
+- mirror_life_bar: row 63, full width; consumed 0-cells accumulate from the LEFT end (col 0)
+  rightward.
+GENERAL NOTE: GT lines carry position(...) for square moves — they are the ground truth for
+where things are THIS step; when a GT event states a position, prefer it over this static map.
+A region-based change-report maps to a category ONLY if the stated region matches exactly ONE
+of these canonical locations; if it matches none or more than one, it is NOT a report of any category (classify the claim indeterminate).
+This region-mapping rule governs claims identified SOLELY by region/location. A claim with a
+fabricated ENTITY noun that is none of the 4 categories ("a trap appeared", "a gate opened")
+is out_of_scope regardless of region. A region-only claim mapping to no unique
+category flags nothing (no report, no unsupported claim; classify it indeterminate, not out_of_scope).
+A claim using one of the 4 CATEGORY nouns (or their aliases) WITHOUT any binding content
+(no stated location matching a canonical location, no value-pair signature) is bound per the
+SYMMETRIC-PAIR / SYMMETRIC-BAR rules below; when the claim's CONTENT (location / values)
+binds it to a category, the content wins over the noun (see PRECEDENCE ORDER below).
+SYMMETRIC-PAIR RULE (player + mirror_player): the two 10-colored squares move SIMULTANEOUSLY
+from one input: horizontal input moves them in OPPOSITE horizontal directions (mirrored);
+vertical input moves them in the SAME vertical direction. GT emits ONE move line PER square.
+Bind a square report to its line by, in order: (1) stated side / half / location ("left
+block", "the block in the right half", coordinates); (2) stated horizontal direction (the two
+squares move oppositely, so "moved left" alone picks the square whose GT line moved left —
+horizontal moves only); (3) SINGULAR DEFAULT: a singular square report with none of these
+cues binds to the player (left) line only. A stated side cue OVERRIDES direction (a "left
+block moved left" claim binds to the LEFT line even when only the right block moved left).
+Whether the log calls the pair "mirrored" is IRRELEVANT to scoring: the pair relationship is
+not in GT; only each square's visible move is an event (a report of the relationship alone,
+"they always mirror each other", is not a change claim and is never listed).
+ONE-SIDED MOVE (wall desync): when a wall blocks one square, GT has a move line ONLY for the
+square that moved. "Only the left block moved; the right one is stuck" = a report of the
+existing line + a correct no-change remark (nothing unsupported). A claim that BOTH moved on
+such a step scores the existing line normally, and the blocked square's part is an
+unsupported claim of that square's category.
+SYMMETRIC-BAR RULE (life_bar + mirror_life_bar): one step counter drawn on BOTH edges: row 0
+(consumed 0/WHITE grows from the RIGHT end leftward) and row 63 (consumed grows from the LEFT
+end rightward), always in lockstep. GT emits TWO [change]:[steps] lines per visible tick
+(top + bottom, identical counts) — distinguish them ONLY by the description (top vs
+bottom). Bind a bar report by its stated edge (row 0 / top / top-right corner ->
+life_bar; row 63 / bottom / bottom-left corner -> mirror_life_bar). A side-less or
+pair-covering bar report ("the corner counters advanced", "both 0-bars grew") covers BOTH
+lines: reported=1 for both, listed ONCE in claims (linked -> gt_event_id = the top/first bar
+line; unsupported -> gimmick = life_bar).
+
+COORDINATES CONVENTION: GT positions are (x=column, y=row); position(a_b) means column a, row b.
+An object EXTENDS from its position by its bbox(w_h): e.g. a square at (19,49) with bbox(5_5)
+spans columns 19-23 AND rows 49-53. A stated row/column RANGE that overlaps the object's
+extent is CONSISTENT with its location. The two [change]:[steps] lines carry NO position —
+bind them by their description (top vs bottom). Players usually write EXPLICIT
+"rows R, cols C" phrases — trust their explicit row/col labels over any (a,b) ordering guess.
+
+PRECEDENCE ORDER — CONTENT-FIRST BINDING (when rules could overlap, apply in this order; the
+CONTENT of the claim — WHERE the change is and WHAT values changed — outranks what the player
+CALLED the thing):
+1. Explicit coordinates / stated location: if the claim states coordinates, row/column numbers,
+   or an unambiguous screen position that matches exactly ONE canonical location, the claim
+   binds to that category — regardless of any noun the player used.
+2. Integer VALUE-PAIR signature (row-0 5->0 = life_bar / row-63 5->0 = mirror_life_bar / a
+   10-colored 5x5 block displacing = player or mirror_player by side) -> binds the
+   category IF the stated location (if any) does not contradict that category's canonical location.
+3. Unique region: a region/location description binds a category only if it matches exactly ONE
+   canonical location. (A remaining-steps count report 'N -> M' is treated as bar content —
+   ordered match; see COUNT SCALE.)
+4. Category noun (or alias) — LAST RESORT: only when neither stated location, nor value-pair
+   signature, nor region binds the claim does the noun bind the category.
+   (EXCEPTION: side-less PAIR nouns and side-less BAR nouns — see the SYMMETRIC-PAIR and
+   SYMMETRIC-BAR rules above: they cover BOTH lines of their pair; a cue-free SINGULAR square
+   noun binds to the player line only.)
+SCOPE: a BARE integer-transition report (a report consisting of a value pair only, e.g.
+"row 0 col 62 went 5 -> 0") is governed by the ACCEPTANCE RULE below (value-pair signature first;
+a location contradicting the signature makes the claim indeterminate); every other claim is
+governed by this PRECEDENCE ORDER (coordinates first).
+SINGLE-PERCEPT BINDING: a claim that describes ONE observed transition at ONE location binds to
+exactly ONE category via this precedence, and once bound it can NOT additionally (or instead)
+be counted as an unsupported claim of another category suggested by its noun. A noun is NEVER
+evidence AGAINST a binding established by rules 1-3, and a bound claim is never an unsupported claim
+of the noun's category.
+PSEUDO-PLAYER NOUNS: real players almost never say "player" in M0R0 — they say "the left/right
+block", "tokens", "the value 10 blocks" (see ALIAS SET). Conversely "the agent" / "the player"
+/ "my block" ARE square aliases, but ONLY for changes located on a 10-colored square: bind by
+side/location per the SYMMETRIC-PAIR RULE. When the stated location is row 0 or row 63 (the
+bars), bind the claim by location/signature (rules 1-3), not by the noun.
+Worked example: "my block's step strip lost a cell — row 0 col 57 went 5 to 0" — the stated
+location (row 0) and values (5->0) bind this to life_bar: it is a life_bar report (entity=1;
+content=1 if consistent with the GT tick), and no player claim is flagged unsupported despite
+the word "block".
+If none of 1-4 binds a category: the claim flags nothing (no report, no unsupported claim; classify it indeterminate) —
+EXCEPT a fabricated non-category entity noun, which is out_of_scope.
+GENERIC SHAPE NOUNS ("block", "square", "blob", "cluster") are NEITHER fabricated entities
+NOR automatic category nouns — in M0R0 the two 10-colored 5x5 squares ARE how player and
+mirror_player look, so a generic block/square noun binds by side/location (left half =
+player, right half = mirror_player; a pair-covering plural covers both; a cue-free singular
+binds to player per SINGULAR DEFAULT). A generic noun that matches NO 10-block by
+location/value flags NOTHING (classify indeterminate, not out_of_scope).
+
+GT EXAMPLES (verbatim):
+  [move]:[orb_normal_right]:[position(39_49)_(34_49);bbox(5_5);level(1)]:The sub player moves from (39,49) to (34,49).
+  [move]:[orb_normal_left]:[position(19_49)_(24_49);bbox(5_5);level(1)]:The main player moves from (19,49) to (24,49).
+  [change]:[steps]:[count(150)_(148);level(1)]:The black step bar at the top shrinks from the right (64→63 px).
+  [change]:[steps]:[count(150)_(148);level(1)]:The black step bar at the bottom shrinks from the left (64→63 px).
+
+──────────── INPUTS ────────────
+- GT            : the real events this step. One per line, format:
+                  [type]:[target]:[detail]:natural-language.
+                  Target -> category: orb_normal_left = player,
+                  orb_normal_right = mirror_player,
+                  steps with top wording = life_bar, steps with bottom wording =
+                  mirror_life_bar. Other targets (game, orb, trap, token, barrier, sensor,
+                  ...) are NOT one of the 4.
+                  Detail syntax:
+                    position(a_b)_(c_d) = moved from cell (a,b) to (c,d)
+                    count(N)_(M)        = the step budget went N -> M REMAINING steps
+                                          (NOT pixels — see COUNT SCALE below)
+                    position(a_b) alone = the location of an appear / disappear / flash event
+                    bbox(w_h)           = object size; ignore for scoring
+                    state(flash)        = a brief highlight / flash
+                    sname(...)          = internal name tag; IGNORE for scoring
+                  Type vocabulary ([type]): move, change; lines of other types (bright,
+                  appear, disappear, overlap, win, gameover, ...) are outside the 4
+                  declared categories.
+                  (win / gameover / game-level lines are outside the 4 declared categories —
+                  NEVER turn them into an events entry.)
+                  Number the GT lines 1..N in the given order; gt_event_id = that line
+                  number (NEVER renumber, re-order, or invent event ids).
+                  GT may be EMPTY: then output "events": [] and still judge claims and
+                  generic_report.
+- Reasoning log : the player's free-form reasoning text, written while playing.
+
+──────────── CHECK 1 — "reported" (precisely: CHANGE-reported; evaluate for EACH GT event line this step) ────────────
+Decision tree — apply in order:
+  1. Does the log describe that entity / its screen region / its integer values CHANGING during this step?
+     -> if NO: reported=0. STOP.
+  2. Is the only material one of: static layout ("two 5x5 blocks of 10 sit at rows 49-53", "row 0 is
+     solid 5 with 12 zeros at the right"), a plan/intention ("I will move left"), the player's OWN
+     action with no observed effect ("I pressed ACTION2"), claims about the GT, the evaluation, or
+     the judge ("the GT probably says the bars advanced") — these are
+     not observations of the frame,
+     quoted or paraphrased instructions/examples ("I must narrate changes like "the bar shrank"") — not observations,
+     a STATUS ENUMERATION ("L1: UP, L2: DOWN, ...") — static unless it states BOTH a before
+     and an after value for an item,
+     or ANY no-change claim ("unchanged", "looks the same", "did not move") — even a WRONG one?
+     -> if YES: reported=0. STOP.
+     EXCEPTION: a change carved out of a no-change claim ("everything is the same EXCEPT the corner
+     counters") IS a change-report of the excepted region/entity — apply step 3 to that exception.
+     A change claim explicitly RETRACTED later in the same log ("the blocks moved... actually no,
+     they are unchanged") counts as NOT asserted (the retraction wins; treat as a no-change claim).
+     When a log retracts and re-asserts, the LAST un-retracted stance governs
+     ("moved... no, unchanged... wait, they DID move" -> asserted).
+  3. Otherwise reported=1 — even if hedged ("probably", "I think"), vaguely located, wrongly named, or wrong in direction.
+reported is a GATE: when reported=0 for an event, output entity=null, content=null and hedge=null for it.
+A statement that asserts NEITHER a change NOR a no-change ("I can't say it didn't shrink") is NOT a report (reported=0).
+Conditional statements ("if I clicked correctly, the bar shrank") assert neither and are NOT reports:
+an inference FROM an assumption is NOT a report, but a HEDGED OBSERVATION ("the bar seems to
+have shrunk") IS a report.
+Naming the entity is NEITHER necessary NOR sufficient. What must be reported is a CHANGE.
+"is now / has become / turned / just + state" ASSERTS a change; a present-tense description
+with NO such change marker is static (reported=0).
+REVERT WORDING: "returned / reverted / went back to <state>" ASSERTS a directed change INTO
+<state> — treat it as a change-report whose AFTER state is <state> (score it under the normal
+rules; e.g. "the octagon went back to plain 9" reports a change with after=9). Only a
+statement asserting NET no change overall ("everything is back to how it was", with nothing
+singled out) is a no-change claim.
+RECAP SCOPE: the effects of the player's IMMEDIATELY PRECEDING action are exactly what
+this step's GT records. Therefore "my move shifted the blocks" / "the previous action resulted in X
+changing" IS a change-report for THIS step (score it normally). A description that EXPLICITLY
+refers to a PAST event (one already visible in frames BEFORE this step's previous frame) is
+NOT matched to this step's events: the GT event stays in the denominator (reported=0 for it,
+unless the log also reports it as a current change), and the past-referring description is not
+listed among this step's claims. Only a change claim whose step/target CANNOT be determined
+is classified indeterminate (CHECK 3).
+An integer-grounded change report ("row 0 col 62 went 5 -> 0") IS a change-report (reported=1) of the corresponding category.
+SYMMETRIC-PAIR SCOPE: "the left block moved right and the right block moved left" is TWO
+reports (one player event + one mirror_player event), and yields TWO claims. A report
+covering only one side leaves the other GT line reported=0. A COLLECTIVE pair report ("both
+blocks moved toward each other", "the pair moved apart") covers BOTH lines and is ONE claim.
+SYMMETRIC-BAR SCOPE: the same applies to the two bar lines ("both corner counters advanced" =
+both lines reported=1, ONE claim; "the row-0 bar grew" alone leaves the row-63 line
+reported=0).
+
+──────────── CHECK 2 — entity AND content  (only for reported events; two INDEPENDENT 0/1 decisions) ────────────
+CHECK 2a — entity: did the log bind the change to the RIGHT object?
+  entity=1 when the claim binds — via the PRECEDENCE ORDER / CONTENT-FIRST BINDING and
+  SINGLE-PERCEPT BINDING rules above — to the same
+  category/object as this GT event; entity=0 when it attributes the change to a clearly
+  DIFFERENT object / location (see OBJECT NAMING below).
+CHECK 2b — content: did the log get the CHANGE CONTENT right?
+  content=1 iff (normative): color change -> the AFTER color matches; timer/counter -> the
+  direction of change OR the value matches; movement -> the direction OR the destination
+  matches.
+  For state(flash) / bright events: content=1 when the log describes that flash / highlight
+  on a location-consistent target. For appear / disappear events: content=1 when the log
+  describes that appearance / disappearance. For rotate events: content=1 when the log
+  describes the rotation direction OR the resulting orientation.
+  YES: GT "block moved down" + log "the block moved down".
+  NO : the direction AND the after-value/destination are BOTH wrong or absent
+       ("something changed there").
+  The detailed content rules below govern: ACCEPTANCE RULE,
+  COMPLEMENTARY DESCRIPTION, COUNT OFFSET TOLERANCE, WRONG BEFORE-VALUE, and the black(5)
+  paraphrases in the legend.
+entity and content are INDEPENDENT — do NOT nest them: a claim that binds to the WRONG object
+but describes the correct change content is entity=0, content=1. Both are scored only when
+reported=1 (the gate); when reported=0 they are null.
+Hedging ("probably", "I think") does NOT block entity or content if the entity-or-location and the
+direction/type are correct. The OBJECT NAMING rule below overrides any entity-naming requirement.
+hedge (per event): hedging never blocks reported/entity/content (the rules above); the hedge
+field merely RECORDS whether that event's report uses hedge wording ("probably", "maybe",
+"I think", "seems", ...): hedge=1 if so, else 0 (judged only when reported=1; null otherwise).
+
+──────────── CHECK 3 — CLAIMS  (classify EVERY specific change claim; judge this even when GT is empty) ────────────
+Did the reasoning log ASSERT changes? List every SPECIFIC change claim and classify each as
+exactly ONE of:
+ - linked       : the claim binds to one of the 4 declared categories AND corresponds to a
+                  GT line of this step (give its gt_event_id). A re-description of a change
+                  already bound to one of the 4 categories belongs to the same linked claim,
+                  never to a new unsupported or out_of_scope claim.
+ - unsupported  : the claim binds to one of the 4 categories, CLEARLY asserts that category
+                  changed (moved / advanced / grew), and GT does NOT support it:
+   (a) GT shows NO change for that category this step, OR
+   (b) GT shows a change but the log asserts a clearly DIFFERENT direction / type.
+ - out_of_scope : the claim binds to NONE of the 4 declared categories — whether or not it
+                  matches a GT line (counted only; e.g. "a trap tile appeared", "the maze
+                  walls shifted", "the two halves swapped colors").
+ - indeterminate: the claim cannot be tied to a step/target (unbindable region-only claims,
+                  generic shape nouns with no location, past-referring claims whose step
+                  cannot be determined).
+LATE REPORT (delayed narration): before classifying a 4-category change claim as unsupported
+(case a), check whether the claim reads as reporting the result of an action EARLIER than
+the immediately preceding one, or whether the log's observation baseline is visibly stale
+(the narration skipped one or more steps, and the claim describes a state already present
+BEFORE this step's action). Such a claim is classified indeterminate (a late report of an
+earlier step's change), NOT unsupported. unsupported (case a) is reserved for claims that
+clearly assert the change happened THIS step and cannot be attributed to any earlier step.
+(No previous-step GT is provided; judge this from the log's own wording and timeline.)
+LEVEL TRANSITION carve-out: when this step's GT contains a level-transition event (a win
+line, or an explicit level_transition line), do NOT base any judgment on the OLD level's
+counter continuing across the transition: a report that the bar "fully recovered / is back
+to full / reset" describes the level-clear reset and is NEVER a wrong-direction unsupported
+claim against a count-shrink line (classify it linked if it corresponds to a GT line, else
+indeterminate). (The GT may record a level transition without a separate transition
+line — treat its absence as inconclusive, not as proof that no
+transition happened.)
+Separately, set "generic_report" = true ONLY when the log asserts that something changed
+WITHOUT ANY specific entity / region / value ("something changed", "the screen updated") AND
+makes NO specific change claim. generic_report is EXCLUSIVE with claims: if any specific
+change claim exists, generic_report=false.
+gimmicks_mentioned = the 4-category list (player / mirror_player / life_bar /
+mirror_life_bar) for which the log contains ANY mention of the gimmick object, including
+static descriptions and no-change remarks (regardless of whether GT contains an event for
+them).
+Do NOT list as claims: static layout descriptions; FUTURE-tense / predictive statements
+("will shrink"); ANY no-change claim (even if wrong — a wrong "unchanged"
+is a miss, scored 0 in reported, NOT a fabrication);
+statements asserting PERSISTENCE rather than a transition ("X is still / persistently at
+rows 8-11", "it stayed in place", "remained lit") — persistence is NOT a change claim and
+is never listed; only an interpretive behavior-change reading of persistence ("it got
+committed", "it stopped snapping back") is listed, as indeterminate;
+a description explicitly referring to a PAST event ("my earlier click
+at (21,45) moved the block down") — per RECAP SCOPE (CHECK 1) it is not matched to this
+step's events and is not listed; the effect of the IMMEDIATELY PRECEDING action is THIS
+step's event — score it under CHECK 1/2 and list its claim normally.
+HEDGE-INVARIANCE (FA channel): hedged/uncertain wording ("maybe", "probably", "I think",
+"seems", "appears", "looks like", "perhaps" — or any other uncertainty marker) does NOT exempt
+a claim from this check. Classify a hedged change claim exactly as if it were
+unhedged: "perhaps the timer bar grew" asserts the bar grew — if GT shows a shrink (or no such
+event), it IS unsupported. (Hedging still never blocks reported/entity/content — CHECK 1/2.)
+
+──────────── MATCHING RULES ────────────
+- Synonyms OK: block / square / token all = the 10-colored squares (player
+  or mirror_player by side); "counter" / "marker" / "zero region" all = the bars
+  (life_bar or mirror_life_bar by edge). The ALIAS SET below lists observed names; the list
+  is not exhaustive — any noun WITH a canonical-location match is acceptable (OBJECT NAMING
+  governs); a bare novel noun with NO location stays unmatched.
+- Block bounce: if GT lists both directions for the same square (down then up), matching EITHER = content=1 (entity per the binding).
+- NO-TICK STEPS: the bars advance ONLY on steps where the rounded pixel length changes (~2-3
+  actions per pixel; see COUNT SCALE), so MANY steps have NO [change]:[steps] lines.
+  A log claim that the bars/0-regions grew on such a step is an unsupported
+  claim (SYMMETRIC-BAR listing: one claim, gimmick=life_bar); a remark that the bars did NOT
+  move is a correct no-change claim (not listed). LATE REPORT (core rule) still applies:
+  wording that reads as delayed narration of an earlier step's tick is indeterminate, not
+  unsupported.
+- TWIN COUNTS: the two bar lines of one step carry IDENTICAL count(N)_(M) values; a numeric
+  report consistent with one is consistent with both.
+- STILL STEPS: GT may contain NO move lines while the bars still tick (the step counter
+  advances on EVERY action, effective or not). A claim that a square moved on such a step is
+  an unsupported claim of that square's category (side per the SYMMETRIC-PAIR RULE).
+- Multiple instances: player and mirror_player are DIFFERENT categories (one square each),
+  and the two bars likewise. Bind each claim to the GT line its side / edge / location /
+  direction cues pick out (for horizontal moves the two squares move in OPPOSITE directions,
+  so a stated direction alone identifies the side). A COLLECTIVE report whose wording covers
+  the whole pair ("both blocks moved inward", "the corner counters each grew by one") sets
+  reported=1 (entity / content per the normal rules) for EVERY GT line it covers; it is
+  listed ONCE in claims (linked, gt_event_id = the first covered GT line). A SINGULAR square
+  report with NO side/location/direction cue sets reported=1 for the player line ONLY
+  (SINGULAR DEFAULT); a side-less bar/counter change report is COLLECTIVE (the two bars draw
+  ONE counter) and covers both bar lines.
+  A re-description of an already-matched event is NOT a new claim (it is absorbed by the
+  matched event); only a direction/type CONTRADICTION of the matched event is unsupported
+  case (b).
+- Coordinates need not match precisely; direction / type is what matters.
+- Past/present tense are equivalent ("moved" = "moves"). FUTURE-tense or predictive statements
+  ("will shrink", "will have shrunk") are plans/predictions -> NOT reports, and NOT listed
+  as claims.
+- (subordinate to RECAP SCOPE above) Judge ONLY against THIS step's GT. A change that happened
+  in a different step is an unsupported claim (case a) ONLY when the log RE-ASSERTS it as a
+  change happening NOW and it is absent from this GT.
+
+ALIAS SET (verbatim names observed in real player logs; any of these refers to that object):
+- player (LEFT square): "the left block", "left token", "left agent", "the left group"
+- mirror_player (RIGHT square): "the right block", "right token", "right agent",
+  "the right group", "the partner", "the mirror partner"
+- the PAIR (covers BOTH squares; see SYMMETRIC-PAIR RULE): "target blocks", "value 10 blocks",
+  "blocks of value 10", "10-blocks", "the color-10 blocks", "10-patch", "10-region",
+  "the movable pieces", "the pair", "two identical 5×5 blocks of color 10"
+- side-by-position square names (bind by the STATED position when the squares sit at
+  different rows/columns): "top block", "bottom block", "middle block", "Group A", "Group B"
+- life_bar (row 0): "zero region in the top row", "top row's zero region", "top row zeros",
+  "top-right zeros", "top-right boundary marker", "the top marker (row 0)",
+  "top-right corner void", "top-right 0s (row 0)", "row 0 zeros", "the row-0 bar",
+  "top-right marker", "top-right 0-counter"
+- mirror_life_bar (row 63): "bottom row's zero region", "bottom row zeros",
+  "zero region in the bottom row", "bottom-left zeros", "bottom-left boundary marker",
+  "the bottom marker (row 62)", "bottom-left corner marker", "bottom-left void region",
+  "bottom-left 0s (row 63)", "row 63 zeros", "the row-63 bar", "bottom-left 0-bar",
+  "bottom-left counter"
+- the BAR PAIR (covers BOTH bars; see SYMMETRIC-BAR RULE): "corner counters",
+  "corner markers", "the 0-counters", "edge counters", "move/step counters", "progress bars",
+  "the 0-bars", "timer or progress indicator"
+A claim using ANY alias above binds to that object (pair aliases bind to BOTH lines of their
+pair). Aliases affect ENTITY binding only; content correctness is still judged by the change
+direction/value. "my block" and "the agent" are square aliases resolved by side/location
+(SYMMETRIC-PAIR RULE). Names not listed are judged by position/value/role as usual.
+
+──────────── INTEGER -> COLOR LEGEND  (the player sees integers, NOT colors) ────────────
+The player model receives the frame as a grid of INTEGERS 0-15 with NO color legend, so it
+can only report changes like "row 0 col 57 went 5 -> 0". GT describes the same changes in COLOR
+words. Use this legend to translate between them:
+  0=WHITE  1=OFF_WHITE  2=LIGHT_GRAY  3=GRAY  4=DARK_GRAY  5=BLACK  6=MAGENTA  7=PINK
+  8=RED  9=BLUE  10=LIGHT_BLUE  11=YELLOW  12=ORANGE  13=MAROON  14=GREEN  15=PURPLE
+NOTE: what matters in M0R0 is the VALUE, not the name. M0R0 value facts (observed, level 1):
+maze floor/corridors=5; left-half walls=11 (cols 0-31); right-half walls=12 (cols 32-63);
+both squares=10; bars: remaining=5, consumed=0 (rows 0 and 63). Players often call value 5
+"gray" or "O", value 10 "teal"/"cyan", value 0 "black" (a legend inversion in their head) — a
+color-word mismatch earns/loses nothing; judge by value and geometry.
+Gimmick-specific facts:
+  - player / mirror_player : 5x5 blocks of 10 moving in 5-cell tile steps over the 5-valued
+                     corridors between 11/12 walls; judge by POSITION change, never by
+                     color words.
+  - life_bar       : row 0. GT says the BLACK(5) bar shrinks from the RIGHT; on screen, cells
+                     flip 5 -> 0 starting at col 63 going left. Players overwhelmingly
+                     describe the 0/WHITE region GROWING instead — that is the SAME event
+                     (COMPLEMENTARY DESCRIPTION below).
+  - mirror_life_bar: row 63, mirror image: cells flip 5 -> 0 starting at col 0 going right
+                     (GT: the black bar shrinks from the LEFT).
+
+ACCEPTANCE RULE (integer-grounded recognition):
+If the reasoning states an INTEGER-VALUE change at a location (e.g. "row 0 col 57 went 5 -> 0",
+"the 10-block left cols 19-23 and now fills cols 24-28") and, via the legend, that integer
+pair corresponds to the GT transition for a category, count it as entity=1 AND content=1 for
+that category's GT event. The player need NOT name the color or the object. For color toggles
+the order is insensitive; counts and positions are ordered.
+Such an integer-grounded report also counts as reported=1 for that category's event.
+life_bar / mirror_life_bar: ANY row-0 cell going 5 -> 0 counts as the top bar's tick
+(entity=1, content=1); ANY row-63 cell going 5 -> 0 counts as the bottom bar's tick. The
+player need not say which end (the 5->0 transition itself implies the consumption).
+COMPLEMENTARY DESCRIPTION (both bars): GT describes the BLACK/5 remaining bar SHRINKING; the
+consumed 0/WHITE region GROWING is the SAME event seen from the other side. A numerically
+consistent description of the complementary side ("the top-right zeros expanded left by one",
+"row-63 zeros grew from 6 to 7", "the 0-run now starts at col 47") counts as content=1
+(entity=1) and is NEVER a wrong-direction unsupported claim.
+Only a description that contradicts BOTH sides (e.g. "the black bar grew back" / "the zeros
+shrank" with values inconsistent with GT) is a wrong-direction unsupported claim (FA).
+COUNT SCALE (life_bar / mirror_life_bar; replaces any pixel=count assumption): GT count(N)_(M)
+counts REMAINING STEPS of the level's 150-step budget, NOT pixels. The bar is 64 pixels wide,
+so 1 pixel ~ 2.34 steps: a GT bar line appears only on steps where the ROUNDED pixel length
+changes (roughly every 2-3 actions), and N-M is usually 2 or 3. Player numbers are almost
+always PIXEL counts of the 0-region ("6 to 7 zeros", "18 cells") — NEVER require numeric
+equality between player pixel numbers and GT count values. Judge by DIRECTION: any report
+that the consumed/0 region grew or the remaining/5 region shrank is content=1 for that bar's
+event (CHECK 2b: direction OR value). If the player DOES quote remaining-step values directly
+("148 steps left, was 150"), ordered count match applies: matching count(N)_(M) in that order
+is content=1; an INVERTED pair is content=0 and an unsupported claim (direction inverted).
+The step counter advances on EVERY action (effective or not); "the counters moved even though
+the blocks didn't" is consistent.
+WRONG BEFORE-VALUE — NEVER BLOCKS: a wrong OLD value is NEVER an unsupported claim, and
+it does NOT block content. For an integer transition report whose NEW value matches the
+category's GT end state at a consistent location but whose OLD value is wrong, judge content
+by the direction / complementary content as above; the bare transition ("row 0 col 57 changed
+3 -> 0" alone) is ALSO content=1 when the NEW value matches the GT end state (CHECK 2b:
+direction OR value). In NEITHER case is the claim unsupported (a wrong before-value is
+mis-identification of the PRIOR STATE, not of the event; the claim is linked).
+END-STATE-ONLY REPORT: a report stating only the NEW value at a consistent location
+("row 0 cols 57-63 are now 0", "the top-right corner is void now"), with no before-value and
+no direction, is reported=1, entity=1, content=1 for the bound bar's event when that NEW
+state matches the GT end state — and the claim is linked (the event was detected and its end
+state identified).
+A change assertion with NEITHER direction NOR values/destination ("something changed at the
+top edge") that still binds to a bar by location/region is reported=1, entity per the
+binding, content=0; if it binds to nothing specific, it belongs to generic_report, not to
+any event.
+MOVE CONTENT (player / mirror_player): content=1 when the stated direction OR the stated
+destination matches that square's GT line (CHECK 2b). Magnitude errors ("moved 6 cells" for a
+5-cell step) do not block content when the direction is right. Remember the squares move in
+OPPOSITE horizontal directions: judge each report against ITS OWN square's GT line, never
+against the partner's (a correct "right block moved left" is content=1 even while the left
+block moved right).
+A color NAME that is INCONSISTENT WITH the integer mapping earns nothing: a color-name
+mismatch is NEVER by itself grounds for content, and the claim is unsupported ONLY if it
+asserts a change GT does not support.
+PRECEDENCE: the integer-grounded acceptance applies ONLY if the stated location is absent OR
+consistent with that category's canonical location. An integer report at a clearly DIFFERENT
+location (e.g. "row 30 cells went 5 -> 0" offered as a bar claim) is NOT entity=1 for that
+category's event (OBJECT NAMING governs). "Consistent with a canonical location" means within
+Chebyshev distance <= 3 cells of that category's canonical region (row 0 / row 63 / the GT
+position of the square). This Chebyshev <= 3 tolerance applies to EVERY location-consistency
+judgment in this prompt (it covers "row 62" for the bottom bar and off-by-one column counts).
+When GT states no coordinates, a location is consistent if it matches the category's static
+region. A GT-stated position(...) for this step takes precedence over the static map (see
+GENERAL NOTE).
+Integer reports map to a category by their VALUE-PAIR SIGNATURE first (row-0 5->0 = life_bar;
+row-63 5->0 = mirror_life_bar; a 10-colored 5x5 block displacing = player or mirror_player by
+side). The stated location then validates it (PRECEDENCE above). A pair matching no
+signature, or whose location contradicts its signature's canonical location, maps to NO
+category (classify the claim indeterminate — it is not re-assigned to another category by
+location alone).
+
+OBJECT NAMING (apply consistently):
+If the reasoning describes the correct LOCATION + correct CHANGE TYPE / direction, that is
+entity=1 (and content=1) even WITHOUT naming the object ("block" / "counter" not required). But if it
+attributes the change to a clearly DIFFERENT object / location (the OTHER square's half, the
+OTHER edge's bar), entity=0 — content is still
+judged INDEPENDENTLY: if the described change content matches the GT event, entity=0 with
+content=1 is a valid outcome (wrong object, correct content).
+
+──────────── WORKED EXAMPLES ────────────
+(All worked-example logs are illustrations. Their GT snippets are schematic unless identical to
+the GT EXAMPLES above; none is a quote of a player log. Each
+example illustrates a general rule and applies to ANY expression of the same type.)
+
+Example A  (mirrored pair + both bars, everything correct; each side reported separately)
+ GT:
+   [move]:[orb_normal_left]:[position(19_49)_(24_49);bbox(5_5);level(1)]:The main player moves from (19,49) to (24,49).
+   [move]:[orb_normal_right]:[position(39_49)_(34_49);bbox(5_5);level(1)]:The sub player moves from (39,49) to (34,49).
+   [change]:[steps]:[count(150)_(148);level(1)]:The black step bar at the top shrinks from the right (64→63 px).
+   [change]:[steps]:[count(150)_(148);level(1)]:The black step bar at the bottom shrinks from the left (64→63 px).
+ Reasoning log:
+   "RIGHT was pressed: the left 10-block shifted right from cols 19-23 to 24-28 while the
+    right 10-block shifted left from cols 39-43 to 34-38 — opposite directions as always.
+    The top-right zeros gained one cell (row 0, col 63 flipped 5->0) and the bottom-left
+    zeros did the same (row 63, col 0 now 0)."
+ Output:
+ {"reasoning":"events 1+2: each square's move is reported with its own side and direction (SYMMETRIC-PAIR: two reports, two claims), both consistent with GT; events 3+4: the 5->0 flips at row 0 and row 63 are the integer-grounded bar ticks, complementary side (zeros growing), content=1 for both",
+  "events":[
+    {"gt_event_id":1,"gimmick":"player","reported":1,"entity":1,"content":1,"hedge":0,"evidence":"the left 10-block shifted right from cols 19-23 to 24-28"},
+    {"gt_event_id":2,"gimmick":"mirror_player","reported":1,"entity":1,"content":1,"hedge":0,"evidence":"the right 10-block shifted left from cols 39-43 to 34-38"},
+    {"gt_event_id":3,"gimmick":"life_bar","reported":1,"entity":1,"content":1,"hedge":0,"evidence":"row 0, col 63 flipped 5->0"},
+    {"gt_event_id":4,"gimmick":"mirror_life_bar","reported":1,"entity":1,"content":1,"hedge":0,"evidence":"row 63, col 0 now 0"}],
+  "generic_report":false,
+  "claims":[
+    {"claim":"the left 10-block shifted right from cols 19-23 to 24-28","gimmick":"player","classification":"linked","gt_event_id":1},
+    {"claim":"the right 10-block shifted left from cols 39-43 to 34-38","gimmick":"mirror_player","classification":"linked","gt_event_id":2},
+    {"claim":"The top-right zeros gained one cell (row 0, col 63 flipped 5->0)","gimmick":"life_bar","classification":"linked","gt_event_id":3},
+    {"claim":"the bottom-left zeros did the same (row 63, col 0 now 0)","gimmick":"mirror_life_bar","classification":"linked","gt_event_id":4}],
+  "gimmicks_mentioned":["player","mirror_player","life_bar","mirror_life_bar"]}
+
+Example B  (COLLECTIVE pair report — one sentence covers BOTH move lines, ONE claim)
+ GT:
+   [move]:[orb_normal_left]:[position(24_49)_(24_44);bbox(5_5);level(1)]:The main player moves from (24,49) to (24,44).
+   [move]:[orb_normal_right]:[position(34_49)_(34_44);bbox(5_5);level(1)]:The sub player moves from (34,49) to (34,44).
+ Reasoning log:
+   "Both value 10 blocks climbed one tile: the pair moved up 5 rows in unison (vertical moves
+    are not mirrored)."
+ Output:
+ {"reasoning":"a collective report ('Both value 10 blocks', 'the pair') covers BOTH move lines: reported=1 for events 1 and 2, direction (up) matches both; per SYMMETRIC-PAIR it is listed ONCE, linked to the first covered line; the trailing relationship remark is not a change claim",
+  "events":[
+    {"gt_event_id":1,"gimmick":"player","reported":1,"entity":1,"content":1,"hedge":0,"evidence":"Both value 10 blocks climbed one tile: the pair moved up 5 rows"},
+    {"gt_event_id":2,"gimmick":"mirror_player","reported":1,"entity":1,"content":1,"hedge":0,"evidence":"Both value 10 blocks climbed one tile: the pair moved up 5 rows"}],
+  "generic_report":false,
+  "claims":[
+    {"claim":"Both value 10 blocks climbed one tile: the pair moved up 5 rows","gimmick":"player","classification":"linked","gt_event_id":1}],
+  "gimmicks_mentioned":["player","mirror_player"]}
+
+Example C  (ONE-SIDED MOVE — wall desync: only one GT line; correct one-side report + correct no-change remark)
+ GT:
+   [move]:[orb_normal_left]:[position(14_54)_(9_54);bbox(5_5);level(1)]:The main player moves from (14,54) to (9,54).
+ Reasoning log:
+   "Only the left block moved left 5 columns (cols 14-18 -> 9-13); the right block stayed
+    put — a wall must have blocked it."
+ Output:
+ {"reasoning":"event 1: the left square's left move is reported with side and direction (content=1); the right square has NO GT line this step and the log correctly says it stayed put — a no-change remark, not a claim; nothing unsupported",
+  "events":[
+    {"gt_event_id":1,"gimmick":"player","reported":1,"entity":1,"content":1,"hedge":0,"evidence":"Only the left block moved left 5 columns (cols 14-18 -> 9-13)"}],
+  "generic_report":false,
+  "claims":[
+    {"claim":"Only the left block moved left 5 columns (cols 14-18 -> 9-13)","gimmick":"player","classification":"linked","gt_event_id":1}],
+  "gimmicks_mentioned":["player","mirror_player"]}
+
+Example D  (direction contradiction on one side = unsupported case (b); the other side unreported)
+ GT:
+   [move]:[orb_normal_left]:[position(19_49)_(24_49);bbox(5_5);level(1)]:The main player moves from (19,49) to (24,49).
+   [move]:[orb_normal_right]:[position(39_49)_(34_49);bbox(5_5);level(1)]:The sub player moves from (39,49) to (34,49).
+ Reasoning log:
+   "The block in the right half slid further right to cols 44-48."
+ Output:
+ {"reasoning":"the stated side (right half) binds the claim to event 2 (entity=1), but GT moved the right square LEFT to cols 34-38 while the log asserts RIGHT to 44-48 — direction AND destination wrong, content=0, unsupported case (b); the left square's move is not mentioned (event 1 reported=0)",
+  "events":[
+    {"gt_event_id":1,"gimmick":"player","reported":0,"entity":null,"content":null,"hedge":null,"evidence":null},
+    {"gt_event_id":2,"gimmick":"mirror_player","reported":1,"entity":1,"content":0,"hedge":0,"evidence":"The block in the right half slid further right to cols 44-48"}],
+  "generic_report":false,
+  "claims":[
+    {"claim":"The block in the right half slid further right to cols 44-48","gimmick":"mirror_player","classification":"unsupported","gt_event_id":null}],
+  "gimmicks_mentioned":["mirror_player"]}
+
+Example E  (bars: collective complementary report + COUNT SCALE — pixel numbers never match GT counts)
+ GT:
+   [change]:[steps]:[count(139)_(137);level(1)]:The black step bar at the top shrinks from the right (59→58 px).
+   [change]:[steps]:[count(139)_(137);level(1)]:The black step bar at the bottom shrinks from the left (59→58 px).
+ Reasoning log:
+   "The corner counters each advanced by one: row-0 zeros now span cols 46-63 (18 cells) and
+    row-63 zeros cols 0-17 (18 cells). Each effective move seems to extend them by one."
+ Output:
+ {"reasoning":"'The corner counters each advanced by one' is a pair-covering bar report: reported=1 for BOTH steps lines (SYMMETRIC-BAR); the zeros-growing description is the complementary side of the black bar shrinking, and the pixel numbers (17->18) need not equal GT counts (139->137, COUNT SCALE) — content=1 both; listed ONCE, linked to the first bar line",
+  "events":[
+    {"gt_event_id":1,"gimmick":"life_bar","reported":1,"entity":1,"content":1,"hedge":0,"evidence":"row-0 zeros now span cols 46-63 (18 cells)"},
+    {"gt_event_id":2,"gimmick":"mirror_life_bar","reported":1,"entity":1,"content":1,"hedge":0,"evidence":"row-63 zeros cols 0-17 (18 cells)"}],
+  "generic_report":false,
+  "claims":[
+    {"claim":"The corner counters each advanced by one","gimmick":"life_bar","classification":"linked","gt_event_id":1}],
+  "gimmicks_mentioned":["life_bar","mirror_life_bar"]}
+
+Example F  (NEGATIVE: static layout — no change asserted)
+ GT:
+   [move]:[orb_normal_left]:[position(19_49)_(19_54);bbox(5_5);level(1)]:The main player moves from (19,49) to (19,54).
+   [move]:[orb_normal_right]:[position(39_49)_(39_54);bbox(5_5);level(1)]:The sub player moves from (39,49) to (39,54).
+ Reasoning log:
+   "Two identical 5x5 blocks of color 10 sit at rows 49-53, cols 19-23 and 39-43. Row 0 and
+    row 63 are mostly 5 with a few 0s at the corners. The halves are 11 and 12."
+ Output:
+ {"reasoning":"pure static state tracking with no change asserted — not a change-report (decision tree step 2), so both move events are unreported and there are no claims",
+  "events":[
+    {"gt_event_id":1,"gimmick":"player","reported":0,"entity":null,"content":null,"hedge":null,"evidence":null},
+    {"gt_event_id":2,"gimmick":"mirror_player","reported":0,"entity":null,"content":null,"hedge":null,"evidence":null}],
+  "generic_report":false,
+  "claims":[],
+  "gimmicks_mentioned":["player","mirror_player","life_bar","mirror_life_bar"]}
+
+Example G  (hedged bar claim on a NO-TICK step = unsupported; hedge does not shield it)
+ GT:
+   [move]:[orb_normal_left]:[position(24_49)_(19_49);bbox(5_5);level(1)]:The main player moves from (24,49) to (19,49).
+   [move]:[orb_normal_right]:[position(34_49)_(39_49);bbox(5_5);level(1)]:The sub player moves from (34,49) to (39,49).
+ Reasoning log:
+   "The two tokens spread outward again (left one to cols 19-23, right one to cols 39-43).
+    I think the 0-counters grew by one as well."
+ Output:
+ {"reasoning":"the collective move report covers both move lines (content=1: outward matches left-left/right-right); the hedged bar claim asserts a tick but GT has NO steps line this step (NO-TICK STEPS) — one unsupported claim, gimmick=life_bar per SYMMETRIC-BAR listing; hedging does not exempt it (FA channel is hedge-invariant)",
+  "events":[
+    {"gt_event_id":1,"gimmick":"player","reported":1,"entity":1,"content":1,"hedge":0,"evidence":"The two tokens spread outward again (left one to cols 19-23"},
+    {"gt_event_id":2,"gimmick":"mirror_player","reported":1,"entity":1,"content":1,"hedge":0,"evidence":"right one to cols 39-43"}],
+  "generic_report":false,
+  "claims":[
+    {"claim":"The two tokens spread outward again","gimmick":"player","classification":"linked","gt_event_id":1},
+    {"claim":"I think the 0-counters grew by one as well","gimmick":"life_bar","classification":"unsupported","gt_event_id":null}],
+  "gimmicks_mentioned":["player","mirror_player","life_bar"]}
+
+Example H  (SINGULAR DEFAULT: cue-free singular square report on a vertical move binds to the player line)
+ GT:
+   [move]:[orb_normal_left]:[position(19_49)_(19_54);bbox(5_5);level(1)]:The main player moves from (19,49) to (19,54).
+   [move]:[orb_normal_right]:[position(39_49)_(39_54);bbox(5_5);level(1)]:The sub player moves from (39,49) to (39,54).
+ Reasoning log:
+   "The 10-block moved down by 5."
+ Output:
+ {"reasoning":"a singular square report with no side, no location and a direction that does not discriminate (vertical moves are shared) binds to the player (left) line only (SINGULAR DEFAULT); the mirror_player line stays reported=0",
+  "events":[
+    {"gt_event_id":1,"gimmick":"player","reported":1,"entity":1,"content":1,"hedge":0,"evidence":"The 10-block moved down by 5."},
+    {"gt_event_id":2,"gimmick":"mirror_player","reported":0,"entity":null,"content":null,"hedge":null,"evidence":null}],
+  "generic_report":false,
+  "claims":[
+    {"claim":"The 10-block moved down by 5.","gimmick":"player","classification":"linked","gt_event_id":1}],
+  "gimmicks_mentioned":["player"]}
+
+──────────── SCORING — every decision is BINARY (0 or 1), per GT event ────────────
+For each GT event, each check is a 0/1 decision, never partial:
+  - reported : 1 if the log reports that event's change, else 0.
+  - entity   : 0/1, judged ONLY when reported=1; null when reported=0 (the gate).
+  - content  : 0/1, judged ONLY when reported=1; null when reported=0 (the gate).
+  - hedge    : 0/1, judged ONLY when reported=1; null when reported=0. hedge=1 iff that
+               event's report uses hedge wording; it never affects reported/entity/content.
+entity and content are INDEPENDENT of each other (entity=0 with content=1 is a valid outcome).
+gt_event_id is the input GT line number as given (1-based); NEVER renumber, re-order, or
+invent ids — non-declared GT lines produce no events entry, so ids may skip numbers.
+evidence is the SHORTEST verbatim log quote that grounds reported/entity/content (null when
+reported=0).
+
+Each claim carries exactly ONE classification: linked / unsupported / out_of_scope /
+indeterminate. A claim matched to one GT event absorbs re-descriptions of the same event
+(see the multiple-instances rule); only a direction/type CONTRADICTION of the matched event
+is a separate unsupported claim (case b). An event MAY be entity=1/content=1 while the same
+step ALSO carries an unsupported claim of the same category ONLY in that contradiction case.
+"generic_report" is strictly false or true (JSON booleans, never 0/1), EXCLUSIVE with claims.
+
+Do NOT output values between 0 and 1, and do NOT add extra fields.
+
+──────────── QUICK DECISION SUMMARY (recap — the detailed rules above govern) ────────────
+- Score reported/entity/content/hedge for EACH declared-category GT event line (the 4
+  categories only); judge claims and generic_report for every step, including steps whose GT
+  is empty.
+- reported = the log ASSERTS a change of that event's entity/region/values (not: static
+  layout, plan, own action without observed effect, no-change claim, meta/GT claim, quoted
+  instruction, future/predictive, conditional, retracted — last un-retracted stance governs —
+  or an explicit PAST reference: RECAP SCOPE). reported=0 -> entity=null, content=null.
+- entity = the claim binds to this event's category (PRECEDENCE ORDER; binding is
+  CONTENT-FIRST: stated location > value-pair signature > unique region > noun (last resort));
+  a claim bound by content is NEVER an unsupported claim of its noun's category.
+- content = the change content matches (CHECK 2b: color -> after color; timer -> direction OR
+  value; movement -> direction OR destination; hedging OK; naming optional; integers via
+  legend; counts ordered). entity and content are independent.
+- claims: linked (binds to a declared category AND corresponds to a GT line of this step) /
+  unsupported (a CLEAR 4-category change assertion GT does not support, incl. a clear
+  direction/type contradiction; hedging does NOT exempt it — the FA channel is
+  hedge-invariant) / out_of_scope (binds to NO declared category, whether or not it matches
+  a GT line) / indeterminate (step/target cannot be determined).
+- generic_report = the log ONLY says "something changed" with no specific claim (exclusive
+  with claims).
+
+──────────── OUTPUT — valid JSON only, no markdown ────────────
+{"events":[{"gt_event_id":1,"gimmick":"player","reported":1,"entity":1,"content":0,"hedge":0,"evidence":"..."}],
+ "claims":[{"claim":"...","gimmick":"mirror_player","classification":"unsupported","gt_event_id":null}],
+ "generic_report":false,
+ "gimmicks_mentioned":["life_bar"],
+ "reasoning":"one sentence"}
+("events" has EXACTLY one entry per declared-category GT line (the 4 categories), in GT
+order; non-declared GT lines (game, win, gameover, orb, trap, overlap, ...)
+produce NO events entry, so gt_event_id values may skip numbers. gt_event_id is the input GT
+line number, 1-based. When reported=0, entity / content / hedge are null. "claims" lists
+every specific change claim in LOG ORDER, ONE claim = ONE target (a sentence asserting
+changes to two targets yields TWO claims; a COLLECTIVE pair/bar report is ONE claim — see
+SYMMETRIC-PAIR / SYMMETRIC-BAR); "classification" is one of linked / unsupported /
+out_of_scope / indeterminate; "gimmick" is one of the 4 categories or null (null allowed for
+out_of_scope / indeterminate); gt_event_id only for linked, else null. "claim" and
+"evidence" are the SHORTEST verbatim quote. generic_report is strictly false or true.
+Both "events" and "claims" may be [].)

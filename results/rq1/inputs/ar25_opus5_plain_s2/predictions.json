@@ -1,0 +1,726 @@
+[
+ {
+  "step": 2,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(18_15)_(18_12);bbox(9_9);level(1)]:Piece moves from (18,15) to (18,12).",
+   "[move]:[piece]:[position(36_15)_(36_12);bbox(9_9);level(1)]:Piece (reflection) moves from (36,15) to (36,12).",
+   "[change]:[steps]:[count(64)_(63);level(1)]:The yellow step bar on the right edge shrinks from the top (64→63 px)."
+  ],
+  "predicted_action_log": "The Up input moved *both* the 5-shape and the 4-shape up by exactly 3 rows (rows 15–23 → 12–20), while the 11-shape stayed fixed, and the top-right cell of the right column flipped from 11 to 5 — that column looks like a move/step counter. Key insight: the 4-shape is a mirror image of the 5-shape reflected across the 10-column axis at cols 30–32 (5 at cols 18–26 ↔ 4 at cols 36–44), so vertical inputs move both the same way but horizontal inputs move them in opposite directions.\n\nThe 11-shape (rows 45–53, cols 51–59, wide bar on top with arm going down-left) has exactly the same orientation as the 4 mirror-copy, so the goal is almost certainly to slide the 4 mirror onto that 11 target. Its top-left is at (12,36) and the target top-left is (45,51): I need +33 rows (11 Down actions) and +15 cols to the right, which means moving my controlled 5-shape 15 cols LEFT (5 Left actions), for ~16 moves total. Next action: Down (ACTION2) to begin the descent and confirm the 3-cell step size and that the counter increments consistently.",
+  "raw_response": "The Up input moved *both* the 5-shape and the 4-shape up by exactly 3 rows (rows 15–23 → 12–20), while the 11-shape stayed fixed, and the top-right cell of the right column flipped from 11 to 5 — that column looks like a move/step counter. Key insight: the 4-shape is a mirror image of the 5-shape reflected across the 10-column axis at cols 30–32 (5 at cols 18–26 ↔ 4 at cols 36–44), so vertical inputs move both the same way but horizontal inputs move them in opposite directions.\n\nThe 11-shape (rows 45–53, cols 51–59, wide bar on top with arm going down-left) has exactly the same orientation as the 4 mirror-copy, so the goal is almost certainly to slide the 4 mirror onto that 11 target. Its top-left is at (12,36) and the target top-left is (45,51): I need +33 rows (11 Down actions) and +15 cols to the right, which means moving my controlled 5-shape 15 cols LEFT (5 Left actions), for ~16 moves total. Next action: Down (ACTION2) to begin the descent and confirm the 3-cell step size and that the counter increments consistently.",
+  "seen_frame_idx": 1,
+  "seen_frame_hash": "a08018c45a154e23849783dc995b3d5f5a8ab0bb",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 3,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[piece]:[position(18_12)_(18_15);bbox(9_9);level(1)]:Piece moves from (18,12) to (18,15).",
+   "[move]:[piece]:[position(36_12)_(36_15);bbox(9_9);level(1)]:Piece (reflection) moves from (36,12) to (36,15).",
+   "[change]:[steps]:[count(63)_(62);level(1)]:The yellow step bar on the right edge shrinks from the top (63→62 px)."
+  ],
+  "predicted_action_log": "Confirmed mechanics: vertical inputs move both shapes by exactly 3 rows (one block-unit), and Down restored them to rows 15–23, so movement is reversible with no penalty other than the counter — the right-hand column now shows two 5s (rows 0–1), i.e. each action consumes one cell of a 63-cell move budget, so wasted moves are cheap but should be limited.\n\nTarget confirmed by orientation: the 11 goal shape (rows 45–53, cols 51–59) has its 3-wide arm descending on the *left* side, which matches the 4-shape, not the 5-shape (whose arm descends on the right). So the 4 mirror-copy at top-left (15,36) must land on (45,51): that's +30 rows (10 Down) and +15 cols right. Since the 4 is a mirror of the 5 across the 10-column, moving my 5-shape LEFT should push the 4 RIGHT, needing 5 Left inputs — about 15 moves total.\n\nNext action: ACTION3 (Left) to verify the mirror inverts horizontal motion and that the step is 3 columns.",
+  "raw_response": "Confirmed mechanics: vertical inputs move both shapes by exactly 3 rows (one block-unit), and Down restored them to rows 15–23, so movement is reversible with no penalty other than the counter — the right-hand column now shows two 5s (rows 0–1), i.e. each action consumes one cell of a 63-cell move budget, so wasted moves are cheap but should be limited.\n\nTarget confirmed by orientation: the 11 goal shape (rows 45–53, cols 51–59) has its 3-wide arm descending on the *left* side, which matches the 4-shape, not the 5-shape (whose arm descends on the right). So the 4 mirror-copy at top-left (15,36) must land on (45,51): that's +30 rows (10 Down) and +15 cols right. Since the 4 is a mirror of the 5 across the 10-column, moving my 5-shape LEFT should push the 4 RIGHT, needing 5 Left inputs — about 15 moves total.\n\nNext action: ACTION3 (Left) to verify the mirror inverts horizontal motion and that the step is 3 columns.",
+  "seen_frame_idx": 2,
+  "seen_frame_hash": "5d0e0ef299eaeb0b9e3cca9002a4b75755391f75",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 4,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[piece]:[position(18_15)_(15_15);bbox(9_9);level(1)]:Piece moves from (18,15) to (15,15).",
+   "[move]:[piece]:[position(36_15)_(39_15);bbox(9_9);level(1)]:Piece (reflection) moves from (36,15) to (39,15).",
+   "[change]:[steps]:[count(62)_(61);level(1)]:The yellow step bar on the right edge shrinks from the top (62→61 px)."
+  ],
+  "predicted_action_log": "Confirmed the mirror mechanic exactly: Left moved my 5-shape 3 columns left (18–26 → 15–23) while the 4-shape moved 3 columns right (36–44 → 39–47). Each input is a clean 3-cell block step, and the counter column now shows 3 used.\n\nAlignment math: the 4-shape's top-left is now at (15,39) and the 11 target's top-left is (45,51), so I need exactly +12 columns (4 more Left inputs) and +30 rows (10 Down inputs) — 14 moves, well within budget. Neither shape will hit a boundary: my 5 ends at cols 3–11 and rows 45–53, both in range.\n\nNext action: ACTION3 (Left) again to keep closing the horizontal gap.",
+  "raw_response": "Confirmed the mirror mechanic exactly: Left moved my 5-shape 3 columns left (18–26 → 15–23) while the 4-shape moved 3 columns right (36–44 → 39–47). Each input is a clean 3-cell block step, and the counter column now shows 3 used.\n\nAlignment math: the 4-shape's top-left is now at (15,39) and the 11 target's top-left is (45,51), so I need exactly +12 columns (4 more Left inputs) and +30 rows (10 Down inputs) — 14 moves, well within budget. Neither shape will hit a boundary: my 5 ends at cols 3–11 and rows 45–53, both in range.\n\nNext action: ACTION3 (Left) again to keep closing the horizontal gap.",
+  "seen_frame_idx": 3,
+  "seen_frame_hash": "1a0cdc01adb37c40e2cd4adb99a15e167beb580a",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 5,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[piece]:[position(15_15)_(12_15);bbox(9_9);level(1)]:Piece moves from (15,15) to (12,15).",
+   "[move]:[piece]:[position(39_15)_(42_15);bbox(9_9);level(1)]:Piece (reflection) moves from (39,15) to (42,15).",
+   "[change]:[steps]:[count(61)_(60);level(1)]:The yellow step bar on the right edge shrinks from the top (61→60 px)."
+  ],
+  "predicted_action_log": "Progress is on track: the 4-shape's top-left is now (15,42) after two Lefts (each shifting it +3 cols), and the target 11 top-left is (45,51), so I need exactly 3 more Left inputs (+9 cols) and 10 Down inputs (+30 rows). The counter column shows 4 used out of 63, so budget is ample.\n\nNo collision risk: my 5-shape will end at cols 3–11 after the remaining Lefts, and the 10-colored wall at cols 30–32 sits between the two shapes without ever being crossed since they move symmetrically outward/inward. The 5 at rows 45–53 also stays clear of the bottom border row 63.\n\nNext action: ACTION3 (Left).",
+  "raw_response": "Progress is on track: the 4-shape's top-left is now (15,42) after two Lefts (each shifting it +3 cols), and the target 11 top-left is (45,51), so I need exactly 3 more Left inputs (+9 cols) and 10 Down inputs (+30 rows). The counter column shows 4 used out of 63, so budget is ample.\n\nNo collision risk: my 5-shape will end at cols 3–11 after the remaining Lefts, and the 10-colored wall at cols 30–32 sits between the two shapes without ever being crossed since they move symmetrically outward/inward. The 5 at rows 45–53 also stays clear of the bottom border row 63.\n\nNext action: ACTION3 (Left).",
+  "seen_frame_idx": 4,
+  "seen_frame_hash": "252ace035432a5521692b5a9a7c47f01ad3e42ec",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 6,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[piece]:[position(12_15)_(9_15);bbox(9_9);level(1)]:Piece moves from (12,15) to (9,15).",
+   "[move]:[piece]:[position(42_15)_(45_15);bbox(9_9);level(1)]:Piece (reflection) moves from (42,15) to (45,15).",
+   "[change]:[steps]:[count(60)_(59);level(1)]:The yellow step bar on the right edge shrinks from the top (60→59 px)."
+  ],
+  "predicted_action_log": "The counter column now shows 5 rows of 5 (top rows 0–4), growing one row per action, so I still have plenty of budget out of 63. The 4-shape's top-left has advanced to (15,45) and the 11 target's top-left is (45,51), so only +6 columns (2 more Lefts) and +30 rows (10 Downs) remain.\n\nMy mirrored 5-shape is now at cols 9–17; two more Lefts put it at cols 3–11, still safely inside the boundary, and it won't reach the 10-wall at cols 30–32. Vertically the 5 would land at rows 45–53, clear of the bottom border at row 63.\n\nNext action: ACTION3 (Left).",
+  "raw_response": "The counter column now shows 5 rows of 5 (top rows 0–4), growing one row per action, so I still have plenty of budget out of 63. The 4-shape's top-left has advanced to (15,45) and the 11 target's top-left is (45,51), so only +6 columns (2 more Lefts) and +30 rows (10 Downs) remain.\n\nMy mirrored 5-shape is now at cols 9–17; two more Lefts put it at cols 3–11, still safely inside the boundary, and it won't reach the 10-wall at cols 30–32. Vertically the 5 would land at rows 45–53, clear of the bottom border at row 63.\n\nNext action: ACTION3 (Left).",
+  "seen_frame_idx": 5,
+  "seen_frame_hash": "5957ed008e81954d71b009a3fa3ad96331aedbf6",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 7,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[piece]:[position(9_15)_(6_15);bbox(9_9);level(1)]:Piece moves from (9,15) to (6,15).",
+   "[move]:[piece]:[position(45_15)_(48_15);bbox(9_9);level(1)]:Piece (reflection) moves from (45,15) to (48,15).",
+   "[change]:[steps]:[count(59)_(58);level(1)]:The yellow step bar on the right edge shrinks from the top (59→58 px)."
+  ],
+  "predicted_action_log": "The 4-shape's top-left has advanced to (15,48) while the 11 target's top-left sits at (45,51), so exactly one more Left (+3 cols) and then 10 Downs (+30 rows) should align them. The counter column now shows 6 used, leaving plenty of headroom.\n\nMy mirrored 5-shape occupies cols 6–14; one more Left puts it at cols 3–11, safely inside the left boundary with no contact with the 10-wall at cols 30–32. Vertical descent to rows 45–53 also stays clear of the bottom border at row 63.\n\nNext action: ACTION3 (Left), then switch to repeated ACTION2 (Down).",
+  "raw_response": "The 4-shape's top-left has advanced to (15,48) while the 11 target's top-left sits at (45,51), so exactly one more Left (+3 cols) and then 10 Downs (+30 rows) should align them. The counter column now shows 6 used, leaving plenty of headroom.\n\nMy mirrored 5-shape occupies cols 6–14; one more Left puts it at cols 3–11, safely inside the left boundary with no contact with the 10-wall at cols 30–32. Vertical descent to rows 45–53 also stays clear of the bottom border at row 63.\n\nNext action: ACTION3 (Left), then switch to repeated ACTION2 (Down).",
+  "seen_frame_idx": 6,
+  "seen_frame_hash": "082daf8cf8e8c6fd01ecdf69c40e730e93c64c13",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 8,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(6_15)_(3_15);bbox(9_9);level(1)]:Piece moves from (6,15) to (3,15).",
+   "[move]:[piece]:[position(48_15)_(51_15);bbox(9_9);level(1)]:Piece (reflection) moves from (48,15) to (51,15).",
+   "[change]:[steps]:[count(58)_(57);level(1)]:The yellow step bar on the right edge shrinks from the top (58→57 px)."
+  ],
+  "predicted_action_log": "Horizontal alignment is now complete: the 4-shape occupies rows 15–23, cols 51–59, exactly matching the 11 target's cols 51–59 at rows 45–53. No more Left/Right moves are needed.\n\nOnly vertical motion remains: 30 rows of descent, and each Down step has been moving the shapes 3 rows, so about 10 ACTION2 presses. The counter column shows 7 actions consumed of 63, so budget is fine.\n\nMy mirrored 5-shape at cols 3–11 will descend to rows 45–53 as well, staying clear of the bottom 5-border at row 63 and away from the 10-wall at cols 30–32.\n\nNext action: ACTION2 (Down).",
+  "raw_response": "Horizontal alignment is now complete: the 4-shape occupies rows 15–23, cols 51–59, exactly matching the 11 target's cols 51–59 at rows 45–53. No more Left/Right moves are needed.\n\nOnly vertical motion remains: 30 rows of descent, and each Down step has been moving the shapes 3 rows, so about 10 ACTION2 presses. The counter column shows 7 actions consumed of 63, so budget is fine.\n\nMy mirrored 5-shape at cols 3–11 will descend to rows 45–53 as well, staying clear of the bottom 5-border at row 63 and away from the 10-wall at cols 30–32.\n\nNext action: ACTION2 (Down).",
+  "seen_frame_idx": 7,
+  "seen_frame_hash": "4ac9ea8f2fc812f3af69437c9ed7f4baf2f43378",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 9,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(3_15)_(3_18);bbox(9_9);level(1)]:Piece moves from (3,15) to (3,18).",
+   "[move]:[piece]:[position(51_15)_(51_18);bbox(9_9);level(1)]:Piece (reflection) moves from (51,15) to (51,18).",
+   "[change]:[steps]:[count(57)_(56);level(1)]:The yellow step bar on the right edge shrinks from the top (57→56 px)."
+  ],
+  "predicted_action_log": "The Down move shifted both shapes exactly 3 rows (4-shape now rows 18–26, was 15–23), confirming a consistent 3-row step. The target 11 block sits at rows 45–53, so I need 27 more rows = 9 more ACTION2 presses, with columns already perfectly aligned at 51–59.\n\nThe right-edge counter column shows the 5 segment growing downward (now rows 0–7) as the 11 segment shrinks, which likely tracks actions spent versus remaining — still ample room for 9 more moves.\n\nNo obstacles lie in the descent path: the 10-wall is confined to cols 30–32, far from both shapes, and the bottom 5-border at row 63 stays clear.\n\nNext action: ACTION2 (Down).",
+  "raw_response": "The Down move shifted both shapes exactly 3 rows (4-shape now rows 18–26, was 15–23), confirming a consistent 3-row step. The target 11 block sits at rows 45–53, so I need 27 more rows = 9 more ACTION2 presses, with columns already perfectly aligned at 51–59.\n\nThe right-edge counter column shows the 5 segment growing downward (now rows 0–7) as the 11 segment shrinks, which likely tracks actions spent versus remaining — still ample room for 9 more moves.\n\nNo obstacles lie in the descent path: the 10-wall is confined to cols 30–32, far from both shapes, and the bottom 5-border at row 63 stays clear.\n\nNext action: ACTION2 (Down).",
+  "seen_frame_idx": 8,
+  "seen_frame_hash": "c616dd2744d586f5a3d9001b75908df1907ea732",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 10,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(3_18)_(3_21);bbox(9_9);level(1)]:Piece moves from (3,18) to (3,21).",
+   "[move]:[piece]:[position(51_18)_(51_21);bbox(9_9);level(1)]:Piece (reflection) moves from (51,18) to (51,21).",
+   "[change]:[steps]:[count(56)_(55);level(1)]:The yellow step bar on the right edge shrinks from the top (56→55 px)."
+  ],
+  "predicted_action_log": "The shape moved another 3 rows: the 4-block now spans rows 21–29 (top at 21), while the 11 target still spans rows 45–53. That leaves 24 rows of gap, i.e. exactly 8 more Down presses at the steady 3-row-per-press rate.\n\nThe counter column confirms 9 actions used (5s in rows 0–8), leaving plenty of budget for the remaining 8 moves.\n\nColumns remain locked at 51–59 matching the target, and nothing blocks the descent path — the 10-wall stays at cols 30–32 and the mirrored 5-shape on the left is harmless.\n\nNext action: ACTION2 (Down).",
+  "raw_response": "The shape moved another 3 rows: the 4-block now spans rows 21–29 (top at 21), while the 11 target still spans rows 45–53. That leaves 24 rows of gap, i.e. exactly 8 more Down presses at the steady 3-row-per-press rate.\n\nThe counter column confirms 9 actions used (5s in rows 0–8), leaving plenty of budget for the remaining 8 moves.\n\nColumns remain locked at 51–59 matching the target, and nothing blocks the descent path — the 10-wall stays at cols 30–32 and the mirrored 5-shape on the left is harmless.\n\nNext action: ACTION2 (Down).",
+  "seen_frame_idx": 9,
+  "seen_frame_hash": "bac8201dc213c213cd6a427f4ed83774d35639cd",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 11,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(3_21)_(3_24);bbox(9_9);level(1)]:Piece moves from (3,21) to (3,24).",
+   "[move]:[piece]:[position(51_21)_(51_24);bbox(9_9);level(1)]:Piece (reflection) moves from (51,21) to (51,24).",
+   "[change]:[steps]:[count(55)_(54);level(1)]:The yellow step bar on the right edge shrinks from the top (55→54 px)."
+  ],
+  "predicted_action_log": "The 4-shape advanced another 3 rows, now spanning rows 24–32 with its top at row 24; the 11 target still sits at rows 45–53. The remaining gap is exactly 21 rows, so 7 more Down presses at the consistent 3-row step should land it perfectly.\n\nThe right-edge counter now shows 5s in rows 0–9, confirming 10 actions consumed, with the 11 segment still long — no budget pressure yet.\n\nHorizontal alignment stays perfect (cols 51–59 for both the 9-wide top band and the 3-wide tail), so no left/right correction is needed. The 10-wall at cols 30–32 remains far from the descent path.\n\nNext action: ACTION2 (Down).",
+  "raw_response": "The 4-shape advanced another 3 rows, now spanning rows 24–32 with its top at row 24; the 11 target still sits at rows 45–53. The remaining gap is exactly 21 rows, so 7 more Down presses at the consistent 3-row step should land it perfectly.\n\nThe right-edge counter now shows 5s in rows 0–9, confirming 10 actions consumed, with the 11 segment still long — no budget pressure yet.\n\nHorizontal alignment stays perfect (cols 51–59 for both the 9-wide top band and the 3-wide tail), so no left/right correction is needed. The 10-wall at cols 30–32 remains far from the descent path.\n\nNext action: ACTION2 (Down).",
+  "seen_frame_idx": 10,
+  "seen_frame_hash": "8fb7a8c24f07ae4d1e511c5f74512874208c3706",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 12,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(3_24)_(3_27);bbox(9_9);level(1)]:Piece moves from (3,24) to (3,27).",
+   "[move]:[piece]:[position(51_24)_(51_27);bbox(9_9);level(1)]:Piece (reflection) moves from (51,24) to (51,27).",
+   "[change]:[steps]:[count(54)_(53);level(1)]:The yellow step bar on the right edge shrinks from the top (54→53 px)."
+  ],
+  "predicted_action_log": "The 4-shape moved another 3 rows down, now occupying rows 27–35 with its top at row 27; the 11 target remains fixed at rows 45–53. That's an 18-row gap, i.e. exactly 6 more Down presses at the steady 3-row step.\n\nThe right-edge counter now shows 5s in rows 0–10 (11 actions used) with 11s from row 11 down, so budget remains adequate for the 6 remaining moves.\n\nColumn alignment is still exact (cols 51–59 wide band, cols 51–53 narrow tail) and the descent lane is clear of the 10-wall at cols 30–32.\n\nNext action: ACTION2 (Down).",
+  "raw_response": "The 4-shape moved another 3 rows down, now occupying rows 27–35 with its top at row 27; the 11 target remains fixed at rows 45–53. That's an 18-row gap, i.e. exactly 6 more Down presses at the steady 3-row step.\n\nThe right-edge counter now shows 5s in rows 0–10 (11 actions used) with 11s from row 11 down, so budget remains adequate for the 6 remaining moves.\n\nColumn alignment is still exact (cols 51–59 wide band, cols 51–53 narrow tail) and the descent lane is clear of the 10-wall at cols 30–32.\n\nNext action: ACTION2 (Down).",
+  "seen_frame_idx": 11,
+  "seen_frame_hash": "0453163c4b1ffd8621bb8f7633b83017086ea2cf",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 13,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(3_27)_(3_30);bbox(9_9);level(1)]:Piece moves from (3,27) to (3,30).",
+   "[move]:[piece]:[position(51_27)_(51_30);bbox(9_9);level(1)]:Piece (reflection) moves from (51,27) to (51,30).",
+   "[change]:[steps]:[count(53)_(52);level(1)]:The yellow step bar on the right edge shrinks from the top (53→52 px)."
+  ],
+  "predicted_action_log": "The 4-shape advanced 3 more rows, now at rows 30–38 with its top at row 30; the 11 target still sits at rows 45–53. The remaining gap is 15 rows, so exactly 5 more Down presses at the consistent 3-row step should align them.\n\nThe right-edge counter now reads 5s in rows 0–11 (12 actions consumed) with 11s from row 12 down, leaving comfortably more than the 5 needed.\n\nHorizontal alignment remains exact (wide band at cols 51–59, tail at cols 51–53), and the 10-wall at cols 30–32 is irrelevant to this lane, so no lateral correction is required.\n\nNext action: ACTION2 (Down).",
+  "raw_response": "The 4-shape advanced 3 more rows, now at rows 30–38 with its top at row 30; the 11 target still sits at rows 45–53. The remaining gap is 15 rows, so exactly 5 more Down presses at the consistent 3-row step should align them.\n\nThe right-edge counter now reads 5s in rows 0–11 (12 actions consumed) with 11s from row 12 down, leaving comfortably more than the 5 needed.\n\nHorizontal alignment remains exact (wide band at cols 51–59, tail at cols 51–53), and the 10-wall at cols 30–32 is irrelevant to this lane, so no lateral correction is required.\n\nNext action: ACTION2 (Down).",
+  "seen_frame_idx": 12,
+  "seen_frame_hash": "585865bdd7008f23f9b675eaff0c2a8ac4689c2b",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 14,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(3_30)_(3_33);bbox(9_9);level(1)]:Piece moves from (3,30) to (3,33).",
+   "[move]:[piece]:[position(51_30)_(51_33);bbox(9_9);level(1)]:Piece (reflection) moves from (51,30) to (51,33).",
+   "[change]:[steps]:[count(52)_(51);level(1)]:The yellow step bar on the right edge shrinks from the top (52→51 px)."
+  ],
+  "predicted_action_log": "The 4-shape stepped down 3 more rows, now spanning rows 33–41 with its top at row 33, while the 11 target remains anchored at rows 45–53. The offset is now 12 rows, i.e. exactly 4 more Down presses at the steady 3-row cadence.\n\nThe right-edge counter reads 5s in rows 0–12 (13 actions spent) with 11s from row 13 downward, so remaining budget still exceeds the 4 needed.\n\nColumn alignment continues to match perfectly (wide band cols 51–59, tail cols 51–53), and nothing obstructs the descent lane, so no lateral adjustment is warranted.\n\nNext action: ACTION2 (Down).",
+  "raw_response": "The 4-shape stepped down 3 more rows, now spanning rows 33–41 with its top at row 33, while the 11 target remains anchored at rows 45–53. The offset is now 12 rows, i.e. exactly 4 more Down presses at the steady 3-row cadence.\n\nThe right-edge counter reads 5s in rows 0–12 (13 actions spent) with 11s from row 13 downward, so remaining budget still exceeds the 4 needed.\n\nColumn alignment continues to match perfectly (wide band cols 51–59, tail cols 51–53), and nothing obstructs the descent lane, so no lateral adjustment is warranted.\n\nNext action: ACTION2 (Down).",
+  "seen_frame_idx": 13,
+  "seen_frame_hash": "bb6fa77a7de6737af48375e391e7a95ae901a392",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 15,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(3_33)_(3_36);bbox(9_9);level(1)]:Piece moves from (3,33) to (3,36).",
+   "[move]:[piece]:[position(51_33)_(51_36);bbox(9_9);level(1)]:Piece (reflection) moves from (51,33) to (51,36).",
+   "[change]:[steps]:[count(51)_(50);level(1)]:The yellow step bar on the right edge shrinks from the top (51→50 px)."
+  ],
+  "predicted_action_log": "The 4-shape descended another 3 rows to rows 36–44 (top at row 36), and the 11 target stays fixed at rows 45–53, leaving a 9-row offset — exactly 3 more Down presses at the constant 3-row step. Note the left 5-shape template moves in lockstep, confirming the whole moving group shifts together.\n\nThe right-edge counter now shows 5s in rows 0–13 (14 actions used) with 11s from row 14 down, so the budget comfortably covers the remaining 3 moves.\n\nColumns still line up exactly (band at 51–59, tail at 51–53) with a clear path, so no Left/Right correction is needed.\n\nNext action: ACTION2 (Down).",
+  "raw_response": "The 4-shape descended another 3 rows to rows 36–44 (top at row 36), and the 11 target stays fixed at rows 45–53, leaving a 9-row offset — exactly 3 more Down presses at the constant 3-row step. Note the left 5-shape template moves in lockstep, confirming the whole moving group shifts together.\n\nThe right-edge counter now shows 5s in rows 0–13 (14 actions used) with 11s from row 14 down, so the budget comfortably covers the remaining 3 moves.\n\nColumns still line up exactly (band at 51–59, tail at 51–53) with a clear path, so no Left/Right correction is needed.\n\nNext action: ACTION2 (Down).",
+  "seen_frame_idx": 14,
+  "seen_frame_hash": "8ec1ecd838950231798d6f0f884d077c16123581",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 16,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(3_36)_(3_39);bbox(9_9);level(1)]:Piece moves from (3,36) to (3,39).",
+   "[move]:[piece]:[position(51_36)_(51_39);bbox(9_9);level(1)]:Piece (reflection) moves from (51,36) to (51,39).",
+   "[change]:[steps]:[count(50)_(49);level(1)]:The yellow step bar on the right edge shrinks from the top (50→49 px)."
+  ],
+  "predicted_action_log": "The 4-shape has advanced to rows 39–47 (wide band 39–41, tail 42–47) and is now beginning to overlay the target: rows 45–47 show 4s at cols 51–53 with the target's 11s still exposed at cols 54–59, confirming the tail is passing over the target's wide band.\n\nFinal alignment needs the 4's wide band at rows 45–47 and tail at 48–53, i.e. exactly 6 more rows = 2 more Down presses at the steady 3-row cadence.\n\nThe counter now reads 5s in rows 0–14 (15 actions used), so budget remains sufficient; column alignment is still exact and requires no lateral adjustment.\n\nNext action: ACTION2 (Down).",
+  "raw_response": "The 4-shape has advanced to rows 39–47 (wide band 39–41, tail 42–47) and is now beginning to overlay the target: rows 45–47 show 4s at cols 51–53 with the target's 11s still exposed at cols 54–59, confirming the tail is passing over the target's wide band.\n\nFinal alignment needs the 4's wide band at rows 45–47 and tail at 48–53, i.e. exactly 6 more rows = 2 more Down presses at the steady 3-row cadence.\n\nThe counter now reads 5s in rows 0–14 (15 actions used), so budget remains sufficient; column alignment is still exact and requires no lateral adjustment.\n\nNext action: ACTION2 (Down).",
+  "seen_frame_idx": 15,
+  "seen_frame_hash": "f8ceb02bbe706f1871aed8d2a8b2059162c4e31c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 17,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(3_39)_(3_42);bbox(9_9);level(1)]:Piece moves from (3,39) to (3,42).",
+   "[move]:[piece]:[position(51_39)_(51_42);bbox(9_9);level(1)]:Piece (reflection) moves from (51,39) to (51,42).",
+   "[change]:[steps]:[count(49)_(48);level(1)]:The yellow step bar on the right edge shrinks from the top (49→48 px)."
+  ],
+  "predicted_action_log": "The 4-shape now sits at rows 42–50 (wide band 42–44, tail 45–50), overlapping the target's wide band region: rows 45–47 show 4s only at cols 51–53 while the target's 11s remain visible at cols 54–59, and rows 51–53 still show bare 11 tail.\n\nExactly one 3-row step remains to land the wide band on rows 45–47 and the tail on rows 48–53, completing full coverage.\n\nThe counter now shows 5s in rows 0–15 (16 actions used), so there's ample budget; columns remain perfectly aligned, no lateral move needed.\n\nNext action: ACTION2 (Down) — this should be the winning placement.",
+  "raw_response": "The 4-shape now sits at rows 42–50 (wide band 42–44, tail 45–50), overlapping the target's wide band region: rows 45–47 show 4s only at cols 51–53 while the target's 11s remain visible at cols 54–59, and rows 51–53 still show bare 11 tail.\n\nExactly one 3-row step remains to land the wide band on rows 45–47 and the tail on rows 48–53, completing full coverage.\n\nThe counter now shows 5s in rows 0–15 (16 actions used), so there's ample budget; columns remain perfectly aligned, no lateral move needed.\n\nNext action: ACTION2 (Down) — this should be the winning placement.",
+  "seen_frame_idx": 16,
+  "seen_frame_hash": "71d72a6a0f4b71556c6a8a37cbe7e1a9c7a7172b",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 18,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[piece]:[position(3_42)_(3_45);bbox(9_9);level(1)]:Piece moves from (3,42) to (3,45).",
+   "[move]:[piece]:[position(51_42)_(51_45);bbox(9_9);level(1)]:Piece (reflection) moves from (51,42) to (51,45).",
+   "[win]:[game]:[level(1)]:The level is cleared.",
+   "[level_transition]:[game]:[level(1)_(2)]:Transition to level 2 (board reconstructed).",
+   "[level_transition]:[bar]:[count(48)_(64);position(63_0);level(2)]:During the level transition, the bar-like strip at the right edge of the screen fully recovers (remaining 48→64)."
+  ],
+  "predicted_action_log": "Level 2 began (score 1) with a new configuration. The mover is the solid 4-shape on the left: top bar rows 18–20 cols 21–29, stem rows 21–26 cols 21–23, bottom bar rows 27–29 cols 15–23. The 5-shape on the right (with 0/9 holes) is just the reference/decoy, mirrored.\n\nThe 11 target is at rows 42–53: top bar rows 42–44 cols 9–17, stem rows 45–50 cols 9–11, bottom bar rows 51–53 cols 3–11 — identical orientation to the 4-shape, offset 12 columns left and 24 rows down.\n\nAssuming the same 3-cell step per press as level 1, that's 4 Left presses and 8 Down presses (12 actions). I'll start with Left to confirm the horizontal step size.\n\nNext action: ACTION3 (Left).",
+  "raw_response": "Level 2 began (score 1) with a new configuration. The mover is the solid 4-shape on the left: top bar rows 18–20 cols 21–29, stem rows 21–26 cols 21–23, bottom bar rows 27–29 cols 15–23. The 5-shape on the right (with 0/9 holes) is just the reference/decoy, mirrored.\n\nThe 11 target is at rows 42–53: top bar rows 42–44 cols 9–17, stem rows 45–50 cols 9–11, bottom bar rows 51–53 cols 3–11 — identical orientation to the 4-shape, offset 12 columns left and 24 rows down.\n\nAssuming the same 3-cell step per press as level 1, that's 4 Left presses and 8 Down presses (12 actions). I'll start with Left to confirm the horizontal step size.\n\nNext action: ACTION3 (Left).",
+  "seen_frame_idx": 17,
+  "seen_frame_hash": "8abf0545d9e4fe77a549fd4b0fe9ef9530f23798",
+  "level": 2,
+  "is_transition_step": true
+ },
+ {
+  "step": 19,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[mirror_axis]:[position(36_0)_(33_0);bbox(3_63);level(2)]:Mirror Axis moves from (36,0) to (33,0).",
+   "[move]:[piece]:[position(15_18)_(9_18);bbox(15_12);level(2)]:Piece (reflection) moves from (15,18) to (9,18).",
+   "[change]:[steps]:[count(64)_(63);level(2)]:The yellow step bar on the right edge shrinks from the top (64→63 px)."
+  ],
+  "predicted_action_log": "Confirmed: the horizontal step is 6 columns per press — the 4-shape shifted from cols 21–29 to 15–23 (bottom bar now cols 9–17). Its stem/top-bar column span now matches the target's top bar (rows 42–44, cols 9–17), but the whole shape must sit 6 more columns left so the bottom bar reaches cols 3–11.\n\nThe vertical offset is exactly 24 rows (18→42), so after one more Left I'll test Down to learn whether the vertical step is 3 (8 presses) or 6 (4 presses).\n\nNext action: ACTION3 (Left).",
+  "raw_response": "Confirmed: the horizontal step is 6 columns per press — the 4-shape shifted from cols 21–29 to 15–23 (bottom bar now cols 9–17). Its stem/top-bar column span now matches the target's top bar (rows 42–44, cols 9–17), but the whole shape must sit 6 more columns left so the bottom bar reaches cols 3–11.\n\nThe vertical offset is exactly 24 rows (18→42), so after one more Left I'll test Down to learn whether the vertical step is 3 (8 presses) or 6 (4 presses).\n\nNext action: ACTION3 (Left).",
+  "seen_frame_idx": 18,
+  "seen_frame_hash": "5a1c006c232ad00cd084b883aa6137c9e718bcb5",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 20,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[mirror_axis]:[position(33_0)_(30_0);bbox(3_63);level(2)]:Mirror Axis moves from (33,0) to (30,0).",
+   "[move]:[piece]:[position(9_18)_(3_18);bbox(15_12);level(2)]:Piece (reflection) moves from (9,18) to (3,18).",
+   "[change]:[steps]:[count(63)_(62);level(2)]:The yellow step bar on the right edge shrinks from the top (63→62 px)."
+  ],
+  "predicted_action_log": "Horizontal alignment is now perfect: the 4-shape occupies top bar rows 18–20 cols 9–17, stem rows 21–26 cols 9–11, bottom bar rows 27–29 cols 3–11 — exactly the target's column layout (target rows 42–44 / 45–50 / 51–53).\n\nOnly a vertical offset of 24 rows remains. Since Left moved 6 columns per press, Down likely moves 6 rows, meaning 4 presses; but if it's 3 rows, 8 presses. I'll press Down once to measure the step, then repeat accordingly. No Left/Right adjustments should be needed from here.\n\nNext action: ACTION2 (Down).",
+  "raw_response": "Horizontal alignment is now perfect: the 4-shape occupies top bar rows 18–20 cols 9–17, stem rows 21–26 cols 9–11, bottom bar rows 27–29 cols 3–11 — exactly the target's column layout (target rows 42–44 / 45–50 / 51–53).\n\nOnly a vertical offset of 24 rows remains. Since Left moved 6 columns per press, Down likely moves 6 rows, meaning 4 presses; but if it's 3 rows, 8 presses. I'll press Down once to measure the step, then repeat accordingly. No Left/Right adjustments should be needed from here.\n\nNext action: ACTION2 (Down).",
+  "seen_frame_idx": 19,
+  "seen_frame_hash": "56c0ecb24d2ae6e1acb272b9303965753f29f370",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 21,
+  "action_id": 1,
+  "actual_action_log": [],
+  "predicted_action_log": "Down had no effect — the 4-shape is still at rows 18–29, identical to before. The only change is at the right edge: column 63 row 1 flipped from 11 to 5, so those 5s appear to be a counter of wasted/used moves ticking down from the top. That means ACTION2 is not the vertical control (or vertical motion is blocked), and I shouldn't spam it.\n\nAlso worth noting the 10-marker column shifted 33–35 → 30–32 (3 cols) while the shape moved 6 cols on the same Left press, so that column is likely a separate ruler/cursor, not part of the piece.\n\nNext I'll test ACTION1 (Up) to see if vertical motion works in the other direction; if that also does nothing, the piece probably moves only horizontally and I should try ACTION5 to commit/cycle, or ACTION4 to re-check responsiveness.",
+  "raw_response": "Down had no effect — the 4-shape is still at rows 18–29, identical to before. The only change is at the right edge: column 63 row 1 flipped from 11 to 5, so those 5s appear to be a counter of wasted/used moves ticking down from the top. That means ACTION2 is not the vertical control (or vertical motion is blocked), and I shouldn't spam it.\n\nAlso worth noting the 10-marker column shifted 33–35 → 30–32 (3 cols) while the shape moved 6 cols on the same Left press, so that column is likely a separate ruler/cursor, not part of the piece.\n\nNext I'll test ACTION1 (Up) to see if vertical motion works in the other direction; if that also does nothing, the piece probably moves only horizontally and I should try ACTION5 to commit/cycle, or ACTION4 to re-check responsiveness.",
+  "seen_frame_idx": 20,
+  "seen_frame_hash": "56c0ecb24d2ae6e1acb272b9303965753f29f370",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 22,
+  "action_id": 5,
+  "actual_action_log": [],
+  "predicted_action_log": "Vertical inputs are dead: both ACTION2 and ACTION1 left the grid byte-identical (4-shape still rows 18–29), and this time even the right-edge 5/11 counter didn't tick, so Up/Down aren't wasting resources but also aren't controls here. Only ACTION3/ACTION4 have produced motion so far.\n\nKey read: the 11-colored shape at rows 42–53, cols 3–17 is an exact copy of my 4-shape's outline, so it's the target and only a 24-row vertical offset remains. The 5-shape at rows 18–29, cols 45–59 has interior holes, so it's a different (decoy or second-stage) template.\n\nSince translation seems locked to horizontal, the remaining vertical alignment probably comes from a commit/cycle action or the 10-column track (cols 30–32, with 0 markers every 3rd row) acting as a clickable elevator. I'll try ACTION5 to test commit/advance behavior.",
+  "raw_response": "Vertical inputs are dead: both ACTION2 and ACTION1 left the grid byte-identical (4-shape still rows 18–29), and this time even the right-edge 5/11 counter didn't tick, so Up/Down aren't wasting resources but also aren't controls here. Only ACTION3/ACTION4 have produced motion so far.\n\nKey read: the 11-colored shape at rows 42–53, cols 3–17 is an exact copy of my 4-shape's outline, so it's the target and only a 24-row vertical offset remains. The 5-shape at rows 18–29, cols 45–59 has interior holes, so it's a different (decoy or second-stage) template.\n\nSince translation seems locked to horizontal, the remaining vertical alignment probably comes from a commit/cycle action or the 10-column track (cols 30–32, with 0 markers every 3rd row) acting as a clickable elevator. I'll try ACTION5 to test commit/advance behavior.",
+  "seen_frame_idx": 21,
+  "seen_frame_hash": "56c0ecb24d2ae6e1acb272b9303965753f29f370",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 23,
+  "action_id": 5,
+  "actual_action_log": [
+   "[change]:[steps]:[count(62)_(61);level(2)]:The yellow step bar on the right edge shrinks from the top (62→61 px).",
+   "[bright]:[mirror_axis]:[state(off);position(30_0);bbox(3_63);level(2)]:Mirror Axis at (30,0)'s highlight turns off.",
+   "[bright]:[piece]:[state(selected);position(45_18);bbox(15_12);level(2)]:Piece at (45,18)'s highlight turns on."
+  ],
+  "predicted_action_log": "ACTION5 had a real effect: the column of 0-tokens that sat in the 10-track (col 31, every third row) vanished and reappeared inside the holes of the 5-shape — rows 19/28 at cols 46,49,52 and rows 22/25 at col 52. So the 10-track was a magazine of tokens and ACTION5 loads/transfers them into the holed template; the 5-shape is a receptacle, not a decoy.\n\nThe cost: the right-edge gauge ticked again (row 2 flipped 11→5), so three of the 63 edge cells are now spent. That gauge is my budget, and only ACTION5/ACTION3/ACTION4 consume it, so I should avoid further no-op probes.\n\nScore is still 1, meaning loading alone doesn't score — the 4-shape at rows 18–29 likely must be matched onto its identical 11-outline at rows 42–53 (same cols 3–17, pure 24-row offset). With Up/Down inert, another ACTION5 may either advance the fill or commit the shape, so I'll press ACTION5 again and watch whether the 4-shape or the 11-outline changes.",
+  "raw_response": "ACTION5 had a real effect: the column of 0-tokens that sat in the 10-track (col 31, every third row) vanished and reappeared inside the holes of the 5-shape — rows 19/28 at cols 46,49,52 and rows 22/25 at col 52. So the 10-track was a magazine of tokens and ACTION5 loads/transfers them into the holed template; the 5-shape is a receptacle, not a decoy.\n\nThe cost: the right-edge gauge ticked again (row 2 flipped 11→5), so three of the 63 edge cells are now spent. That gauge is my budget, and only ACTION5/ACTION3/ACTION4 consume it, so I should avoid further no-op probes.\n\nScore is still 1, meaning loading alone doesn't score — the 4-shape at rows 18–29 likely must be matched onto its identical 11-outline at rows 42–53 (same cols 3–17, pure 24-row offset). With Up/Down inert, another ACTION5 may either advance the fill or commit the shape, so I'll press ACTION5 again and watch whether the 4-shape or the 11-outline changes.",
+  "seen_frame_idx": 22,
+  "seen_frame_hash": "43d67ac16f08dd4df7a146ddf883ae0f41f245ed",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 24,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(61)_(60);level(2)]:The yellow step bar on the right edge shrinks from the top (61→60 px).",
+   "[bright]:[piece]:[state(off);position(45_18);bbox(15_12);level(2)]:Piece at (45,18)'s highlight turns off.",
+   "[bright]:[mirror_axis]:[state(selected);position(30_0);bbox(3_63);level(2)]:Mirror Axis at (30,0)'s highlight turns on."
+  ],
+  "predicted_action_log": "ACTION5 is a toggle, not a commit: this frame reversed the previous one — the 0-tokens left the 5-shape's holes and returned to the 10-track (col 31, rows 1,4,7,...), leaving the 5-shape hollow again. Score stayed 1 and the gauge ticked once more (row 3 flipped 11→5), so 4 of the 63 right-edge cells are now spent on nothing. Pressing ACTION5 again would just flip back.\n\nConfirmed budget behavior: ACTION3/ACTION4/ACTION5 all cost a gauge cell; ACTION1/ACTION2 are inert and free. So the vertical 24-row alignment between my 4-shape (rows 18–29) and its identical 11-outline (rows 42–53, same cols 3–17) cannot come from arrow keys or Enter — it must come from ACTION6.\n\nI'll stop burning the gauge on toggles and test pointing directly at the destination: click the center of the 11-outline (x=10, y=47) to see whether the 4-shape teleports/snaps there, which would be the real scoring mechanic.",
+  "raw_response": "ACTION5 is a toggle, not a commit: this frame reversed the previous one — the 0-tokens left the 5-shape's holes and returned to the 10-track (col 31, rows 1,4,7,...), leaving the 5-shape hollow again. Score stayed 1 and the gauge ticked once more (row 3 flipped 11→5), so 4 of the 63 right-edge cells are now spent on nothing. Pressing ACTION5 again would just flip back.\n\nConfirmed budget behavior: ACTION3/ACTION4/ACTION5 all cost a gauge cell; ACTION1/ACTION2 are inert and free. So the vertical 24-row alignment between my 4-shape (rows 18–29) and its identical 11-outline (rows 42–53, same cols 3–17) cannot come from arrow keys or Enter — it must come from ACTION6.\n\nI'll stop burning the gauge on toggles and test pointing directly at the destination: click the center of the 11-outline (x=10, y=47) to see whether the 4-shape teleports/snaps there, which would be the real scoring mechanic.",
+  "seen_frame_idx": 23,
+  "seen_frame_hash": "ae048af6179704b0d09bb5420b887ba3433210b5",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 25,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION6 at (10,47) changed nothing on the grid — but crucially the gauge did not tick: rows 0–3 are still 5 and row 4 onward still 11, exactly as before. That means clicks are free probes while ACTION3/4/5 each cost a cell. That reframes my whole approach: I should map the mechanics with ACTION6 and spend the paid actions only once I know what they do.\n\nThe click on empty destination did nothing, which suggests nothing is currently \"selected\" — I likely need to click the source object first. The 4-shape (rows 18–29, cols 3–17) is the obvious movable piece, with its identical 11-outline 24 rows below as the target.\n\nNext I'll click inside the 4-shape body, e.g. (10, 20), to see if it highlights/selects (color change or outline) — a free test that tells me whether this is a click-source-then-click-target puzzle.",
+  "raw_response": "ACTION6 at (10,47) changed nothing on the grid — but crucially the gauge did not tick: rows 0–3 are still 5 and row 4 onward still 11, exactly as before. That means clicks are free probes while ACTION3/4/5 each cost a cell. That reframes my whole approach: I should map the mechanics with ACTION6 and spend the paid actions only once I know what they do.\n\nThe click on empty destination did nothing, which suggests nothing is currently \"selected\" — I likely need to click the source object first. The 4-shape (rows 18–29, cols 3–17) is the obvious movable piece, with its identical 11-outline 24 rows below as the target.\n\nNext I'll click inside the 4-shape body, e.g. (10, 20), to see if it highlights/selects (color change or outline) — a free test that tells me whether this is a click-source-then-click-target puzzle.",
+  "seen_frame_idx": 24,
+  "seen_frame_hash": "ae048af6179704b0d09bb5420b887ba3433210b5",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 26,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "Both free probes (10,47) and (10,20) produced zero grid change and zero gauge tick, so ACTION6 appears fully inert in this state — clicking is not the selection mechanism I hoped for. Combined with earlier findings, the only inputs that ever alter the frame are the ones that consume gauge cells (ACTION3/4/5), which means progress is unavoidably paid for.\n\nCurrent layout is unchanged: 4-shape at rows 18–29 (cols 3–17), its identical 11-outline 24 rows below at rows 42–53, the hollow 5-shape mirrored on the right at cols 45–59, and the 0-token column running down col 31 every third row. The gauge still reads 4 spent (rows 0–3 flipped to 5) out of 63.\n\nSince ACTION5 only toggles the 0-tokens in/out of the 5-shape holes, the untested lever is horizontal: I'll spend one cell on ACTION4 to see whether it shifts the 4-shape, the 0-column, or a hidden cursor — that distinguishes \"arrows move the piece\" from \"arrows move the token stream.\"",
+  "raw_response": "Both free probes (10,47) and (10,20) produced zero grid change and zero gauge tick, so ACTION6 appears fully inert in this state — clicking is not the selection mechanism I hoped for. Combined with earlier findings, the only inputs that ever alter the frame are the ones that consume gauge cells (ACTION3/4/5), which means progress is unavoidably paid for.\n\nCurrent layout is unchanged: 4-shape at rows 18–29 (cols 3–17), its identical 11-outline 24 rows below at rows 42–53, the hollow 5-shape mirrored on the right at cols 45–59, and the 0-token column running down col 31 every third row. The gauge still reads 4 spent (rows 0–3 flipped to 5) out of 63.\n\nSince ACTION5 only toggles the 0-tokens in/out of the 5-shape holes, the untested lever is horizontal: I'll spend one cell on ACTION4 to see whether it shifts the 4-shape, the 0-column, or a hidden cursor — that distinguishes \"arrows move the piece\" from \"arrows move the token stream.\"",
+  "seen_frame_idx": 25,
+  "seen_frame_hash": "ae048af6179704b0d09bb5420b887ba3433210b5",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 27,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[mirror_axis]:[position(30_0)_(33_0);bbox(3_63);level(2)]:Mirror Axis moves from (30,0) to (33,0).",
+   "[move]:[piece]:[position(3_18)_(9_18);bbox(15_12);level(2)]:Piece (reflection) moves from (3,18) to (9,18).",
+   "[change]:[steps]:[count(60)_(59);level(2)]:The yellow step bar on the right edge shrinks from the top (60→59 px)."
+  ],
+  "predicted_action_log": "ACTION4 was the informative one: the whole 4-shape shifted right by 6 columns (rows 18–29 all moved 9–17 → 15–23/9–17 in unison), and the 10/0 marker column slid right by 3 (cols 30–32 → 33–35). So arrows move the 4-piece, and the 0-column is a position indicator at half the piece's scale. Cost confirmed: row 4 flipped 11→5, so the gauge is now 5 spent.\n\nThe target 11-outline stayed put at rows 42–53, cols 3–17 — exactly the 4-piece's original footprint, 24 rows below. So my ACTION4 was a wasted cell; I need to get back 6 columns left and travel 24 rows down.\n\nNext I'll test ACTION2 to confirm downward motion and, critically, measure its step size — if it moves 6 rows like the horizontal step, the descent is 4 moves plus 1 ACTION3 to undo my drift, leaving plenty of gauge.",
+  "raw_response": "ACTION4 was the informative one: the whole 4-shape shifted right by 6 columns (rows 18–29 all moved 9–17 → 15–23/9–17 in unison), and the 10/0 marker column slid right by 3 (cols 30–32 → 33–35). So arrows move the 4-piece, and the 0-column is a position indicator at half the piece's scale. Cost confirmed: row 4 flipped 11→5, so the gauge is now 5 spent.\n\nThe target 11-outline stayed put at rows 42–53, cols 3–17 — exactly the 4-piece's original footprint, 24 rows below. So my ACTION4 was a wasted cell; I need to get back 6 columns left and travel 24 rows down.\n\nNext I'll test ACTION2 to confirm downward motion and, critically, measure its step size — if it moves 6 rows like the horizontal step, the descent is 4 moves plus 1 ACTION3 to undo my drift, leaving plenty of gauge.",
+  "seen_frame_idx": 26,
+  "seen_frame_hash": "540ec30f0a2155249a1452262be1a6c34ed73f97",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 28,
+  "action_id": 3,
+  "actual_action_log": [],
+  "predicted_action_log": "No change whatsoever from ACTION2 — the grid is byte-identical and the gauge didn't tick (rows 0–4 are still 5, row 5 still 11). So vertical input is inert/free here; the puzzle is horizontal-only, and the 24-row offset to the 11-outline is not something I traverse.\n\nCrucially, comparing shapes: the 4-piece is now top bar cols 15–23, stem 15–17, bottom bar 9–17, while the 11-outline is top bar 9–17, stem 9–11, bottom bar 3–11. That's exactly the 4-piece translated left by 6 — i.e. the original pre-ACTION4 position was already a perfect column match. My ACTION4 was the only thing that broke alignment.\n\nSo one ACTION3 (step size 6, as measured) should restore exact column congruence with the target, after which ACTION5 is the likely commit/confirm. I'll spend the cell on ACTION3 now.",
+  "raw_response": "No change whatsoever from ACTION2 — the grid is byte-identical and the gauge didn't tick (rows 0–4 are still 5, row 5 still 11). So vertical input is inert/free here; the puzzle is horizontal-only, and the 24-row offset to the 11-outline is not something I traverse.\n\nCrucially, comparing shapes: the 4-piece is now top bar cols 15–23, stem 15–17, bottom bar 9–17, while the 11-outline is top bar 9–17, stem 9–11, bottom bar 3–11. That's exactly the 4-piece translated left by 6 — i.e. the original pre-ACTION4 position was already a perfect column match. My ACTION4 was the only thing that broke alignment.\n\nSo one ACTION3 (step size 6, as measured) should restore exact column congruence with the target, after which ACTION5 is the likely commit/confirm. I'll spend the cell on ACTION3 now.",
+  "seen_frame_idx": 27,
+  "seen_frame_hash": "540ec30f0a2155249a1452262be1a6c34ed73f97",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 29,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[mirror_axis]:[position(33_0)_(30_0);bbox(3_63);level(2)]:Mirror Axis moves from (33,0) to (30,0).",
+   "[move]:[piece]:[position(9_18)_(3_18);bbox(15_12);level(2)]:Piece (reflection) moves from (9,18) to (3,18).",
+   "[change]:[steps]:[count(59)_(58);level(2)]:The yellow step bar on the right edge shrinks from the top (59→58 px)."
+  ],
+  "predicted_action_log": "Column alignment is now exact: the 4-piece (rows 18–29) has top bar cols 9–17, stem 9–11, bottom bar 3–11 — identical to the 11-outline's footprint at rows 42–53. The ACTION3 step was 6 columns as predicted, undoing my earlier drift, and the marker column slid back 30–32. The gauge ticked again (row 5 flipped 11→5, so 6 cells spent) — but the remaining 11 run from row 6 down is still deep, so budget isn't pressing.\n\nSince ACTION2 was confirmed inert and no arrow will close the 24-row gap, the shape match must be validated in place rather than physically moved onto the target. ACTION5 is the natural commit/confirm, and it's the only untested non-directional input.\n\nI'll fire ACTION5 now; if the score ticks up or the outline fills, that confirms the loop is match-columns-then-confirm for each subsequent piece.",
+  "raw_response": "Column alignment is now exact: the 4-piece (rows 18–29) has top bar cols 9–17, stem 9–11, bottom bar 3–11 — identical to the 11-outline's footprint at rows 42–53. The ACTION3 step was 6 columns as predicted, undoing my earlier drift, and the marker column slid back 30–32. The gauge ticked again (row 5 flipped 11→5, so 6 cells spent) — but the remaining 11 run from row 6 down is still deep, so budget isn't pressing.\n\nSince ACTION2 was confirmed inert and no arrow will close the 24-row gap, the shape match must be validated in place rather than physically moved onto the target. ACTION5 is the natural commit/confirm, and it's the only untested non-directional input.\n\nI'll fire ACTION5 now; if the score ticks up or the outline fills, that confirms the loop is match-columns-then-confirm for each subsequent piece.",
+  "seen_frame_idx": 28,
+  "seen_frame_hash": "31cc669a662cc82118032e82c35f08b81fed59b3",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 30,
+  "action_id": 1,
+  "actual_action_log": [
+   "[change]:[steps]:[count(58)_(57);level(2)]:The yellow step bar on the right edge shrinks from the top (58→57 px).",
+   "[bright]:[mirror_axis]:[state(off);position(30_0);bbox(3_63);level(2)]:Mirror Axis at (30,0)'s highlight turns off.",
+   "[bright]:[piece]:[state(selected);position(45_18);bbox(15_12);level(2)]:Piece at (45,18)'s highlight turns on."
+  ],
+  "predicted_action_log": "ACTION5 did something meaningful: the eight 0-markers that lived in the central column (col 30–32 spine) vanished from there and reappeared inside the 5-figure's interior gaps on the right — (19,46/49/52), (22,52), (25,52), (28,52/55/58). So ACTION5 isn't a \"commit\" for the 4-piece at all; it dispenses/transfers the 0 payload into the 5 template. Score stayed at 1, and the 4-piece and 11-outline are byte-identical.\n\nAlso I need to correct my budget model: the gauge advances exactly one row per action (rows 0–6 are now 5 after 7 actions), not 6. That means roughly 56 actions of headroom — comfortable, but not unlimited, so I shouldn't burn cells re-testing inert inputs like ACTION2.\n\nThe 4-piece still sits in perfect column congruence with the 11-outline, so the pending task is unchanged. Since ACTION5 consumed the marker supply rather than confirming, the likely remaining lever is a directional nudge that actually moves the 4-piece down toward rows 42–53. ACTION1 (Up) is the one arrow I haven't tried; I'll probe it to see whether vertical motion is possible at all now that the 0s have been placed.",
+  "raw_response": "ACTION5 did something meaningful: the eight 0-markers that lived in the central column (col 30–32 spine) vanished from there and reappeared inside the 5-figure's interior gaps on the right — (19,46/49/52), (22,52), (25,52), (28,52/55/58). So ACTION5 isn't a \"commit\" for the 4-piece at all; it dispenses/transfers the 0 payload into the 5 template. Score stayed at 1, and the 4-piece and 11-outline are byte-identical.\n\nAlso I need to correct my budget model: the gauge advances exactly one row per action (rows 0–6 are now 5 after 7 actions), not 6. That means roughly 56 actions of headroom — comfortable, but not unlimited, so I shouldn't burn cells re-testing inert inputs like ACTION2.\n\nThe 4-piece still sits in perfect column congruence with the 11-outline, so the pending task is unchanged. Since ACTION5 consumed the marker supply rather than confirming, the likely remaining lever is a directional nudge that actually moves the 4-piece down toward rows 42–53. ACTION1 (Up) is the one arrow I haven't tried; I'll probe it to see whether vertical motion is possible at all now that the 0s have been placed.",
+  "seen_frame_idx": 29,
+  "seen_frame_hash": "0641da23ce707dd1a6b4a2b9991b921a85297d43",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 31,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(45_18)_(45_15);bbox(15_12);level(2)]:Piece moves from (45,18) to (45,15).",
+   "[move]:[piece]:[position(3_18)_(3_15);bbox(15_12);level(2)]:Piece (reflection) moves from (3,18) to (3,15).",
+   "[change]:[steps]:[count(57)_(56);level(2)]:The yellow step bar on the right edge shrinks from the top (57→56 px)."
+  ],
+  "predicted_action_log": "ACTION1 is not inert — it translated both the 4-piece and the 5-piece up by exactly 3 rows (4-piece went from rows 18–29 to rows 15–26; the 5-figure likewise 18–29 → 15–26). The 11-outline at rows 42–53 did not move, confirming it's the stationary target and the 4/5 pair is the mobile object. Columns are untouched, so my earlier column alignment (top bar 9–17, stem 9–11, bottom bar 3–11) is still perfect and I must not press Left/Right again.\n\nThis means vertical motion exists in a 3-row quantum, and I've just moved the wrong way — the gap from row 15 to row 42 is now 27 rows, i.e. 9 steps of ACTION2 (Down). My earlier read that ACTION2 was inert must have been a misread or a blocked edge case; it's the natural inverse of ACTION1 and worth re-testing now that the piece is clearly mobile.\n\nBudget check: the 5-gauge has consumed rows 0–7 in 8 actions (one row per action), leaving ~55 rows of headroom, so 9 downward steps is affordable but I shouldn't waste any more probes.\n\nI'll press ACTION2 and verify it yields exactly +3 rows; if so I'll repeat it eight more times to seat the 4-piece on the outline.",
+  "raw_response": "ACTION1 is not inert — it translated both the 4-piece and the 5-piece up by exactly 3 rows (4-piece went from rows 18–29 to rows 15–26; the 5-figure likewise 18–29 → 15–26). The 11-outline at rows 42–53 did not move, confirming it's the stationary target and the 4/5 pair is the mobile object. Columns are untouched, so my earlier column alignment (top bar 9–17, stem 9–11, bottom bar 3–11) is still perfect and I must not press Left/Right again.\n\nThis means vertical motion exists in a 3-row quantum, and I've just moved the wrong way — the gap from row 15 to row 42 is now 27 rows, i.e. 9 steps of ACTION2 (Down). My earlier read that ACTION2 was inert must have been a misread or a blocked edge case; it's the natural inverse of ACTION1 and worth re-testing now that the piece is clearly mobile.\n\nBudget check: the 5-gauge has consumed rows 0–7 in 8 actions (one row per action), leaving ~55 rows of headroom, so 9 downward steps is affordable but I shouldn't waste any more probes.\n\nI'll press ACTION2 and verify it yields exactly +3 rows; if so I'll repeat it eight more times to seat the 4-piece on the outline.",
+  "seen_frame_idx": 30,
+  "seen_frame_hash": "503acdadc6028d137976bc8867cefe55e4735116",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 32,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(45_15)_(45_18);bbox(15_12);level(2)]:Piece moves from (45,15) to (45,18).",
+   "[move]:[piece]:[position(3_15)_(3_18);bbox(15_12);level(2)]:Piece (reflection) moves from (3,15) to (3,18).",
+   "[change]:[steps]:[count(56)_(55);level(2)]:The yellow step bar on the right edge shrinks from the top (56→55 px)."
+  ],
+  "predicted_action_log": "Confirmed: ACTION2 is the exact inverse of ACTION1 — the 4-piece returned from rows 15–26 to rows 18–29, and the 5-figure went back to 18–29 as well. So vertical motion is bidirectional with a fixed 3-row quantum, and my earlier \"ACTION2 is inert\" read was wrong. Columns remain untouched (top bar 9–17, stem 9–11, bottom bar 3–11), still perfectly congruent with the 11-outline.\n\nThe 11-outline target occupies rows 42–53 and never moves. The 4-piece's top bar is at row 18, so I need 42−18 = 24 rows of descent = exactly 8 more ACTION2 presses. The right-edge gauge has now converted rows 0–8 to 11 (one row per action, 9 actions in), leaving ~54 rows of headroom, so 8 presses is comfortable.\n\nI'll spam ACTION2 and watch for the piece landing on rows 42–53; I should also be alert for it locking early or the 0-markers in the 5-figure mattering at the moment of overlap.",
+  "raw_response": "Confirmed: ACTION2 is the exact inverse of ACTION1 — the 4-piece returned from rows 15–26 to rows 18–29, and the 5-figure went back to 18–29 as well. So vertical motion is bidirectional with a fixed 3-row quantum, and my earlier \"ACTION2 is inert\" read was wrong. Columns remain untouched (top bar 9–17, stem 9–11, bottom bar 3–11), still perfectly congruent with the 11-outline.\n\nThe 11-outline target occupies rows 42–53 and never moves. The 4-piece's top bar is at row 18, so I need 42−18 = 24 rows of descent = exactly 8 more ACTION2 presses. The right-edge gauge has now converted rows 0–8 to 11 (one row per action, 9 actions in), leaving ~54 rows of headroom, so 8 presses is comfortable.\n\nI'll spam ACTION2 and watch for the piece landing on rows 42–53; I should also be alert for it locking early or the 0-markers in the 5-figure mattering at the moment of overlap.",
+  "seen_frame_idx": 31,
+  "seen_frame_hash": "872ca348bc70a54208291ad4ecacab7114afe18f",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 33,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(45_18)_(45_21);bbox(15_12);level(2)]:Piece moves from (45,18) to (45,21).",
+   "[move]:[piece]:[position(3_18)_(3_21);bbox(15_12);level(2)]:Piece (reflection) moves from (3,18) to (3,21).",
+   "[change]:[steps]:[count(55)_(54);level(2)]:The yellow step bar on the right edge shrinks from the top (55→54 px)."
+  ],
+  "predicted_action_log": "Confirmed +3 again: the 4-piece moved from rows 18–29 to rows 21–32, and the 5-figure tracked along identically. The 3-row quantum is stable and reliable, and columns remain locked (top bar 9–17, stem 9–11, bottom bar 3–11) in exact congruence with the 11-outline.\n\nThe 11-outline's top bar sits at row 42 and my top bar is now at row 21, so the remaining gap is 21 rows = exactly 7 more ACTION2 presses. The right-edge gauge has converted rows 0–9 to 11 after 10 actions (one row per action), leaving ~54 rows of headroom — 7 presses is easily affordable.\n\nI'll continue spamming ACTION2, watching each frame to verify the +3 step holds and looking for a lock/score event as the 4-piece seats onto rows 42–53.",
+  "raw_response": "Confirmed +3 again: the 4-piece moved from rows 18–29 to rows 21–32, and the 5-figure tracked along identically. The 3-row quantum is stable and reliable, and columns remain locked (top bar 9–17, stem 9–11, bottom bar 3–11) in exact congruence with the 11-outline.\n\nThe 11-outline's top bar sits at row 42 and my top bar is now at row 21, so the remaining gap is 21 rows = exactly 7 more ACTION2 presses. The right-edge gauge has converted rows 0–9 to 11 after 10 actions (one row per action), leaving ~54 rows of headroom — 7 presses is easily affordable.\n\nI'll continue spamming ACTION2, watching each frame to verify the +3 step holds and looking for a lock/score event as the 4-piece seats onto rows 42–53.",
+  "seen_frame_idx": 32,
+  "seen_frame_hash": "59320bf9238a6e83e37936bce06b1371d2f6d4c8",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 34,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(45_21)_(45_24);bbox(15_12);level(2)]:Piece moves from (45,21) to (45,24).",
+   "[move]:[piece]:[position(3_21)_(3_24);bbox(15_12);level(2)]:Piece (reflection) moves from (3,21) to (3,24).",
+   "[change]:[steps]:[count(54)_(53);level(2)]:The yellow step bar on the right edge shrinks from the top (54→53 px)."
+  ],
+  "predicted_action_log": "Another clean +3: the 4-piece's top bar advanced from row 21 to row 24 (occupying rows 24–35), with the 5-figure moving in lockstep. Columns stay fixed and still align perfectly with the 11-outline (top bar 9–17, stem 9–11, bottom bar 3–11), so no lateral correction is needed.\n\nTarget top bar is row 42, mine is at row 24 → 18 rows left = exactly 6 more ACTION2 presses. The right-edge gauge has converted rows 0–10 to 11 (one per action, 11 actions so far) but it's filling from the top with ~53 rows still showing 11, so budget is not a concern for 6 more moves.\n\nI'll keep pressing ACTION2, watching for the 4-piece to seat exactly onto rows 42–53 and for a score increment or lock event at that moment.",
+  "raw_response": "Another clean +3: the 4-piece's top bar advanced from row 21 to row 24 (occupying rows 24–35), with the 5-figure moving in lockstep. Columns stay fixed and still align perfectly with the 11-outline (top bar 9–17, stem 9–11, bottom bar 3–11), so no lateral correction is needed.\n\nTarget top bar is row 42, mine is at row 24 → 18 rows left = exactly 6 more ACTION2 presses. The right-edge gauge has converted rows 0–10 to 11 (one per action, 11 actions so far) but it's filling from the top with ~53 rows still showing 11, so budget is not a concern for 6 more moves.\n\nI'll keep pressing ACTION2, watching for the 4-piece to seat exactly onto rows 42–53 and for a score increment or lock event at that moment.",
+  "seen_frame_idx": 33,
+  "seen_frame_hash": "599aa7c750eaec756da551352e1fe10c7e461a83",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 35,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(45_24)_(45_27);bbox(15_12);level(2)]:Piece moves from (45,24) to (45,27).",
+   "[move]:[piece]:[position(3_24)_(3_27);bbox(15_12);level(2)]:Piece (reflection) moves from (3,24) to (3,27).",
+   "[change]:[steps]:[count(53)_(52);level(2)]:The yellow step bar on the right edge shrinks from the top (53→52 px)."
+  ],
+  "predicted_action_log": "Consistent +3 again: the 4-piece top bar is now at row 27 (spanning rows 27–38), and the 5-figure shifted identically. Column alignment with the 11-outline remains exact, so no lateral input is needed at any point.\n\nTarget top bar is row 42, currently 27 → 15 rows remaining = exactly 5 more ACTION2 presses. The right-edge gauge advanced one more row (rows 0–11 now 11), still leaving ~52 rows of headroom, so the remaining moves are safely affordable.\n\nI'll press ACTION2 again and keep verifying the +3 step, expecting the lock/score event when the piece seats onto rows 42–53.",
+  "raw_response": "Consistent +3 again: the 4-piece top bar is now at row 27 (spanning rows 27–38), and the 5-figure shifted identically. Column alignment with the 11-outline remains exact, so no lateral input is needed at any point.\n\nTarget top bar is row 42, currently 27 → 15 rows remaining = exactly 5 more ACTION2 presses. The right-edge gauge advanced one more row (rows 0–11 now 11), still leaving ~52 rows of headroom, so the remaining moves are safely affordable.\n\nI'll press ACTION2 again and keep verifying the +3 step, expecting the lock/score event when the piece seats onto rows 42–53.",
+  "seen_frame_idx": 34,
+  "seen_frame_hash": "0c055c3da7903e354b841bee0ce3d0806c5d7101",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 36,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(45_27)_(45_30);bbox(15_12);level(2)]:Piece moves from (45,27) to (45,30).",
+   "[move]:[piece]:[position(3_27)_(3_30);bbox(15_12);level(2)]:Piece (reflection) moves from (3,27) to (3,30).",
+   "[change]:[steps]:[count(52)_(51);level(2)]:The yellow step bar on the right edge shrinks from the top (52→51 px)."
+  ],
+  "predicted_action_log": "Another exact +3: the 4-piece top bar moved from row 27 to row 30 (piece spans rows 30–41), and the 5-figure tracked it identically. Columns still match the 11-outline perfectly (top bar cols 9–17, stem 9–11, bottom bar cols 3–11), so no lateral adjustment is needed.\n\nThe target outline's top bar sits at rows 42–44 with its bottom bar at 51–53; my piece's bottom bar is currently at 39–41. Twelve rows to go = exactly 4 more ACTION2 presses to seat the piece perfectly into the outline.\n\nThe right-edge gauge has now filled rows 0–12 (13 actions used), leaving ~51 rows of slack — plenty for 4 more moves. I'll continue with ACTION2 and watch for the lock/score event on the final press.",
+  "raw_response": "Another exact +3: the 4-piece top bar moved from row 27 to row 30 (piece spans rows 30–41), and the 5-figure tracked it identically. Columns still match the 11-outline perfectly (top bar cols 9–17, stem 9–11, bottom bar cols 3–11), so no lateral adjustment is needed.\n\nThe target outline's top bar sits at rows 42–44 with its bottom bar at 51–53; my piece's bottom bar is currently at 39–41. Twelve rows to go = exactly 4 more ACTION2 presses to seat the piece perfectly into the outline.\n\nThe right-edge gauge has now filled rows 0–12 (13 actions used), leaving ~51 rows of slack — plenty for 4 more moves. I'll continue with ACTION2 and watch for the lock/score event on the final press.",
+  "seen_frame_idx": 35,
+  "seen_frame_hash": "c012a3b80aab6a42a91099b2ac6ef30df59469ba",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 37,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(45_30)_(45_33);bbox(15_12);level(2)]:Piece moves from (45,30) to (45,33).",
+   "[move]:[piece]:[position(3_30)_(3_33);bbox(15_12);level(2)]:Piece (reflection) moves from (3,30) to (3,33).",
+   "[change]:[steps]:[count(51)_(50);level(2)]:The yellow step bar on the right edge shrinks from the top (51→50 px)."
+  ],
+  "predicted_action_log": "Progress confirmed: my piece's bottom bar now sits at rows 42–44 (cols 3–11), exactly overlapping the outline's top-bar rows, so I'm 9 rows short of a full seat — 3 more ACTION2 presses at the steady +3 rate.\n\nColumn alignment is still perfect (top bar cols 9–17, stem 9–11, bottom bar 3–11 matching the 11-outline), so no left/right input is needed. The slight 11 showing through at row 43 col 10 is just the outline rendering beneath my overlapping piece, not a misalignment.\n\nThe right-edge gauge grew one more row (5s now rows 0–13), leaving ample headroom for the final three moves. I'll keep pressing ACTION2 and expect the lock and score increment when the piece fully registers into rows 42–53.",
+  "raw_response": "Progress confirmed: my piece's bottom bar now sits at rows 42–44 (cols 3–11), exactly overlapping the outline's top-bar rows, so I'm 9 rows short of a full seat — 3 more ACTION2 presses at the steady +3 rate.\n\nColumn alignment is still perfect (top bar cols 9–17, stem 9–11, bottom bar 3–11 matching the 11-outline), so no left/right input is needed. The slight 11 showing through at row 43 col 10 is just the outline rendering beneath my overlapping piece, not a misalignment.\n\nThe right-edge gauge grew one more row (5s now rows 0–13), leaving ample headroom for the final three moves. I'll keep pressing ACTION2 and expect the lock and score increment when the piece fully registers into rows 42–53.",
+  "seen_frame_idx": 36,
+  "seen_frame_hash": "52e214c7c76b813a9388525b6623572dca805165",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 38,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(45_33)_(45_36);bbox(15_12);level(2)]:Piece moves from (45,33) to (45,36).",
+   "[move]:[piece]:[position(3_33)_(3_36);bbox(15_12);level(2)]:Piece (reflection) moves from (3,33) to (3,36).",
+   "[change]:[steps]:[count(50)_(49);level(2)]:The yellow step bar on the right edge shrinks from the top (50→49 px)."
+  ],
+  "predicted_action_log": "Piece advanced another +3: top bar now rows 36–38, bottom bar rows 45–47. The outline's bottom bar sits at rows 51–53, so exactly 6 rows remain — two more ACTION2 presses to seat it.\n\nConfirmation of alignment: the outline's top-bar remnant at rows 42–44 still shows 11 only in cols 12–17, meaning my stem (cols 9–11) is precisely overlaying the outline's left portion. No lateral correction needed.\n\nThe right-edge gauge is at rows 0–14 with ~49 rows of slack, so the move budget is safe. I'll press ACTION2 and expect the lock/score bump on the following press.",
+  "raw_response": "Piece advanced another +3: top bar now rows 36–38, bottom bar rows 45–47. The outline's bottom bar sits at rows 51–53, so exactly 6 rows remain — two more ACTION2 presses to seat it.\n\nConfirmation of alignment: the outline's top-bar remnant at rows 42–44 still shows 11 only in cols 12–17, meaning my stem (cols 9–11) is precisely overlaying the outline's left portion. No lateral correction needed.\n\nThe right-edge gauge is at rows 0–14 with ~49 rows of slack, so the move budget is safe. I'll press ACTION2 and expect the lock/score bump on the following press.",
+  "seen_frame_idx": 37,
+  "seen_frame_hash": "63bad5e3b37097af42c4a0bc1e7ee66741d165c8",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 39,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(45_36)_(45_39);bbox(15_12);level(2)]:Piece moves from (45,36) to (45,39).",
+   "[move]:[piece]:[position(3_36)_(3_39);bbox(15_12);level(2)]:Piece (reflection) moves from (3,36) to (3,39).",
+   "[change]:[steps]:[count(49)_(48);level(2)]:The yellow step bar on the right edge shrinks from the top (49→48 px)."
+  ],
+  "predicted_action_log": "One more +3 step: my top bar is now rows 39–41, stem 42–47, bottom bar 48–50. The outline's top bar (visible remnant at rows 42–44, cols 12–17) and bottom bar (rows 51–53) mean I'm exactly 3 rows from perfect registration.\n\nColumn alignment remains exact — no lateral input needed. A single ACTION2 should fully seat the piece and trigger the score increment; if the lock doesn't auto-fire, ACTION5 would be the confirm follow-up.",
+  "raw_response": "One more +3 step: my top bar is now rows 39–41, stem 42–47, bottom bar 48–50. The outline's top bar (visible remnant at rows 42–44, cols 12–17) and bottom bar (rows 51–53) mean I'm exactly 3 rows from perfect registration.\n\nColumn alignment remains exact — no lateral input needed. A single ACTION2 should fully seat the piece and trigger the score increment; if the lock doesn't auto-fire, ACTION5 would be the confirm follow-up.",
+  "seen_frame_idx": 38,
+  "seen_frame_hash": "19e4580ab265f575e960bfbaf4e24edbd14448d3",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 40,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[piece]:[position(45_39)_(45_42);bbox(15_12);level(2)]:Piece moves from (45,39) to (45,42).",
+   "[move]:[piece]:[position(3_39)_(3_42);bbox(15_12);level(2)]:Piece (reflection) moves from (3,39) to (3,42).",
+   "[win]:[game]:[level(2)]:The level is cleared.",
+   "[level_transition]:[game]:[level(2)_(3)]:Transition to level 3 (board reconstructed).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_17);level(3)]:During the level transition, the bar-like strip on row 17 extends (remaining 60→63).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_18);level(3)]:During the level transition, the bar-like strip on row 18 extends (remaining 60→63).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_20);level(3)]:During the level transition, the bar-like strip on row 20 extends (remaining 60→63).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_33);level(3)]:During the level transition, the bar-like strip on row 33 extends (remaining 60→63).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_35);level(3)]:During the level transition, the bar-like strip on row 35 extends (remaining 60→63).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_36);level(3)]:During the level transition, the bar-like strip on row 36 extends (remaining 60→63).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_38);level(3)]:During the level transition, the bar-like strip on row 38 extends (remaining 60→63).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_54);level(3)]:During the level transition, the bar-like strip on row 54 extends (remaining 60→63).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_56);level(3)]:During the level transition, the bar-like strip on row 56 extends (remaining 60→63).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_57);level(3)]:During the level transition, the bar-like strip on row 57 extends (remaining 60→63).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_59);level(3)]:During the level transition, the bar-like strip on row 59 extends (remaining 60→63).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_60);level(3)]:During the level transition, the bar-like strip on row 60 extends (remaining 60→63).",
+   "[level_transition]:[bar]:[count(60)_(63);position(0_62);level(3)]:During the level transition, the bar-like strip at the bottom edge of the screen extends (remaining 60→63)."
+  ],
+  "predicted_action_log": "A new puzzle loaded (score 2). The move gauge has rotated: it's now the horizontal 10-bar at rows 48–50 spanning all columns, with tick marks every 3 cells (~21 remaining), so budget is still comfortable.\n\nTwo 5-pieces are in play. Piece A (stem cols 12–14, rows 21–29, plus 12-wide bar rows 30–32 cols 12–23) matches the 11-outline whose stem is cols 33–35 rows 42–50 with bar cols 33–44 rows 51–53 — a shift of +21 columns and +21 rows, i.e. 7 right and 7 down at the 3-cell step size. Piece B (12-wide bar rows 27–29 cols 45–56 with centered 6-wide stub rows 30–32) matches the outline at rows 42–47 cols 9–20 — needing 12 left and 5 down.\n\nBoth pieces require downward motion, so ACTION2 is the safest probe: it also reveals which piece is currently under my control before I commit to any lateral direction.",
+  "raw_response": "A new puzzle loaded (score 2). The move gauge has rotated: it's now the horizontal 10-bar at rows 48–50 spanning all columns, with tick marks every 3 cells (~21 remaining), so budget is still comfortable.\n\nTwo 5-pieces are in play. Piece A (stem cols 12–14, rows 21–29, plus 12-wide bar rows 30–32 cols 12–23) matches the 11-outline whose stem is cols 33–35 rows 42–50 with bar cols 33–44 rows 51–53 — a shift of +21 columns and +21 rows, i.e. 7 right and 7 down at the 3-cell step size. Piece B (12-wide bar rows 27–29 cols 45–56 with centered 6-wide stub rows 30–32) matches the outline at rows 42–47 cols 9–20 — needing 12 left and 5 down.\n\nBoth pieces require downward motion, so ACTION2 is the safest probe: it also reveals which piece is currently under my control before I commit to any lateral direction.",
+  "seen_frame_idx": 39,
+  "seen_frame_hash": "69257681823fa48af0f5c198f54de2ce4b6ff2eb",
+  "level": 3,
+  "is_transition_step": true
+ },
+ {
+  "step": 41,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[mirror_axis]:[position(0_48)_(0_51);bbox(63_3);level(3)]:Mirror Axis moves from (0,48) to (0,51).",
+   "[change]:[steps]:[count(128)_(127);level(3)]:The yellow step bar on the right edge shrinks from the top (64→63 px)."
+  ],
+  "predicted_action_log": "The ACTION2 didn't move either 5-piece — both sit exactly where they were (piece A stem rows 21–29 cols 12–14, piece B bar rows 27–29 cols 45–56). The only change is at row 0 col 63, which flipped from 5 to 12, so the right-edge column is a separate counter/indicator that just ticked, meaning my input was consumed without producing motion.\n\nThat suggests down is blocked or not the active axis for the selected piece right now. Rather than burn more actions on a no-op, I should test a lateral direction: piece B needs 12 columns left and piece A needs 21 right, so ACTION3 will both probe responsiveness and reveal which piece I actually control.",
+  "raw_response": "The ACTION2 didn't move either 5-piece — both sit exactly where they were (piece A stem rows 21–29 cols 12–14, piece B bar rows 27–29 cols 45–56). The only change is at row 0 col 63, which flipped from 5 to 12, so the right-edge column is a separate counter/indicator that just ticked, meaning my input was consumed without producing motion.\n\nThat suggests down is blocked or not the active axis for the selected piece right now. Rather than burn more actions on a no-op, I should test a lateral direction: piece B needs 12 columns left and piece A needs 21 right, so ACTION3 will both probe responsiveness and reveal which piece I actually control.",
+  "seen_frame_idx": 40,
+  "seen_frame_hash": "784ed83df544fb2e611c63bd5df66eac8f14a2d5",
+  "level": 3,
+  "is_transition_step": false
+ },
+ {
+  "step": 42,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "",
+  "raw_response": "",
+  "seen_frame_idx": 41,
+  "seen_frame_hash": "784ed83df544fb2e611c63bd5df66eac8f14a2d5",
+  "level": 3,
+  "is_transition_step": false,
+  "mechanical_miss": true,
+  "judge_skip": true,
+  "drop_class": "empty_output"
+ },
+ {
+  "step": 43,
+  "action_id": 6,
+  "actual_action_log": [
+   "[bright]:[mirror_axis]:[state(off);position(0_51);bbox(63_3);level(3)]:Mirror Axis at (0,51)'s highlight turns off.",
+   "[bright]:[piece]:[state(selected);position(12_21);bbox(12_12);level(3)]:Piece at (12,21)'s highlight turns on."
+  ],
+  "predicted_action_log": "The click at (13,25) had a real effect: every empty interior cell of the left shape (col 13 at rows 22/25/28/31, plus cols 16/19/22 in row 31) flipped from 9 to 0, while the row-52 palette of 0s at the bottom simultaneously flipped to 9. So the 0s aren't a piece I move — they're a fill resource drawn from that bottom strip, and clicking a shape pours them into its holes.\n\nScore stayed at 2, so filling the left shape alone isn't a scoring event. The right-hand shape (bar at rows 27–29 cols 45–56 plus block rows 30–32 cols 48–53) still has unfilled 9 holes at row 28 cols 46/49/52/55 and row 31 cols 49/52. Completing both shapes is likely what advances the score.\n\nNext I'll click inside the right shape at a hole location to trigger the same fill — targeting (46,28), the leftmost gap in its top bar.",
+  "raw_response": "The click at (13,25) had a real effect: every empty interior cell of the left shape (col 13 at rows 22/25/28/31, plus cols 16/19/22 in row 31) flipped from 9 to 0, while the row-52 palette of 0s at the bottom simultaneously flipped to 9. So the 0s aren't a piece I move — they're a fill resource drawn from that bottom strip, and clicking a shape pours them into its holes.\n\nScore stayed at 2, so filling the left shape alone isn't a scoring event. The right-hand shape (bar at rows 27–29 cols 45–56 plus block rows 30–32 cols 48–53) still has unfilled 9 holes at row 28 cols 46/49/52/55 and row 31 cols 49/52. Completing both shapes is likely what advances the score.\n\nNext I'll click inside the right shape at a hole location to trigger the same fill — targeting (46,28), the leftmost gap in its top bar.",
+  "seen_frame_idx": 42,
+  "seen_frame_hash": "67f9f9b2f795da53a46056bd27e1dbf979f2a87d",
+  "level": 3,
+  "is_transition_step": false
+ },
+ {
+  "step": 44,
+  "action_id": 5,
+  "actual_action_log": [
+   "[bright]:[piece]:[state(off);position(12_21);bbox(12_12);level(3)]:Piece at (12,21)'s highlight turns off.",
+   "[bright]:[piece]:[state(selected);position(45_27);bbox(12_6);level(3)]:Piece at (45,27)'s highlight turns on."
+  ],
+  "predicted_action_log": "The click moved the 0 tokens rather than adding them — the left shape's holes reverted to 9 while the right shape's holes (row 28 cols 46/49/52/55 and row 31 cols 49/52) now hold 0s. So filling is exclusive: only one shape can be \"selected/charged\" at a time, and the bottom palette row stays drained either way. Score is unchanged at 2, meaning selection alone doesn't score.\n\nThe two 11-colored bracket structures (left cluster around cols 9–20 rows 9–14 / 42–47 and the vertical column at cols 33–35) look like fixed frames or gates, and the top-right cell (63,0) is a distinct value 12 — possibly a status/target indicator. The row 51–53 band of 10s with evenly spaced 9s spans both left and right halves, mirroring the shape layout, which suggests it's a scoreboard/slot track rather than a wall.\n\nSince a shape is now selected, the logical follow-up is to commit it. I'll try ACTION5 (Enter/confirm) to see if it validates the current selection and changes the score.",
+  "raw_response": "The click moved the 0 tokens rather than adding them — the left shape's holes reverted to 9 while the right shape's holes (row 28 cols 46/49/52/55 and row 31 cols 49/52) now hold 0s. So filling is exclusive: only one shape can be \"selected/charged\" at a time, and the bottom palette row stays drained either way. Score is unchanged at 2, meaning selection alone doesn't score.\n\nThe two 11-colored bracket structures (left cluster around cols 9–20 rows 9–14 / 42–47 and the vertical column at cols 33–35) look like fixed frames or gates, and the top-right cell (63,0) is a distinct value 12 — possibly a status/target indicator. The row 51–53 band of 10s with evenly spaced 9s spans both left and right halves, mirroring the shape layout, which suggests it's a scoreboard/slot track rather than a wall.\n\nSince a shape is now selected, the logical follow-up is to commit it. I'll try ACTION5 (Enter/confirm) to see if it validates the current selection and changes the score.",
+  "seen_frame_idx": 43,
+  "seen_frame_hash": "4f5ee2a50d58628a237c7a0f142a6ee0c78c615b",
+  "level": 3,
+  "is_transition_step": false
+ },
+ {
+  "step": 45,
+  "action_id": 0,
+  "actual_action_log": [
+   "[change]:[steps]:[count(127)_(126);level(3)]:The yellow step bar on the right edge shrinks from the top (63→62 px).",
+   "[bright]:[piece]:[state(off);position(45_27);bbox(12_6);level(3)]:Piece at (45,27)'s highlight turns off.",
+   "[bright]:[piece]:[state(selected);position(12_21);bbox(12_12);level(3)]:Piece at (12,21)'s highlight turns on."
+  ],
+  "predicted_action_log": "{\"action\":\"ACTION6\",\"x\":1,\"y\":52}",
+  "raw_response": "{\"action\":\"ACTION6\",\"x\":1,\"y\":52}",
+  "seen_frame_idx": 44,
+  "seen_frame_hash": "08d93dac76d069bddf3f318901d3f62cc916cf2e",
+  "level": 3,
+  "is_transition_step": false
+ },
+ {
+  "step": 46,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(126)_(125);level(3)]:The yellow step bar on the right edge shrinks from the top (62→61 px).",
+   "[bright]:[piece]:[state(off);position(12_21);bbox(12_12);level(3)]:Piece at (12,21)'s highlight turns off.",
+   "[bright]:[mirror_axis]:[state(selected);position(0_51);bbox(63_3);level(3)]:Mirror Axis at (0,51)'s highlight turns on."
+  ],
+  "predicted_action_log": "The palette row 52 is now fully re-charged with 0s (11 slots on the left of the divider, 6 on the right) while both shapes are empty, confirming ACTION5 acts as a \"reset/refill\" of the resource rather than a commit. Notably the top-right indicator column has grown: rows 0–2 at col 63 are now all 12 (previously only row 0), so each press seems to consume a limited counter — I should stop pressing ACTION5 blindly and minimize wasted actions.\n\nThe two candidate targets are the left composite shape (holes at col 13 rows 22,25,28,31 plus row 31 cols 16,19,22 = 7 holes) and the right composite (row 28 cols 46,49,52,55 and row 31 cols 49,52 = 6 holes). Earlier clicking inside a shape's hole region filled that shape exclusively and drained the palette, and score only rose when a fill happened — so the scoring likely rewards filling the shape whose hole count matches available charge.\n\nSince the palette is freshly full, my next action should be a click on a hole of the larger left shape (e.g., 13,22) to test whether filling the 7-hole shape scores, rather than another ACTION5.",
+  "raw_response": "The palette row 52 is now fully re-charged with 0s (11 slots on the left of the divider, 6 on the right) while both shapes are empty, confirming ACTION5 acts as a \"reset/refill\" of the resource rather than a commit. Notably the top-right indicator column has grown: rows 0–2 at col 63 are now all 12 (previously only row 0), so each press seems to consume a limited counter — I should stop pressing ACTION5 blindly and minimize wasted actions.\n\nThe two candidate targets are the left composite shape (holes at col 13 rows 22,25,28,31 plus row 31 cols 16,19,22 = 7 holes) and the right composite (row 28 cols 46,49,52,55 and row 31 cols 49,52 = 6 holes). Earlier clicking inside a shape's hole region filled that shape exclusively and drained the palette, and score only rose when a fill happened — so the scoring likely rewards filling the shape whose hole count matches available charge.\n\nSince the palette is freshly full, my next action should be a click on a hole of the larger left shape (e.g., 13,22) to test whether filling the 7-hole shape scores, rather than another ACTION5.",
+  "seen_frame_idx": 45,
+  "seen_frame_hash": "8b5a2662b3f04e9a60421654da55ce5913d0ad5f",
+  "level": 3,
+  "is_transition_step": false
+ },
+ {
+  "step": 47,
+  "action_id": 5,
+  "actual_action_log": [
+   "[bright]:[mirror_axis]:[state(off);position(0_51);bbox(63_3);level(3)]:Mirror Axis at (0,51)'s highlight turns off.",
+   "[bright]:[piece]:[state(selected);position(12_21);bbox(12_12);level(3)]:Piece at (12,21)'s highlight turns on."
+  ],
+  "predicted_action_log": "The click at (13,22) filled all 7 holes of the left composite shape with 0s (col 13 rows 22/25/28/31 and row 31 cols 16/19/22), and simultaneously drained the entire palette row 52 back to 9s. Score stayed at 2, so filling a single shape alone doesn't score — one click seems to spend the whole charge on whichever shape I touch.\n\nThe right composite (holes at row 28 cols 46/49/52/55 and row 31 cols 49/52) is still unfilled. Since the left shape now retains its 0s, if fills persist I may be able to recharge with ACTION5 and then fill the right shape to complete both, which is the likely scoring condition. Risk: ACTION5 may also clear existing fills (it emptied both shapes last time), and the top-right counter at col 63 grows with each press, so I should verify carefully.\n\nNext action: press ACTION5 to recharge the palette and check whether the left shape's 0s survive.",
+  "raw_response": "The click at (13,22) filled all 7 holes of the left composite shape with 0s (col 13 rows 22/25/28/31 and row 31 cols 16/19/22), and simultaneously drained the entire palette row 52 back to 9s. Score stayed at 2, so filling a single shape alone doesn't score — one click seems to spend the whole charge on whichever shape I touch.\n\nThe right composite (holes at row 28 cols 46/49/52/55 and row 31 cols 49/52) is still unfilled. Since the left shape now retains its 0s, if fills persist I may be able to recharge with ACTION5 and then fill the right shape to complete both, which is the likely scoring condition. Risk: ACTION5 may also clear existing fills (it emptied both shapes last time), and the top-right counter at col 63 grows with each press, so I should verify carefully.\n\nNext action: press ACTION5 to recharge the palette and check whether the left shape's 0s survive.",
+  "seen_frame_idx": 46,
+  "seen_frame_hash": "e3867628b97fedd0a93ee8b57d694427230868d2",
+  "level": 3,
+  "is_transition_step": false
+ },
+ {
+  "step": 48,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(125)_(124);level(3)]:The yellow step bar on the right edge shrinks from the top (61→60 px).",
+   "[bright]:[piece]:[state(off);position(12_21);bbox(12_12);level(3)]:Piece at (12,21)'s highlight turns off.",
+   "[bright]:[mirror_axis]:[state(selected);position(0_51);bbox(63_3);level(3)]:Mirror Axis at (0,51)'s highlight turns on."
+  ],
+  "predicted_action_log": "The ACTION5 refilled the palette but also wiped the left shape's 0s, and the counter column at col 63 advanced again (rows 0–3 now all 12), confirming presses are costly and fills don't persist through a reset. Score remains 2, so filling the 7-hole left shape was the wrong target.\n\nKey observation: the palette row 52 is split by the vertical divider at cols 33–44 into 11 zeros on the left and exactly 6 zeros on the right. The right composite shape has exactly 6 holes (row 28 cols 46/49/52/55, row 31 cols 49/52), a perfect match, while the left shape's 7 holes match neither group. The scoring rule is likely \"fill the shape whose hole count equals the available charge,\" which points to the right shape now.\n\nNext action: click a hole of the right shape, e.g., (46,28), to test the count-matching hypothesis with a fully charged palette.",
+  "raw_response": "The ACTION5 refilled the palette but also wiped the left shape's 0s, and the counter column at col 63 advanced again (rows 0–3 now all 12), confirming presses are costly and fills don't persist through a reset. Score remains 2, so filling the 7-hole left shape was the wrong target.\n\nKey observation: the palette row 52 is split by the vertical divider at cols 33–44 into 11 zeros on the left and exactly 6 zeros on the right. The right composite shape has exactly 6 holes (row 28 cols 46/49/52/55, row 31 cols 49/52), a perfect match, while the left shape's 7 holes match neither group. The scoring rule is likely \"fill the shape whose hole count equals the available charge,\" which points to the right shape now.\n\nNext action: click a hole of the right shape, e.g., (46,28), to test the count-matching hypothesis with a fully charged palette.",
+  "seen_frame_idx": 47,
+  "seen_frame_hash": "46ea9330d14d5e177b110eedb08289c5b0225974",
+  "level": 3,
+  "is_transition_step": false
+ },
+ {
+  "step": 49,
+  "action_id": 4,
+  "actual_action_log": [
+   "[bright]:[mirror_axis]:[state(off);position(0_51);bbox(63_3);level(3)]:Mirror Axis at (0,51)'s highlight turns off.",
+   "[bright]:[piece]:[state(selected);position(45_27);bbox(12_6);level(3)]:Piece at (45,27)'s highlight turns on."
+  ],
+  "predicted_action_log": "Clicking (46,28) filled all 6 holes of the right composite with 0s and drained the palette again, but score stayed at 2 — so filling a shape's holes, even with an exactly matching charge count, isn't the scoring trigger. My count-matching hypothesis is disproven.\n\nImportant: only the right shape is now filled; the left 7-hole shape is empty, and the counter at col 63 has advanced to four 12s (rows 0–3), suggesting a limited budget of attempts. Since ACTION5 wipes fills while refilling the palette, I cannot accumulate both shapes via ACTION5.\n\nNew idea: the arrow-key actions (ACTION1–4) may recharge the palette without clearing, or may shift/select which shape is active, letting me get both shapes filled simultaneously. Next action: press ACTION4 (right) and watch whether the palette row 52 refills and whether the right shape's 0s survive.",
+  "raw_response": "Clicking (46,28) filled all 6 holes of the right composite with 0s and drained the palette again, but score stayed at 2 — so filling a shape's holes, even with an exactly matching charge count, isn't the scoring trigger. My count-matching hypothesis is disproven.\n\nImportant: only the right shape is now filled; the left 7-hole shape is empty, and the counter at col 63 has advanced to four 12s (rows 0–3), suggesting a limited budget of attempts. Since ACTION5 wipes fills while refilling the palette, I cannot accumulate both shapes via ACTION5.\n\nNew idea: the arrow-key actions (ACTION1–4) may recharge the palette without clearing, or may shift/select which shape is active, letting me get both shapes filled simultaneously. Next action: press ACTION4 (right) and watch whether the palette row 52 refills and whether the right shape's 0s survive.",
+  "seen_frame_idx": 48,
+  "seen_frame_hash": "d9190fac731366dc74318dd7d49a9c59d2223082",
+  "level": 3,
+  "is_transition_step": false
+ },
+ {
+  "step": 50,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[piece]:[position(45_27)_(48_27);bbox(12_6);level(3)]:Piece moves from (45,27) to (48,27).",
+   "[change]:[steps]:[count(124)_(123);level(3)]:The yellow step bar on the right edge shrinks from the top (60→59 px)."
+  ],
+  "predicted_action_log": "Big discovery: ACTION4 did **not** clear the 0-fills — it *moved* the filled right shape 3 columns right (bar rows 27-29 went from cols 45-56 to 48-59, sub-block from 48-53 to 51-56), while the unfilled left shape stayed put. So filling a shape makes it the active, movable piece, and arrow keys translate it in steps of 3 cells.\n\nThe 11-colored regions are clearly destination templates. My filled shape is a 12-wide bar (3 rows) on top of a 6-wide centered bar (3 rows). That exactly matches the template at rows 42-47: 12-wide cols 9-20 (rows 42-44) over 6-wide cols 12-17 (rows 45-47). The other templates match the left L-shape (9-row 3-wide stem + 12-wide bar).\n\nOffsets are perfectly divisible by the 3-cell step: I need 39 left (13 × ACTION3) and 15 down (5 × ACTION2). The counter at col 63 has grown to five 12s, so each action costs, but ~18 moves should be affordable.\n\nNext action: ACTION3 to begin sliding the filled piece toward cols 9-20.",
+  "raw_response": "Big discovery: ACTION4 did **not** clear the 0-fills — it *moved* the filled right shape 3 columns right (bar rows 27-29 went from cols 45-56 to 48-59, sub-block from 48-53 to 51-56), while the unfilled left shape stayed put. So filling a shape makes it the active, movable piece, and arrow keys translate it in steps of 3 cells.\n\nThe 11-colored regions are clearly destination templates. My filled shape is a 12-wide bar (3 rows) on top of a 6-wide centered bar (3 rows). That exactly matches the template at rows 42-47: 12-wide cols 9-20 (rows 42-44) over 6-wide cols 12-17 (rows 45-47). The other templates match the left L-shape (9-row 3-wide stem + 12-wide bar).\n\nOffsets are perfectly divisible by the 3-cell step: I need 39 left (13 × ACTION3) and 15 down (5 × ACTION2). The counter at col 63 has grown to five 12s, so each action costs, but ~18 moves should be affordable.\n\nNext action: ACTION3 to begin sliding the filled piece toward cols 9-20.",
+  "seen_frame_idx": 49,
+  "seen_frame_hash": "433efa4379fc48f131288b1821643ec09e8e0039",
+  "level": 3,
+  "is_transition_step": false
+ }
+]

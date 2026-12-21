@@ -1,0 +1,644 @@
+[
+ {
+  "step": 2,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_36)_(11_30);bbox(12_6);level(1)]:The magenta skewer moves from (11,36) to (11,30)."
+  ],
+  "predicted_action_log": "The ACTION1 moved my unit up 6 rows total (shown as two 3-row animation steps): the box went from rows 36–41 to rows 30–35, and its beam from rows 38–39 to rows 32–33. So each ACTION1 = 6 rows, and the beam travels with the box but currently only extends to col 22 — it isn't reaching the targets, so ACTION5 is probably the \"fire/extend\" trigger.\n\nRight now the beam (rows 32–33) is centered on the 14 block (rows 31–34), so I could fire immediately. But the bottom legend depicts the order 8 → 14 → 9, and the arena stacks them 8 (19–22), 9 (25–28), 14 (31–34); if sequence matters, firing at 14 first could be a GAME_OVER. The safer plan is two more ACTION1s (12 rows) to put the beam at rows 20–21, dead center on the 8 block, then fire. I'll press up again.",
+  "raw_response": "The ACTION1 moved my unit up 6 rows total (shown as two 3-row animation steps): the box went from rows 36–41 to rows 30–35, and its beam from rows 38–39 to rows 32–33. So each ACTION1 = 6 rows, and the beam travels with the box but currently only extends to col 22 — it isn't reaching the targets, so ACTION5 is probably the \"fire/extend\" trigger.\n\nRight now the beam (rows 32–33) is centered on the 14 block (rows 31–34), so I could fire immediately. But the bottom legend depicts the order 8 → 14 → 9, and the arena stacks them 8 (19–22), 9 (25–28), 14 (31–34); if sequence matters, firing at 14 first could be a GAME_OVER. The safer plan is two more ACTION1s (12 rows) to put the beam at rows 20–21, dead center on the 8 block, then fire. I'll press up again.",
+  "seen_frame_idx": 1,
+  "seen_frame_hash": "3c37622aa0df5b1f97609059f36a29f574e80548",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 3,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_30)_(11_24);bbox(12_6);level(1)]:The magenta skewer moves from (11,30) to (11,24)."
+  ],
+  "predicted_action_log": "Confirmed: each ACTION1 moves the unit up exactly 6 rows in two 3-row substeps. The box is now at rows 24–29 with its beam at rows 26–27, which lines up with the 9 block (rows 25–28) — and notably the beam still stops at col 22, so nothing fires automatically on alignment. The 2/3 ruler stripe in cols 13–14 also re-flows around the box each move, reinforcing that it's just a position track rather than an obstacle.\n\nSince the bottom legend orders the hits 8 → 14 → 9, I don't want to fire here at 9. One more ACTION1 puts the beam at rows 20–21, dead center on the 8 block (rows 19–22), which is the intended first target. I'll press up once more, then use ACTION5 to fire.",
+  "raw_response": "Confirmed: each ACTION1 moves the unit up exactly 6 rows in two 3-row substeps. The box is now at rows 24–29 with its beam at rows 26–27, which lines up with the 9 block (rows 25–28) — and notably the beam still stops at col 22, so nothing fires automatically on alignment. The 2/3 ruler stripe in cols 13–14 also re-flows around the box each move, reinforcing that it's just a position track rather than an obstacle.\n\nSince the bottom legend orders the hits 8 → 14 → 9, I don't want to fire here at 9. One more ACTION1 puts the beam at rows 20–21, dead center on the 8 block (rows 19–22), which is the intended first target. I'll press up once more, then use ACTION5 to fire.",
+  "seen_frame_idx": 2,
+  "seen_frame_hash": "4fa0f5983651ff681db224ed29fc1cec24b8f223",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 4,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_24)_(11_18);bbox(12_6);level(1)]:The magenta skewer moves from (11,24) to (11,18)."
+  ],
+  "predicted_action_log": "The unit has arrived at rows 18–23 with its beam emitter at rows 20–21, which sits dead center inside the 8 block spanning rows 19–22 — this is the tightest alignment I've had, and the bottom legend shows 8 as the first target in the 8 → 14 → 9 sequence. The beam still terminates at col 22 with no auto-fire, confirming that alignment alone does nothing and a discrete trigger is needed.\n\nOvershooting now would waste moves and force a backtrack (each ACTION1 is a coarse 6-row jump, so I can't fine-tune position). Since I'm perfectly lined up on the correct first target, this is the moment to press ACTION5 and see whether the beam extends across to col 41 and clears the 8 block, which will also confirm the fire mechanic for the remaining two targets.",
+  "raw_response": "The unit has arrived at rows 18–23 with its beam emitter at rows 20–21, which sits dead center inside the 8 block spanning rows 19–22 — this is the tightest alignment I've had, and the bottom legend shows 8 as the first target in the 8 → 14 → 9 sequence. The beam still terminates at col 22 with no auto-fire, confirming that alignment alone does nothing and a discrete trigger is needed.\n\nOvershooting now would waste moves and force a backtrack (each ACTION1 is a coarse 6-row jump, so I can't fine-tune position). Since I'm perfectly lined up on the correct first target, this is the moment to press ACTION5 and see whether the beam extends across to col 41 and clears the 8 block, which will also confirm the fire mechanic for the remaining two targets.",
+  "seen_frame_idx": 3,
+  "seen_frame_hash": "4fd3e775ea03c3bb385f4e48df111b2bc1ea5702",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 5,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 produced no change at all — the 8 block is still intact, the beam still terminates at col 22, and the score is still 0, so Enter/Space is not the fire trigger (or firing needs a precondition I haven't met). Meanwhile the vertical position is unchanged from last frame, meaning ACTION5 didn't even consume a movement step.\n\nThe bottom legend is the real clue: it depicts the box with its 1/2 beam threading all the way rightward through the 8, 14, and 9 blocks in sequence. That suggests the beam must physically reach the target rather than being remotely fired, so lateral movement is likely what I need. I'll try ACTION4 to push the box right and see whether the body advances or the beam extends past col 22 toward the 8 block at col 42.",
+  "raw_response": "ACTION5 produced no change at all — the 8 block is still intact, the beam still terminates at col 22, and the score is still 0, so Enter/Space is not the fire trigger (or firing needs a precondition I haven't met). Meanwhile the vertical position is unchanged from last frame, meaning ACTION5 didn't even consume a movement step.\n\nThe bottom legend is the real clue: it depicts the box with its 1/2 beam threading all the way rightward through the 8, 14, and 9 blocks in sequence. That suggests the beam must physically reach the target rather than being remotely fired, so lateral movement is likely what I need. I'll try ACTION4 to push the box right and see whether the body advances or the beam extends past col 22 toward the 8 block at col 42.",
+  "seen_frame_idx": 4,
+  "seen_frame_hash": "23d6b6bb7ef56e03f65569c43a3674c38a9287a5",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 6,
+  "action_id": 4,
+  "actual_action_log": [
+   "[change]:[steps]:[count(193)_(192);level(1)]:The light-gray step bar near the bottom (y=53) shrinks from the right (64→63 px).",
+   "[extend]:[skewer_magenta_1]:[position(11_18)_(29_18);bbox(-18_6);level(1)]:The magenta skewer, anchored at (11,18) and running right, extends from length 12 to 18."
+  ],
+  "predicted_action_log": "ACTION4 is the growth action: the beam extended from col 22 → col 25 → col 28 across the two sub-grids, advancing 3 cells per step while the box body stays anchored at cols 11–16. A new \"3\" marker appeared at row 53, col 63, likely a step counter or cost tally now that I've started spending moves productively.\n\nThe 8 target occupies rows 19–22, cols 42–45, and my beam runs along rows 20–21, so the row alignment is already correct — I just need horizontal reach. From tip col 28 to col 42 is 14 cells, roughly 5 more ACTION4 presses. ACTION5 remains useless, so I'll keep pressing ACTION4 and watch for the beam to contact the 8 block and hopefully register score.",
+  "raw_response": "ACTION4 is the growth action: the beam extended from col 22 → col 25 → col 28 across the two sub-grids, advancing 3 cells per step while the box body stays anchored at cols 11–16. A new \"3\" marker appeared at row 53, col 63, likely a step counter or cost tally now that I've started spending moves productively.\n\nThe 8 target occupies rows 19–22, cols 42–45, and my beam runs along rows 20–21, so the row alignment is already correct — I just need horizontal reach. From tip col 28 to col 42 is 14 cells, roughly 5 more ACTION4 presses. ACTION5 remains useless, so I'll keep pressing ACTION4 and watch for the beam to contact the 8 block and hopefully register score.",
+  "seen_frame_idx": 5,
+  "seen_frame_hash": "861b8052a97b8be12442f41459533bf0eca24b0a",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 7,
+  "action_id": 4,
+  "actual_action_log": [
+   "[extend]:[skewer_magenta_1]:[position(11_18)_(35_18);bbox(-24_6);level(1)]:The magenta skewer, anchored at (11,18) and running right, extends from length 18 to 24."
+  ],
+  "predicted_action_log": "The beam is advancing 3 cells per grid, and each ACTION4 frame contains 2 grids, so I'm gaining 6 columns per action: tip went 28 → 31 → 34. The box body and the row-20/21 alignment remain fixed, confirming this is pure horizontal extension toward the 8 block at cols 42–45.\n\nFrom tip col 34 I need 7 more columns to touch col 42, so the next ACTION4 lands the tip around col 40 and the one after should make contact/overshoot into the 8. The marker at row 53, col 63 stayed at 3 rather than incrementing, so it's probably a static level/target indicator (3 targets: 8, 14, 9) rather than a move counter — consistent with the bottom legend showing the beam must thread all three in order.\n\nI'll press ACTION4 again and watch closely for the moment the beam tip meets col 42, since that's where score or a state change should finally appear.",
+  "raw_response": "The beam is advancing 3 cells per grid, and each ACTION4 frame contains 2 grids, so I'm gaining 6 columns per action: tip went 28 → 31 → 34. The box body and the row-20/21 alignment remain fixed, confirming this is pure horizontal extension toward the 8 block at cols 42–45.\n\nFrom tip col 34 I need 7 more columns to touch col 42, so the next ACTION4 lands the tip around col 40 and the one after should make contact/overshoot into the 8. The marker at row 53, col 63 stayed at 3 rather than incrementing, so it's probably a static level/target indicator (3 targets: 8, 14, 9) rather than a move counter — consistent with the bottom legend showing the beam must thread all three in order.\n\nI'll press ACTION4 again and watch closely for the moment the beam tip meets col 42, since that's where score or a state change should finally appear.",
+  "seen_frame_idx": 6,
+  "seen_frame_hash": "266fae87f6a5a8786c9b5f383c37d4e65ce45a09",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 8,
+  "action_id": 4,
+  "actual_action_log": [
+   "[extend]:[skewer_magenta_1]:[position(11_18)_(41_18);bbox(-30_6);level(1)]:The magenta skewer, anchored at (11,18) and running right, extends from length 24 to 30."
+  ],
+  "predicted_action_log": "The beam tip has reached col 40 in the latest grid, with only a single 4 at col 41 separating it from the 8 block at cols 42–45 — so the very next ACTION4 should make contact on rows 20/21.\n\nThe bottom legend spells out the required sequence explicitly: box → 1/2 → 8 → 1/2 → 14 → 1/2 → 9. That means 8 is the correct first target, and after it I'll need to redirect toward 14 (rows 31–34) and then 9 (rows 25–28), so the left-side 2/3 markers at col 13–14 are probably the row-selector keys for those vertical detours.\n\nI'll press ACTION4 once more to strike the 8 and see whether score increments or the beam auto-advances to the next segment.",
+  "raw_response": "The beam tip has reached col 40 in the latest grid, with only a single 4 at col 41 separating it from the 8 block at cols 42–45 — so the very next ACTION4 should make contact on rows 20/21.\n\nThe bottom legend spells out the required sequence explicitly: box → 1/2 → 8 → 1/2 → 14 → 1/2 → 9. That means 8 is the correct first target, and after it I'll need to redirect toward 14 (rows 31–34) and then 9 (rows 25–28), so the left-side 2/3 markers at col 13–14 are probably the row-selector keys for those vertical detours.\n\nI'll press ACTION4 once more to strike the 8 and see whether score increments or the beam auto-advances to the next segment.",
+  "seen_frame_idx": 7,
+  "seen_frame_hash": "82b1ab4ab7f8f7047a3c328288a70db020ef6ab6",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 9,
+  "action_id": 2,
+  "actual_action_log": [
+   "[change]:[color_block_3]:[shape(normal)_(extended);position(41_18);bbox(6_6);level(1)]:The red block at (41,18) appears to stretch as the skewer pushes through.",
+   "[change]:[steps]:[count(190)_(189);level(1)]:The light-gray step bar near the bottom (y=53) shrinks from the right (63→62 px).",
+   "[change]:[color_block_3]:[shape(extended)_(normal);position(41_18);bbox(6_6);level(1)]:The red block at (41,18) returns to its normal shape.",
+   "[bright]:[match_indicator_1]:[state(on);position(27_57);bbox(4_4);level(1)]:The reference marker at (27,57) lights up as a white square.",
+   "[extend]:[skewer_magenta_1]:[position(11_18)_(47_18);bbox(-36_6);level(1)]:The magenta skewer, anchored at (11,18) and running right, extends from length 30 to 36."
+  ],
+  "predicted_action_log": "Confirmed hit: the legend at rows 57–58 now reads `8, 0, 0, 8` — the 8 block's interior filled with the beam's 0 color, and the counter at row 53 grew from a single 3 to `3, 3`, so target 1 of 3 is banked even though the displayed score is still 0.\n\nThe beam also punched through to col 46, so it's spent on this row. Per the legend order the next required target is 14 at rows 31–34, which sits below my emitter (rows 18–23, beam on rows 20/21). I need to shift the emitter down roughly 12 rows so the beam lines up on rows 32/33.\n\nThe 2/3 markers in the left column (col 13–14) likely gate vertical movement, so I'll try ACTION2 to descend and watch how far one press moves the box.",
+  "raw_response": "Confirmed hit: the legend at rows 57–58 now reads `8, 0, 0, 8` — the 8 block's interior filled with the beam's 0 color, and the counter at row 53 grew from a single 3 to `3, 3`, so target 1 of 3 is banked even though the displayed score is still 0.\n\nThe beam also punched through to col 46, so it's spent on this row. Per the legend order the next required target is 14 at rows 31–34, which sits below my emitter (rows 18–23, beam on rows 20/21). I need to shift the emitter down roughly 12 rows so the beam lines up on rows 32/33.\n\nThe 2/3 markers in the left column (col 13–14) likely gate vertical movement, so I'll try ACTION2 to descend and watch how far one press moves the box.",
+  "seen_frame_idx": 8,
+  "seen_frame_hash": "204efde0edafdcadc368a372110dcb176050b57a",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 10,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_18)_(11_24);bbox(36_6);level(1)]:The magenta skewer moves from (11,18) to (11,24).",
+   "[move]:[color_block_1]:[position(41_30)_(41_36);bbox(6_6);level(1)]:The green block moves from (41,30) to (41,36).",
+   "[move]:[color_block_2]:[position(41_24)_(41_30);bbox(6_6);level(1)]:The blue block moves from (41,24) to (41,30).",
+   "[move]:[color_block_3]:[position(41_18)_(41_24);bbox(6_6);level(1)]:The red block moves from (41,18) to (41,24)."
+  ],
+  "predicted_action_log": "Important discovery: ACTION2 did **not** change alignment. Comparing against the fixed panel border (rows 12 and 41), the box moved down 6 rows (3 per sub-grid) **and** the 8/9/14 blocks moved down 6 rows with it. The beam is still exactly 6 rows above the 9 block and 12 above the 14 block, just as before — so vertical presses scroll the whole assembly together and waste actions.\n\nThat means alignment must be achieved some other way. The 8 block is already consumed (interior shows 0, counter at row 53 = `3,3`), and the beam now extends to col 46 past it. The 1/2 alternating pairs on the two beam rows, plus the legend's `...8 | 1,2 | 14 | 1,2 | 9...` spacing, suggest the beam itself steps to the next target rather than the box moving.\n\nNext I'll try ACTION5 (Enter/confirm) to see if it advances/fires the beam to the next queued target, since directional movement appears to be a no-op for alignment.",
+  "raw_response": "Important discovery: ACTION2 did **not** change alignment. Comparing against the fixed panel border (rows 12 and 41), the box moved down 6 rows (3 per sub-grid) **and** the 8/9/14 blocks moved down 6 rows with it. The beam is still exactly 6 rows above the 9 block and 12 above the 14 block, just as before — so vertical presses scroll the whole assembly together and waste actions.\n\nThat means alignment must be achieved some other way. The 8 block is already consumed (interior shows 0, counter at row 53 = `3,3`), and the beam now extends to col 46 past it. The 1/2 alternating pairs on the two beam rows, plus the legend's `...8 | 1,2 | 14 | 1,2 | 9...` spacing, suggest the beam itself steps to the next target rather than the box moving.\n\nNext I'll try ACTION5 (Enter/confirm) to see if it advances/fires the beam to the next queued target, since directional movement appears to be a no-op for alignment.",
+  "seen_frame_idx": 9,
+  "seen_frame_hash": "9ceac88cfad159ef3672d3764afc0e260458b482",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 11,
+  "action_id": 0,
+  "actual_action_log": [],
+  "predicted_action_log": "My previous two observations were overconfident and partly wrong, so let me restate only what I can verify from this frame. ACTION5 produced a single static grid with no visible change — the box is still at rows 24–29 with its beam on rows 26/27, the counter at row 53 still ends in `3, 3`, and the legend at rows 56–59 still shows only the 8 block with a `0` interior. So ACTION5 appears to be a no-op here.\n\nAlso, my \"alignment\" reasoning was flawed: comparing to the fixed panel border (rows 12/41), the box moved down 6 rows after ACTION2, but the 8/9/14 blocks moved down 6 as well (8 now at rows 25–28, 9 at 31–34, 14 at 37–40). Either they genuinely scroll together — making vertical presses useless for aiming — or I'm misreading which rows belong to the blocks. Either way, no relative offset changed.\n\nThe one action that has coincided with real state change is the initial ACTION4, after which the legend's 8 gained a `0` interior. I'll press ACTION4 again to test whether it advances to the next target (14) rather than assuming the beam needs repositioning.",
+  "raw_response": "My previous two observations were overconfident and partly wrong, so let me restate only what I can verify from this frame. ACTION5 produced a single static grid with no visible change — the box is still at rows 24–29 with its beam on rows 26/27, the counter at row 53 still ends in `3, 3`, and the legend at rows 56–59 still shows only the 8 block with a `0` interior. So ACTION5 appears to be a no-op here.\n\nAlso, my \"alignment\" reasoning was flawed: comparing to the fixed panel border (rows 12/41), the box moved down 6 rows after ACTION2, but the 8/9/14 blocks moved down 6 as well (8 now at rows 25–28, 9 at 31–34, 14 at 37–40). Either they genuinely scroll together — making vertical presses useless for aiming — or I'm misreading which rows belong to the blocks. Either way, no relative offset changed.\n\nThe one action that has coincided with real state change is the initial ACTION4, after which the legend's 8 gained a `0` interior. I'll press ACTION4 again to test whether it advances to the next target (14) rather than assuming the beam needs repositioning.",
+  "seen_frame_idx": 10,
+  "seen_frame_hash": "399110e459f9dcdfedee753e1c2d4e8e6a7653df",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 12,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "Two consecutive ACTION5 presses produced byte-identical frames, so ACTION5 is a confirmed no-op in this state. I should stop assuming it fires/advances anything.\n\nCorrecting my earlier reasoning with a proper re-read: the left column at cols 13–14 is a fixed vertical ladder with period 6 — two rows of `2` then four rows of `3` (rows 14-15=2, 16-19=3, 20-21=2, 22-25=3, 26-27=2, 28-31=3, 32-33=2, 34-37=3, 38-39=2). The box (rows 24–29) covers six of those rungs, and ACTION2 shifted it down exactly 3 rows, changing its phase on that ladder. The 8/9/14 blocks shifted down 3 as well, which is why no relative offset changed — the blocks appear anchored to the beam assembly, so vertical presses only re-phase the box against the ladder, not against the targets.\n\nThat makes the ladder phase the likely real variable: the box may need its beam rows (currently 26–27, sitting on a `2,2` rung pair) to land on `3` rungs instead. Untested inputs are ACTION1, ACTION3, ACTION4, and ACTION6. Since the beam extends rightward from the box toward the blocks, ACTION4 is the most promising untested candidate for advancing along the beam, and I'll try that next rather than burning more presses on ACTION5.",
+  "raw_response": "Two consecutive ACTION5 presses produced byte-identical frames, so ACTION5 is a confirmed no-op in this state. I should stop assuming it fires/advances anything.\n\nCorrecting my earlier reasoning with a proper re-read: the left column at cols 13–14 is a fixed vertical ladder with period 6 — two rows of `2` then four rows of `3` (rows 14-15=2, 16-19=3, 20-21=2, 22-25=3, 26-27=2, 28-31=3, 32-33=2, 34-37=3, 38-39=2). The box (rows 24–29) covers six of those rungs, and ACTION2 shifted it down exactly 3 rows, changing its phase on that ladder. The 8/9/14 blocks shifted down 3 as well, which is why no relative offset changed — the blocks appear anchored to the beam assembly, so vertical presses only re-phase the box against the ladder, not against the targets.\n\nThat makes the ladder phase the likely real variable: the box may need its beam rows (currently 26–27, sitting on a `2,2` rung pair) to land on `3` rungs instead. Untested inputs are ACTION1, ACTION3, ACTION4, and ACTION6. Since the beam extends rightward from the box toward the blocks, ACTION4 is the most promising untested candidate for advancing along the beam, and I'll try that next rather than burning more presses on ACTION5.",
+  "seen_frame_idx": 11,
+  "seen_frame_hash": "399110e459f9dcdfedee753e1c2d4e8e6a7653df",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 13,
+  "action_id": 2,
+  "actual_action_log": [],
+  "predicted_action_log": "This frame is byte-identical to the previous one again, so ACTION4 is also a no-op here — and that retroactively undermines my earlier claim that the first ACTION4 changed the legend's 8 block; the `0` interior in the 8 legend at rows 58–59 was probably there from the start and I misread it. So far only ACTION2 has ever changed the grid (shifting the box/beam assembly down 3 rows).\n\nReading the bottom panel as a legend/key: it shows the same 6×6 box with `0` interior at cols 20–25, then three sample blocks — 8 (cols 27–30) with a `0 0` interior on its beam rows, 14 (cols 33–36) and 9 (cols 39–42) with solid interiors. That pattern suggests 8 is the \"already matched/solved\" example and the beam must be driven into the unfilled ones. In the main grid the beam rows 26–27 currently line up exactly with the 8 block (rows 25–28, cols 42–45), i.e. I'm parked on the one that's already done.\n\nThe 9 block sits at rows 31–34 and 14 at rows 37–40, both below the beam. Since ACTION2 moves the assembly down 3 rows and vertical moves re-phase it against the fixed 2/3 ladder, two ACTION2 presses should bring the beam onto the 9 block. ACTION2 is the only verified-working input, so I'll press it rather than spend more turns probing dead keys.",
+  "raw_response": "This frame is byte-identical to the previous one again, so ACTION4 is also a no-op here — and that retroactively undermines my earlier claim that the first ACTION4 changed the legend's 8 block; the `0` interior in the 8 legend at rows 58–59 was probably there from the start and I misread it. So far only ACTION2 has ever changed the grid (shifting the box/beam assembly down 3 rows).\n\nReading the bottom panel as a legend/key: it shows the same 6×6 box with `0` interior at cols 20–25, then three sample blocks — 8 (cols 27–30) with a `0 0` interior on its beam rows, 14 (cols 33–36) and 9 (cols 39–42) with solid interiors. That pattern suggests 8 is the \"already matched/solved\" example and the beam must be driven into the unfilled ones. In the main grid the beam rows 26–27 currently line up exactly with the 8 block (rows 25–28, cols 42–45), i.e. I'm parked on the one that's already done.\n\nThe 9 block sits at rows 31–34 and 14 at rows 37–40, both below the beam. Since ACTION2 moves the assembly down 3 rows and vertical moves re-phase it against the fixed 2/3 ladder, two ACTION2 presses should bring the beam onto the 9 block. ACTION2 is the only verified-working input, so I'll press it rather than spend more turns probing dead keys.",
+  "seen_frame_idx": 12,
+  "seen_frame_hash": "399110e459f9dcdfedee753e1c2d4e8e6a7653df",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 14,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(187)_(186);level(1)]:The light-gray step bar near the bottom (y=53) shrinks from the right (62→61 px)."
+  ],
+  "predicted_action_log": "Critical correction: this ACTION2 changed nothing about the box either — it is still at rows 24–29, cols 11–16, exactly where it was in the very first frame. So my earlier claim that ACTION2 \"shifted the assembly down 3 rows\" was a misread; the box has never moved. Every directional key and ACTION5 have all been no-ops.\n\nThe one thing that *is* changing is row 53, the long bar of `2`s at the bottom: its right end had two `3`s (cols 62–63), then three (61–63), and now the `3` region keeps growing leftward by one cell per action taken. That looks like a move counter or depleting timer that ticks on every input regardless of whether the input does anything. I've now burned four cells of it on no-ops, so I must stop probing simple keys.\n\nSince ACTION1–ACTION5 are all inert, ACTION6 (click/point) is almost certainly the actual interaction mechanism. The puzzle structure: the 6×6 `0`-filled box, a beam on rows 26–27 running right to col 46, and three targets — 8 (rows 25–28, cols 42–45), 9 (rows 31–34), 14 (rows 37–40). The bottom legend shows 8 with `0 0` in its interior while 9 and 14 are solid, implying 8 is the completed example and 9/14 still need filling. I'll click directly on the 9 block to try to select/activate it.",
+  "raw_response": "Critical correction: this ACTION2 changed nothing about the box either — it is still at rows 24–29, cols 11–16, exactly where it was in the very first frame. So my earlier claim that ACTION2 \"shifted the assembly down 3 rows\" was a misread; the box has never moved. Every directional key and ACTION5 have all been no-ops.\n\nThe one thing that *is* changing is row 53, the long bar of `2`s at the bottom: its right end had two `3`s (cols 62–63), then three (61–63), and now the `3` region keeps growing leftward by one cell per action taken. That looks like a move counter or depleting timer that ticks on every input regardless of whether the input does anything. I've now burned four cells of it on no-ops, so I must stop probing simple keys.\n\nSince ACTION1–ACTION5 are all inert, ACTION6 (click/point) is almost certainly the actual interaction mechanism. The puzzle structure: the 6×6 `0`-filled box, a beam on rows 26–27 running right to col 46, and three targets — 8 (rows 25–28, cols 42–45), 9 (rows 31–34), 14 (rows 37–40). The bottom legend shows 8 with `0 0` in its interior while 9 and 14 are solid, implying 8 is the completed example and 9/14 still need filling. I'll click directly on the 9 block to try to select/activate it.",
+  "seen_frame_idx": 13,
+  "seen_frame_hash": "a5f3602a5034e88ea1bce8b6870dda20d5b42e40",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 15,
+  "action_id": 1,
+  "actual_action_log": [],
+  "predicted_action_log": "The click at (43,32) was a complete no-op — the grid is byte-identical to the previous frame. Importantly, row 53's run of `3`s stayed at cols 61–63 rather than growing, which corrects my \"ticks on every input\" theory: that bar only advanced when I pressed ACTION2. So the bar is not a global move counter; it's a value that ACTION2 specifically increments (it went from cols 62–63 to 61–63, growing leftward by one).\n\nThat makes ACTION2 the only input that registers at all — ACTION1, ACTION3, ACTION4, ACTION5, and ACTION6-click are all inert so far. So the row-53 bar is likely a slider/selector or charge meter, and pressing down extends it while the main puzzle (the `0`-filled 6×6 box, the beam on rows 26–27, and the 8/9/14 targets) stays frozen until the meter reaches some threshold.\n\nThe key untested question is whether this meter is reversible, which would tell me it's a two-way selector rather than a one-way charge. ACTION1 (up) is the natural counterpart to the one key that works, so I'll press it and watch cols 61–63 of row 53: if the `3` run shrinks back to two cells, it's a bidirectional slider I can tune; if it grows or holds, ACTION2 is a one-way accumulator I should keep pumping.",
+  "raw_response": "The click at (43,32) was a complete no-op — the grid is byte-identical to the previous frame. Importantly, row 53's run of `3`s stayed at cols 61–63 rather than growing, which corrects my \"ticks on every input\" theory: that bar only advanced when I pressed ACTION2. So the bar is not a global move counter; it's a value that ACTION2 specifically increments (it went from cols 62–63 to 61–63, growing leftward by one).\n\nThat makes ACTION2 the only input that registers at all — ACTION1, ACTION3, ACTION4, ACTION5, and ACTION6-click are all inert so far. So the row-53 bar is likely a slider/selector or charge meter, and pressing down extends it while the main puzzle (the `0`-filled 6×6 box, the beam on rows 26–27, and the 8/9/14 targets) stays frozen until the meter reaches some threshold.\n\nThe key untested question is whether this meter is reversible, which would tell me it's a two-way selector rather than a one-way charge. ACTION1 (up) is the natural counterpart to the one key that works, so I'll press it and watch cols 61–63 of row 53: if the `3` run shrinks back to two cells, it's a bidirectional slider I can tune; if it grows or holds, ACTION2 is a one-way accumulator I should keep pumping.",
+  "seen_frame_idx": 14,
+  "seen_frame_hash": "a5f3602a5034e88ea1bce8b6870dda20d5b42e40",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 16,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_24)_(11_18);bbox(36_6);level(1)]:The magenta skewer moves from (11,24) to (11,18).",
+   "[move]:[color_block_3]:[position(41_24)_(41_18);bbox(6_6);level(1)]:The red block moves from (41,24) to (41,18)."
+  ],
+  "predicted_action_log": "Big breakthrough — ACTION1 finally moved something, and it returned two grids (an animation), revealing the real mechanic. The `6`-bordered box slid **up**: from rows 24–29 originally to rows 21–26 in Grid 0, then rows 18–23 in Grid 1. So each press moves it 3 rows per animation step, ~6 rows total this action. My earlier \"nothing moves\" reads were wrong; I was comparing the wrong rows.\n\nCrucially, the alternating `1/2` beam travels *with* the box — it's always on the box's two interior rows (now rows 20–21) and shoots right to col 46. This is an alignment puzzle: aim the beam at each target block. That explains the bottom legend, where `8` is drawn with `0 0` in its middle (already hit, since the box started at rows 24–29 with the beam at 26–27, exactly spanning target 8 at rows 25–28) while `9` and `14` remain solid/unhit.\n\nSo I overshot upward past everything. Remaining targets are `9` at rows 31–34 (needs beam on rows 32–33, box at rows 30–35) and `14` at rows 37–40 (box at rows 36–41). From rows 18–23 I need to travel 12 rows down to reach `9`. I'll press ACTION2 and carefully measure the per-press row delta so I can count the remaining presses exactly rather than overshoot again.",
+  "raw_response": "Big breakthrough — ACTION1 finally moved something, and it returned two grids (an animation), revealing the real mechanic. The `6`-bordered box slid **up**: from rows 24–29 originally to rows 21–26 in Grid 0, then rows 18–23 in Grid 1. So each press moves it 3 rows per animation step, ~6 rows total this action. My earlier \"nothing moves\" reads were wrong; I was comparing the wrong rows.\n\nCrucially, the alternating `1/2` beam travels *with* the box — it's always on the box's two interior rows (now rows 20–21) and shoots right to col 46. This is an alignment puzzle: aim the beam at each target block. That explains the bottom legend, where `8` is drawn with `0 0` in its middle (already hit, since the box started at rows 24–29 with the beam at 26–27, exactly spanning target 8 at rows 25–28) while `9` and `14` remain solid/unhit.\n\nSo I overshot upward past everything. Remaining targets are `9` at rows 31–34 (needs beam on rows 32–33, box at rows 30–35) and `14` at rows 37–40 (box at rows 36–41). From rows 18–23 I need to travel 12 rows down to reach `9`. I'll press ACTION2 and carefully measure the per-press row delta so I can count the remaining presses exactly rather than overshoot again.",
+  "seen_frame_idx": 15,
+  "seen_frame_hash": "ca4e49b4bf385cda8e0d993a5126364b4a5f0097",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 17,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_18)_(11_24);bbox(36_6);level(1)]:The magenta skewer moves from (11,18) to (11,24).",
+   "[move]:[color_block_3]:[position(41_18)_(41_24);bbox(6_6);level(1)]:The red block moves from (41,18) to (41,24)."
+  ],
+  "predicted_action_log": "Confirmed the movement model exactly: ACTION2 moved the box down 3 rows per grid, 6 rows per press (rows 18–23 → 21–26 → 24–29), mirroring ACTION1's 6-row rise. So the box is now back at its original rows 24–29 with the beam on rows 26–27, and the vertical scale bar of `2`/`3` pairs along cols 13–14 is the track it slides along.\n\nRight now the beam is perfectly aligned with target `8` (rows 25–28, cols 42–45) — row 26 of the beam terminates in `8 8 8 8`. Yet score is still 0, and the bottom legend already draws `8` with `0 0` in its center while `9` and `14` stay solid. That suggests alignment alone doesn't score; the legend may be showing `8` as the *current/selected* one, and I likely need a separate confirm input (ACTION5) to actually fire/lock it, which I've never successfully tested.\n\nTwo candidate reads: either `8` is already consumed and I should move on to `9` (one ACTION2 press: box → 30–35, beam → 32–33, matching `9` at rows 31–34), or nothing has been scored yet and I need to press ACTION5 while aligned. Since I'm sitting precisely on `8` this instant, the cheap and informative move is ACTION5 here — if the score ticks up or the `8` block changes, I've found the scoring verb; if nothing happens, alignment is automatic and I'll just step down to `9`.",
+  "raw_response": "Confirmed the movement model exactly: ACTION2 moved the box down 3 rows per grid, 6 rows per press (rows 18–23 → 21–26 → 24–29), mirroring ACTION1's 6-row rise. So the box is now back at its original rows 24–29 with the beam on rows 26–27, and the vertical scale bar of `2`/`3` pairs along cols 13–14 is the track it slides along.\n\nRight now the beam is perfectly aligned with target `8` (rows 25–28, cols 42–45) — row 26 of the beam terminates in `8 8 8 8`. Yet score is still 0, and the bottom legend already draws `8` with `0 0` in its center while `9` and `14` stay solid. That suggests alignment alone doesn't score; the legend may be showing `8` as the *current/selected* one, and I likely need a separate confirm input (ACTION5) to actually fire/lock it, which I've never successfully tested.\n\nTwo candidate reads: either `8` is already consumed and I should move on to `9` (one ACTION2 press: box → 30–35, beam → 32–33, matching `9` at rows 31–34), or nothing has been scored yet and I need to press ACTION5 while aligned. Since I'm sitting precisely on `8` this instant, the cheap and informative move is ACTION5 here — if the score ticks up or the `8` block changes, I've found the scoring verb; if nothing happens, alignment is automatic and I'll just step down to `9`.",
+  "seen_frame_idx": 16,
+  "seen_frame_hash": "74bdbc9049b2e48e3fa5953a8dce4211d9c8d2b9",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 18,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was completely inert — a single grid, byte-identical to before, score still 0. So there's no \"fire/confirm\" verb, and mere vertical alignment with the `8` block doesn't score either. The beam of alternating `1/2` isn't a weapon; it's a **corridor/track** running right from the box at rows 26–27 all the way to col 46, and the `8` block sits embedded in it at cols 42–45.\n\nThat reframes the legend at rows 56–61: it reads as a sequence — the `6`-box, then `8`, then `14`, then `9` — and each target there is drawn with the box's interior pattern inside it (`8 0 0 8`, `14 14 14 14`, `9 9 9 9`). My box's interior is currently `6 6` in the middle; the `8` legend shows `0 0`. That suggests the box must physically *travel into* the target block to absorb it, and the legend tracks visit order.\n\nI've only ever tested vertical moves (ACTION1/2 = 6 rows) plus the dead ACTION5. I've never tried horizontal motion, which is exactly what's needed to run the box rightward down the corridor into `8` at cols 42–45. I'll press ACTION4 and watch whether the `6`-box's columns advance from 11–16 toward the right along rows 24–29, and note the per-press column delta so I can plan the trip precisely.",
+  "raw_response": "ACTION5 was completely inert — a single grid, byte-identical to before, score still 0. So there's no \"fire/confirm\" verb, and mere vertical alignment with the `8` block doesn't score either. The beam of alternating `1/2` isn't a weapon; it's a **corridor/track** running right from the box at rows 26–27 all the way to col 46, and the `8` block sits embedded in it at cols 42–45.\n\nThat reframes the legend at rows 56–61: it reads as a sequence — the `6`-box, then `8`, then `14`, then `9` — and each target there is drawn with the box's interior pattern inside it (`8 0 0 8`, `14 14 14 14`, `9 9 9 9`). My box's interior is currently `6 6` in the middle; the `8` legend shows `0 0`. That suggests the box must physically *travel into* the target block to absorb it, and the legend tracks visit order.\n\nI've only ever tested vertical moves (ACTION1/2 = 6 rows) plus the dead ACTION5. I've never tried horizontal motion, which is exactly what's needed to run the box rightward down the corridor into `8` at cols 42–45. I'll press ACTION4 and watch whether the `6`-box's columns advance from 11–16 toward the right along rows 24–29, and note the per-press column delta so I can plan the trip precisely.",
+  "seen_frame_idx": 17,
+  "seen_frame_hash": "a5f3602a5034e88ea1bce8b6870dda20d5b42e40",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 19,
+  "action_id": 3,
+  "actual_action_log": [
+   "[change]:[steps]:[count(184)_(183);level(1)]:The light-gray step bar near the bottom (y=53) shrinks from the right (61→60 px)."
+  ],
+  "predicted_action_log": "ACTION4 did **not** move the box — its `6`-frame is still exactly at rows 24–29, cols 11–16. So the box is rail-locked to that column band and only travels vertically; the beam/corridor idea is wrong, and there's no way to drive into the `8` block.\n\nThe one thing that *did* change is the bottom bar at row 53: the `3` run at the right end grew from cols 61–63 (3 cells) to cols 60–63 (4 cells), eating one `2`. Notably ACTION5 left it untouched, so it isn't a passive timer — it advanced specifically because ACTION4 was a *recognized* input. That makes row 53 a 64-cell gauge filling right-to-left, i.e. either an action/turn budget draining or a progress meter, and ACTION3/ACTION4 are the inputs that drive it rather than moving anything.\n\nIf ACTION4 pushes that gauge one step, the natural test is whether ACTION3 pulls it back one step. If it does, the bar is a cursor/selector I control horizontally — plausibly choosing which of `8`/`9`/`14` is the active target while ACTION1/2 sets the row — and I'd have both axes of control identified. If ACTION3 instead advances it further, the bar is a consumption counter and I should stop spending on horizontal inputs entirely and go back to vertical positioning. Trying ACTION3 now distinguishes these two readings for one tick.",
+  "raw_response": "ACTION4 did **not** move the box — its `6`-frame is still exactly at rows 24–29, cols 11–16. So the box is rail-locked to that column band and only travels vertically; the beam/corridor idea is wrong, and there's no way to drive into the `8` block.\n\nThe one thing that *did* change is the bottom bar at row 53: the `3` run at the right end grew from cols 61–63 (3 cells) to cols 60–63 (4 cells), eating one `2`. Notably ACTION5 left it untouched, so it isn't a passive timer — it advanced specifically because ACTION4 was a *recognized* input. That makes row 53 a 64-cell gauge filling right-to-left, i.e. either an action/turn budget draining or a progress meter, and ACTION3/ACTION4 are the inputs that drive it rather than moving anything.\n\nIf ACTION4 pushes that gauge one step, the natural test is whether ACTION3 pulls it back one step. If it does, the bar is a cursor/selector I control horizontally — plausibly choosing which of `8`/`9`/`14` is the active target while ACTION1/2 sets the row — and I'd have both axes of control identified. If ACTION3 instead advances it further, the bar is a consumption counter and I should stop spending on horizontal inputs entirely and go back to vertical positioning. Trying ACTION3 now distinguishes these two readings for one tick.",
+  "seen_frame_idx": 18,
+  "seen_frame_hash": "8aac4a92fedf0cead34aadd8edd10cfaccbde80d",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 20,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[color_block_3]:[position(41_24)_(35_24);bbox(6_6);level(1)]:The red block moves from (41,24) to (35,24).",
+   "[shrink]:[skewer_magenta_1]:[position(11_24)_(41_24);bbox(-30_6);level(1)]:The magenta skewer, anchored at (11,24) and running right, shrinks from length 36 to 30."
+  ],
+  "predicted_action_log": "ACTION3 was the breakthrough: the `8` block is what I control. It slid from cols 42–45 to 39–42 in Grid 0 and 36–39 in Grid 1 — so one ACTION3 press = two grids of 3 columns each = 6 columns of leftward travel, staying locked to rows 25–28.\n\nCrucially, rows 25–28 are exactly the interior rows of the `6`-box at cols 11–16. So the `8` is riding the alternating `1/2` corridor straight toward the box's mouth, and the legend's `8 0 0 8` interior confirms the docking is the scoring event. ACTION4 did nothing earlier simply because the block was already pinned against the col-46 wall — that also explains why the row-53 gauge ticked without any visible motion.\n\nThe `8` is now at cols 36–39 and needs to reach roughly col 16–17, about 19–20 columns, so ~3 more ACTION3 presses should seat it. The row-53 `3` run is my action meter (now 4 wide, cols 60–63), so I want to spend only those presses and avoid further probing. Pressing ACTION3 again and watching whether the block decelerates or snaps when it nears col 16.",
+  "raw_response": "ACTION3 was the breakthrough: the `8` block is what I control. It slid from cols 42–45 to 39–42 in Grid 0 and 36–39 in Grid 1 — so one ACTION3 press = two grids of 3 columns each = 6 columns of leftward travel, staying locked to rows 25–28.\n\nCrucially, rows 25–28 are exactly the interior rows of the `6`-box at cols 11–16. So the `8` is riding the alternating `1/2` corridor straight toward the box's mouth, and the legend's `8 0 0 8` interior confirms the docking is the scoring event. ACTION4 did nothing earlier simply because the block was already pinned against the col-46 wall — that also explains why the row-53 gauge ticked without any visible motion.\n\nThe `8` is now at cols 36–39 and needs to reach roughly col 16–17, about 19–20 columns, so ~3 more ACTION3 presses should seat it. The row-53 `3` run is my action meter (now 4 wide, cols 60–63), so I want to spend only those presses and avoid further probing. Pressing ACTION3 again and watching whether the block decelerates or snaps when it nears col 16.",
+  "seen_frame_idx": 19,
+  "seen_frame_hash": "48fd37ccf828927ee0afbb1d4ab06bac18db23ae",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 21,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[color_block_3]:[position(35_24)_(29_24);bbox(6_6);level(1)]:The red block moves from (35,24) to (29,24).",
+   "[shrink]:[skewer_magenta_1]:[position(11_24)_(35_24);bbox(-24_6);level(1)]:The magenta skewer, anchored at (11,24) and running right, shrinks from length 30 to 24."
+  ],
+  "predicted_action_log": "The `8` advanced again by exactly 6 columns per press (36–39 → 33–36 → 30–33), confirming a fixed 2-grid, 3-cols-per-grid glide with no deceleration. It stays locked in rows 25–28, riding the `1/2` corridor toward the box mouth.\n\nThe bottom legend gives me the exact docking geometry: there the box occupies cols 20–25 with the `8` seated at cols 27–30, i.e. a single spacer column (26) between the box's right wall and the block. Mapping that onto the live box at cols 11–16, the `8` should come to rest at cols 18–21 with col 17 as the gap. It's now at 30–33, so that's 12 columns — exactly 2 more ACTION3 presses, no fractional overshoot. That's a clean landing, which is reassuring since I can't nudge by less than 6.\n\nAlso worth noting: the row-53 gauge did **not** tick this time — still `3` at cols 60–63. So it isn't a per-action meter after all; it moved exactly once, on that first no-op ACTION4. That suggests it counts *wasted/invalid* inputs rather than turns, which means I'm not on a hard clock but I should still avoid dead presses.\n\nThe legend also lays out `8`, then `14`, then `9` docked in order left-to-right, hinting this is a three-block delivery puzzle and the `8` is just the first. Pressing ACTION3 now to close half the remaining gap.",
+  "raw_response": "The `8` advanced again by exactly 6 columns per press (36–39 → 33–36 → 30–33), confirming a fixed 2-grid, 3-cols-per-grid glide with no deceleration. It stays locked in rows 25–28, riding the `1/2` corridor toward the box mouth.\n\nThe bottom legend gives me the exact docking geometry: there the box occupies cols 20–25 with the `8` seated at cols 27–30, i.e. a single spacer column (26) between the box's right wall and the block. Mapping that onto the live box at cols 11–16, the `8` should come to rest at cols 18–21 with col 17 as the gap. It's now at 30–33, so that's 12 columns — exactly 2 more ACTION3 presses, no fractional overshoot. That's a clean landing, which is reassuring since I can't nudge by less than 6.\n\nAlso worth noting: the row-53 gauge did **not** tick this time — still `3` at cols 60–63. So it isn't a per-action meter after all; it moved exactly once, on that first no-op ACTION4. That suggests it counts *wasted/invalid* inputs rather than turns, which means I'm not on a hard clock but I should still avoid dead presses.\n\nThe legend also lays out `8`, then `14`, then `9` docked in order left-to-right, hinting this is a three-block delivery puzzle and the `8` is just the first. Pressing ACTION3 now to close half the remaining gap.",
+  "seen_frame_idx": 20,
+  "seen_frame_hash": "0204bead555d7af9cc48228a6c2526ecd9144e9f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 22,
+  "action_id": 3,
+  "actual_action_log": [
+   "[change]:[steps]:[count(181)_(180);level(1)]:The light-gray step bar near the bottom (y=53) shrinks from the right (60→59 px).",
+   "[move]:[color_block_3]:[position(29_24)_(23_24);bbox(6_6);level(1)]:The red block moves from (29,24) to (23,24).",
+   "[shrink]:[skewer_magenta_1]:[position(11_24)_(29_24);bbox(-18_6);level(1)]:The magenta skewer, anchored at (11,24) and running right, shrinks from length 24 to 18."
+  ],
+  "predicted_action_log": "The gauge on row 53 did grow this time — it's now `3` across cols 59–63 (5 wide) versus 60–63 (4 wide) last frame. So my \"only counts wasted inputs\" read was wrong; I likely just misread the previous frame. It's a per-action meter creeping leftward from the right edge, which means every press costs me and I should dock in the minimum number of moves.\n\nPosition tracking stays perfectly linear: 30–33 → 27–30 (Grid 0) → 24–27 (Grid 1), exactly 6 columns per press with no deceleration near the box. The legend's docking geometry (box at cols 20–25, `8` seated at 27–30, one spacer column) maps to the live box at cols 11–16 wanting the `8` at cols 18–21 with col 17 as the gap.\n\nFrom 24–27, that's exactly 6 columns — a single ACTION3 should seat it flush, no overshoot. Pressing ACTION3 and expecting either a score tick or the `8` recoloring/merging into the box interior like the `8 0 0 8` pattern in the legend.",
+  "raw_response": "The gauge on row 53 did grow this time — it's now `3` across cols 59–63 (5 wide) versus 60–63 (4 wide) last frame. So my \"only counts wasted inputs\" read was wrong; I likely just misread the previous frame. It's a per-action meter creeping leftward from the right edge, which means every press costs me and I should dock in the minimum number of moves.\n\nPosition tracking stays perfectly linear: 30–33 → 27–30 (Grid 0) → 24–27 (Grid 1), exactly 6 columns per press with no deceleration near the box. The legend's docking geometry (box at cols 20–25, `8` seated at 27–30, one spacer column) maps to the live box at cols 11–16 wanting the `8` at cols 18–21 with col 17 as the gap.\n\nFrom 24–27, that's exactly 6 columns — a single ACTION3 should seat it flush, no overshoot. Pressing ACTION3 and expecting either a score tick or the `8` recoloring/merging into the box interior like the `8 0 0 8` pattern in the legend.",
+  "seen_frame_idx": 21,
+  "seen_frame_hash": "8ce56699e45ee7d86dde319e8641248793e086de",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 23,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[color_block_3]:[position(23_24)_(17_24);bbox(6_6);level(1)]:The red block moves from (23,24) to (17,24).",
+   "[shrink]:[skewer_magenta_1]:[position(11_24)_(23_24);bbox(-12_6);level(1)]:The magenta skewer, anchored at (11,24) and running right, shrinks from length 18 to 12."
+  ],
+  "predicted_action_log": "The `8` has now reached exactly the position I predicted from the legend: cols 18–21 with col 17 as the single spacer beside the box's right wall at col 16. Yet the score is still 0 and no merge/recolor happened, so simple adjacency is evidently not the win condition by itself — the legend row was a color key, not a docking template (note the legend `8` renders hollow as `8,0,0,8`, unlike my solid live block).\n\nCritically, I've run out of room to keep pressing ACTION3. The block's left edge is at col 18 and the box's right wall is col 16, so another 6-column glide would drive it straight through the wall — that's my most likely GAME_OVER, not a dock. The meter on row 53 also widened again to 5 cells (cols 59–63), confirming it's a per-action cost that's steadily eating the right edge.\n\nThe interior of the box (`0` cells at rows 25–28, cols 12–15) is a 4-wide by 4-tall cavity that exactly matches my 4×4 block's footprint, which suggests the block is meant to enter it rather than park outside. Since translation alone won't pass the wall, I'll try ACTION5 here as a confirm/insert action while flush against the mouth, rather than risk a wall collision.",
+  "raw_response": "The `8` has now reached exactly the position I predicted from the legend: cols 18–21 with col 17 as the single spacer beside the box's right wall at col 16. Yet the score is still 0 and no merge/recolor happened, so simple adjacency is evidently not the win condition by itself — the legend row was a color key, not a docking template (note the legend `8` renders hollow as `8,0,0,8`, unlike my solid live block).\n\nCritically, I've run out of room to keep pressing ACTION3. The block's left edge is at col 18 and the box's right wall is col 16, so another 6-column glide would drive it straight through the wall — that's my most likely GAME_OVER, not a dock. The meter on row 53 also widened again to 5 cells (cols 59–63), confirming it's a per-action cost that's steadily eating the right edge.\n\nThe interior of the box (`0` cells at rows 25–28, cols 12–15) is a 4-wide by 4-tall cavity that exactly matches my 4×4 block's footprint, which suggests the block is meant to enter it rather than park outside. Since translation alone won't pass the wall, I'll try ACTION5 here as a confirm/insert action while flush against the mouth, rather than risk a wall collision.",
+  "seen_frame_idx": 22,
+  "seen_frame_hash": "ea1f75a5345aaec22564bd3532d464ca5882c7fe",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 24,
+  "action_id": 3,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was a pure no-op: the frame came back as a single grid, the block still at cols 18–21, score still 0, and — tellingly — the row-53 meter did *not* widen. That confirms the meter only advances on movement presses, so ACTION5 is free but useless, and my \"wasted input\" accounting was wrong again.\n\nRecounting the glide rate: the two-grid frames were showing me an intermediate step, so each press is actually 3 columns, not 6 (30–33 → 27–30 → 24–27 → 21–24 → 18–21). That changes the wall math entirely — I'm not one press from a collision.\n\nThe box interior is the four `0` cells at rows 25–28, cols 12–15, and my block already occupies rows 25–28, so vertical alignment is exact. From cols 18–21 that's 6 columns to seat at 12–15, i.e. two more ACTION3 presses, with col 16/17 reading as `1`/`2` at rows 26–27 rather than solid `6` — that looks like a doorway, not a wall. Pressing ACTION3 to advance to 15–18 and watch whether the leading column passes col 16 cleanly.",
+  "raw_response": "ACTION5 was a pure no-op: the frame came back as a single grid, the block still at cols 18–21, score still 0, and — tellingly — the row-53 meter did *not* widen. That confirms the meter only advances on movement presses, so ACTION5 is free but useless, and my \"wasted input\" accounting was wrong again.\n\nRecounting the glide rate: the two-grid frames were showing me an intermediate step, so each press is actually 3 columns, not 6 (30–33 → 27–30 → 24–27 → 21–24 → 18–21). That changes the wall math entirely — I'm not one press from a collision.\n\nThe box interior is the four `0` cells at rows 25–28, cols 12–15, and my block already occupies rows 25–28, so vertical alignment is exact. From cols 18–21 that's 6 columns to seat at 12–15, i.e. two more ACTION3 presses, with col 16/17 reading as `1`/`2` at rows 26–27 rather than solid `6` — that looks like a doorway, not a wall. Pressing ACTION3 to advance to 15–18 and watch whether the leading column passes col 16 cleanly.",
+  "seen_frame_idx": 23,
+  "seen_frame_hash": "09dc9188fdc859a5cc16377814db7cc77b0812b7",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 25,
+  "action_id": 3,
+  "actual_action_log": [
+   "[bright]:[match_indicator_1]:[state(off);position(27_57);bbox(4_4);level(1)]:The white square on the reference marker at (27,57) is no longer drawn.",
+   "[shrink]:[skewer_magenta_1]:[position(11_24)_(17_24);bbox(-6_6);level(1)]:The magenta skewer, anchored at (11,24) and running right, shrinks from length 12 to 6."
+  ],
+  "predicted_action_log": "The block did **not** move this time — still cols 18–21 — so leftward travel is genuinely blocked now at col 17. But something real did change: the `1,2`/`2,1` marker pair that sat at cols 16–17 (rows 26–27) has been consumed, leaving only col 16 as `1`/`2` and col 17 reverted to plain `4`. Simultaneously the bottom legend's `8` entry flipped from hollow (`8,0,0,8`) to solid (`8,8,8,8`), exactly matching my live block's solid fill.\n\nThat's the first genuine state change all game, and it reframes those `1`/`2` cells: they aren't a doorway, they're consumable step markers, and pressing into the wall spends one to register the block against its slot. The legend going solid reads as \"the 8 slot is now satisfied.\"\n\nNote also the row-53 meter did *not* widen despite this being a movement press — consistent with the press being absorbed as a docking event rather than a translation, which further supports that the 8 has finished its job.\n\nThe legend still shows `9` and `14` as hollow, and both of those blocks are sitting idle on the right side of the arena (rows 31–34 and 37–40, cols 42–45). So the task likely repeats per color. I'll press ACTION3 once more to see whether the remaining col-16 marker is consumed too, or whether control transfers to the next hollow block.",
+  "raw_response": "The block did **not** move this time — still cols 18–21 — so leftward travel is genuinely blocked now at col 17. But something real did change: the `1,2`/`2,1` marker pair that sat at cols 16–17 (rows 26–27) has been consumed, leaving only col 16 as `1`/`2` and col 17 reverted to plain `4`. Simultaneously the bottom legend's `8` entry flipped from hollow (`8,0,0,8`) to solid (`8,8,8,8`), exactly matching my live block's solid fill.\n\nThat's the first genuine state change all game, and it reframes those `1`/`2` cells: they aren't a doorway, they're consumable step markers, and pressing into the wall spends one to register the block against its slot. The legend going solid reads as \"the 8 slot is now satisfied.\"\n\nNote also the row-53 meter did *not* widen despite this being a movement press — consistent with the press being absorbed as a docking event rather than a translation, which further supports that the 8 has finished its job.\n\nThe legend still shows `9` and `14` as hollow, and both of those blocks are sitting idle on the right side of the arena (rows 31–34 and 37–40, cols 42–45). So the task likely repeats per color. I'll press ACTION3 once more to see whether the remaining col-16 marker is consumed too, or whether control transfers to the next hollow block.",
+  "seen_frame_idx": 24,
+  "seen_frame_hash": "6598b3c89c52223d02f29a43fc557c5bdafb66d6",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 26,
+  "action_id": 0,
+  "actual_action_log": [
+   "[change]:[steps]:[count(178)_(177);level(1)]:The light-gray step bar near the bottom (y=53) shrinks from the right (59→58 px)."
+  ],
+  "predicted_action_log": "",
+  "raw_response": "",
+  "seen_frame_idx": 25,
+  "seen_frame_hash": "740fed8a9c665fa7c16be6b03625b06616a35c8e",
+  "level": 1,
+  "is_transition_step": false,
+  "mechanical_miss": true,
+  "judge_skip": true,
+  "drop_class": "empty_output"
+ },
+ {
+  "step": 27,
+  "action_id": 2,
+  "actual_action_log": [],
+  "predicted_action_log": "The ACTION5 was a pure no-op: nothing in the arena or legend changed, and notably the row-53 meter did *not* advance, whereas it grew by exactly one cell on each of my movement presses (3s now span cols 58–63). So that bar tracks movement presses only — I should treat it as a budget and stop spending presses on dead ends like pushing further left.\n\nKey realization: the 8 is already complete. Comparing back, my first ACTION3 consumed the col-17 marker column and flipped the legend's 8 from hollow (`8,0,0,8`) to solid — the 8 block never actually translated, it just docked. My second ACTION3 accomplished nothing but burn a meter tick, confirming leftward pressing is now exhausted.\n\nThe real structure: the 6-box (rows 24–29, cols 11–16) is the cursor, and its center rows 26–27 carry the `1`/`2` connector marks that must line up with a target block's rows. It was aligned with the 8 (rows 25–28), which is why the 8 docked. The remaining hollow targets are the 9 (rows 31–34) and 14 (rows 37–40), which need the box centered at rows 32–33 and 38–39 respectively — i.e. 6 and 12 rows down.\n\nThe `2,2`/`3,3` pairs running down cols 13–14 look like a vertical track with encoded step sizes. I'll press ACTION2 to shift the cursor downward toward the 9's row band.",
+  "raw_response": "The ACTION5 was a pure no-op: nothing in the arena or legend changed, and notably the row-53 meter did *not* advance, whereas it grew by exactly one cell on each of my movement presses (3s now span cols 58–63). So that bar tracks movement presses only — I should treat it as a budget and stop spending presses on dead ends like pushing further left.\n\nKey realization: the 8 is already complete. Comparing back, my first ACTION3 consumed the col-17 marker column and flipped the legend's 8 from hollow (`8,0,0,8`) to solid — the 8 block never actually translated, it just docked. My second ACTION3 accomplished nothing but burn a meter tick, confirming leftward pressing is now exhausted.\n\nThe real structure: the 6-box (rows 24–29, cols 11–16) is the cursor, and its center rows 26–27 carry the `1`/`2` connector marks that must line up with a target block's rows. It was aligned with the 8 (rows 25–28), which is why the 8 docked. The remaining hollow targets are the 9 (rows 31–34) and 14 (rows 37–40), which need the box centered at rows 32–33 and 38–39 respectively — i.e. 6 and 12 rows down.\n\nThe `2,2`/`3,3` pairs running down cols 13–14 look like a vertical track with encoded step sizes. I'll press ACTION2 to shift the cursor downward toward the 9's row band.",
+  "seen_frame_idx": 26,
+  "seen_frame_hash": "740fed8a9c665fa7c16be6b03625b06616a35c8e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 28,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_24)_(11_30);bbox(6_6);level(1)]:The magenta skewer moves from (11,24) to (11,30)."
+  ],
+  "predicted_action_log": "The ACTION2 worked exactly as predicted: the two grids show the 6-box translating down 6 rows, from rows 24–29 to rows 30–35, so its `1`/`2` connector marks at col 16 now sit at rows 32–33 — dead center on the 9 block's row band (rows 31–34). Vertical alignment with the 9 is achieved, so no more up/down presses are needed for this target.\n\nNote the 8 block did not move during this transit; it stayed parked at rows 25–28, cols 18–21, flush against the col-17 wall. That confirms the 8 is locked in as completed and that docking position means \"column 18–21, hugging the left edge of the arena.\"\n\nThe 9 is still sitting far out at cols 42–45, i.e. 24 columns right of where the 8 came to rest. Since the box's connectors point rightward into the arena and the 8 ended up adjacent to the wall, the remaining work on the 9 is purely horizontal — it needs to travel left into the col 18–21 slot.\n\nAlso worth noting: the row-53 meter (2s to col 57, 3s at cols 58–63) is unchanged across both this frame and the previous one, so it is not a per-press counter as I earlier guessed — I shouldn't let a false budget worry rush me.\n\nNext I'll press ACTION3 to draw the now-aligned 9 leftward toward the dock.",
+  "raw_response": "The ACTION2 worked exactly as predicted: the two grids show the 6-box translating down 6 rows, from rows 24–29 to rows 30–35, so its `1`/`2` connector marks at col 16 now sit at rows 32–33 — dead center on the 9 block's row band (rows 31–34). Vertical alignment with the 9 is achieved, so no more up/down presses are needed for this target.\n\nNote the 8 block did not move during this transit; it stayed parked at rows 25–28, cols 18–21, flush against the col-17 wall. That confirms the 8 is locked in as completed and that docking position means \"column 18–21, hugging the left edge of the arena.\"\n\nThe 9 is still sitting far out at cols 42–45, i.e. 24 columns right of where the 8 came to rest. Since the box's connectors point rightward into the arena and the 8 ended up adjacent to the wall, the remaining work on the 9 is purely horizontal — it needs to travel left into the col 18–21 slot.\n\nAlso worth noting: the row-53 meter (2s to col 57, 3s at cols 58–63) is unchanged across both this frame and the previous one, so it is not a per-press counter as I earlier guessed — I shouldn't let a false budget worry rush me.\n\nNext I'll press ACTION3 to draw the now-aligned 9 leftward toward the dock.",
+  "seen_frame_idx": 27,
+  "seen_frame_hash": "57f9f93f1a8485da5b3b0316e0ecec4949947f5e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 29,
+  "action_id": 5,
+  "actual_action_log": [],
+  "predicted_action_log": "This ACTION3 was a complete no-op — the 9 is still parked at rows 31–34, cols 42–45, and the box is unchanged at rows 30–35, cols 11–16. That kills my \"left drags the aligned block toward the dock\" theory, and it also retroactively disproves my earlier claim that ACTION3 docked the 8: the 8 has been sitting at rows 25–28, cols 18–21 the whole time and never moved. Left/right presses appear to do nothing at all here; only ACTION2/ACTION1 have ever changed the board (moving the box along the col 13–14 track).\n\nThe important structural read is the legend at rows 56–61. There the box sits at cols 20–25 with its `1`/`2` markers at col 25, rows 58–59 — precisely the middle two rows of the adjacent 8 block (rows 57–60). Then each block carries its own `1`/`2` pair on its right edge, chaining box→8→14→9. So the markers are connectors, and correct alignment means the box's marker rows must equal the middle two rows of the target block.\n\nBy that rule I am now perfectly aligned: my markers are at rows 32–33, the exact middle of the 9's rows 31–34. This is the same relative geometry as the legend. Since translation presses do nothing, the remaining verb must be the confirm/link action, and ACTION5 previously did nothing only because I fired it while mis-aligned (markers at rows 26–27 vs the 8's middle rows 26–27... which was also aligned, so I should watch for that contradiction).\n\nI'll press ACTION5 now to attempt the link while aligned with the 9.",
+  "raw_response": "This ACTION3 was a complete no-op — the 9 is still parked at rows 31–34, cols 42–45, and the box is unchanged at rows 30–35, cols 11–16. That kills my \"left drags the aligned block toward the dock\" theory, and it also retroactively disproves my earlier claim that ACTION3 docked the 8: the 8 has been sitting at rows 25–28, cols 18–21 the whole time and never moved. Left/right presses appear to do nothing at all here; only ACTION2/ACTION1 have ever changed the board (moving the box along the col 13–14 track).\n\nThe important structural read is the legend at rows 56–61. There the box sits at cols 20–25 with its `1`/`2` markers at col 25, rows 58–59 — precisely the middle two rows of the adjacent 8 block (rows 57–60). Then each block carries its own `1`/`2` pair on its right edge, chaining box→8→14→9. So the markers are connectors, and correct alignment means the box's marker rows must equal the middle two rows of the target block.\n\nBy that rule I am now perfectly aligned: my markers are at rows 32–33, the exact middle of the 9's rows 31–34. This is the same relative geometry as the legend. Since translation presses do nothing, the remaining verb must be the confirm/link action, and ACTION5 previously did nothing only because I fired it while mis-aligned (markers at rows 26–27 vs the 8's middle rows 26–27... which was also aligned, so I should watch for that contradiction).\n\nI'll press ACTION5 now to attempt the link while aligned with the 9.",
+  "seen_frame_idx": 28,
+  "seen_frame_hash": "8c1c01648cf9367b00a80a01cf8effc3a4ecda80",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 30,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was another no-op — nothing changed anywhere, and score is still 0. Combined with the dead ACTION3, the confirmed verb set is shrinking: so far only ACTION1/ACTION2 have ever altered the board, sliding the box up/down its col 11–16 lane. My \"align then press Enter\" theory is now dead too.\n\nThe one direction I have never tested is ACTION4 (right). That is the obvious candidate: the box sits at cols 11–16 with the arena wall at col 17, and its `1`/`2` connectors are on its **right** edge at col 16. Everything about the geometry points rightward into the arena, so right is plausibly the \"advance/launch\" move, with up/down being the aiming step.\n\nThe alignment I set up still holds: connectors at rows 32–33, dead center on the 9's row band (rows 31–34), matching the legend's box→block pairing where the box's col-25 markers sit on the target's middle two rows. So if right does advance, I'm advancing on a correctly-aimed target rather than wasting the press.\n\nAlso worth remembering: the 8 at rows 25–28 cols 18–21 has never moved despite my earlier claim it docked, so nothing has actually been completed yet — this is still the first successful interaction I'm hunting for.\n\nI'll press ACTION4 to test rightward advance while aimed at the 9.",
+  "raw_response": "ACTION5 was another no-op — nothing changed anywhere, and score is still 0. Combined with the dead ACTION3, the confirmed verb set is shrinking: so far only ACTION1/ACTION2 have ever altered the board, sliding the box up/down its col 11–16 lane. My \"align then press Enter\" theory is now dead too.\n\nThe one direction I have never tested is ACTION4 (right). That is the obvious candidate: the box sits at cols 11–16 with the arena wall at col 17, and its `1`/`2` connectors are on its **right** edge at col 16. Everything about the geometry points rightward into the arena, so right is plausibly the \"advance/launch\" move, with up/down being the aiming step.\n\nThe alignment I set up still holds: connectors at rows 32–33, dead center on the 9's row band (rows 31–34), matching the legend's box→block pairing where the box's col-25 markers sit on the target's middle two rows. So if right does advance, I'm advancing on a correctly-aimed target rather than wasting the press.\n\nAlso worth remembering: the 8 at rows 25–28 cols 18–21 has never moved despite my earlier claim it docked, so nothing has actually been completed yet — this is still the first successful interaction I'm hunting for.\n\nI'll press ACTION4 to test rightward advance while aimed at the 9.",
+  "seen_frame_idx": 29,
+  "seen_frame_hash": "8c1c01648cf9367b00a80a01cf8effc3a4ecda80",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 31,
+  "action_id": 4,
+  "actual_action_log": [
+   "[change]:[steps]:[count(175)_(174);level(1)]:The light-gray step bar near the bottom (y=53) shrinks from the right (58→57 px).",
+   "[extend]:[skewer_magenta_1]:[position(11_30)_(23_30);bbox(-12_6);level(1)]:The magenta skewer, anchored at (11,30) and running right, extends from length 6 to 12."
+  ],
+  "predicted_action_log": "Big breakthrough — ACTION4 is the real verb. It launched a bridge/beam from the box's `1`/`2` connectors at rows 32–33, and it grew across the two sub-grids from cols 17–19 to cols 17–22, laying down a repeating `2,1,1` / `1,1,2` weave heading straight for the 9 block at cols 42–45. My alignment work paid off: the beam is running exactly along rows 32–33, dead center on the 9's row band (31–34), so it's on target.\n\nTwo things to track. First, the beam seems to keep extending within a single action (3 cols → 6 cols across grids), so it may auto-advance or may need repeated presses; it still has to cross to col 41 to make contact. Second, the bottom bar at row 53 shifted — the `3` run used to start at col 58 and now starts at col 57, so the 2-region shrank by one. That looks like a fuel/timer meter ticking down with each press, which means I shouldn't waste actions on more blind probing.\n\nAlso worth noting: left (ACTION3) and Enter (ACTION5) are confirmed dead, and up/down only aim. So the loop is aim with ACTION1/ACTION2, then fire with ACTION4.\n\nI'll press ACTION4 again to push the beam the rest of the way into the 9.",
+  "raw_response": "Big breakthrough — ACTION4 is the real verb. It launched a bridge/beam from the box's `1`/`2` connectors at rows 32–33, and it grew across the two sub-grids from cols 17–19 to cols 17–22, laying down a repeating `2,1,1` / `1,1,2` weave heading straight for the 9 block at cols 42–45. My alignment work paid off: the beam is running exactly along rows 32–33, dead center on the 9's row band (31–34), so it's on target.\n\nTwo things to track. First, the beam seems to keep extending within a single action (3 cols → 6 cols across grids), so it may auto-advance or may need repeated presses; it still has to cross to col 41 to make contact. Second, the bottom bar at row 53 shifted — the `3` run used to start at col 58 and now starts at col 57, so the 2-region shrank by one. That looks like a fuel/timer meter ticking down with each press, which means I shouldn't waste actions on more blind probing.\n\nAlso worth noting: left (ACTION3) and Enter (ACTION5) are confirmed dead, and up/down only aim. So the loop is aim with ACTION1/ACTION2, then fire with ACTION4.\n\nI'll press ACTION4 again to push the beam the rest of the way into the 9.",
+  "seen_frame_idx": 30,
+  "seen_frame_hash": "7ba21cdf71202baf123d2bca16ac4b56e3a722b6",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 32,
+  "action_id": 4,
+  "actual_action_log": [
+   "[extend]:[skewer_magenta_1]:[position(11_30)_(29_30);bbox(-18_6);level(1)]:The magenta skewer, anchored at (11,30) and running right, extends from length 12 to 18."
+  ],
+  "predicted_action_log": "The beam is advancing steadily and predictably: it grows 3 columns per grid step, ~6 columns per action. Last frame it ended at col 22; now grid 0 shows it to col 25 and grid 1 to col 28, still perfectly held on rows 32–33 with the same `2,1,1`/`1,1,2` weave. The 9 block's left edge is col 42, so I need contact around col 41 — roughly two more ACTION4 presses (28→34→40, then one more to bridge).\n\nCorrection to my earlier read: the bottom bar did **not** tick this time — the `3` run still starts at col 57, same as last frame. So the earlier col 58→57 shift was probably the beam launching rather than a per-press fuel drain. That's a relief; it means I'm not on a hard press budget and shouldn't rush a misaligned shot.\n\nNo hazards have appeared and nothing else on the board is moving, so the only risk is the beam terminating early or the row alignment being off by one when it reaches the target. The legend at rows 57–60 confirms the pairing I want: the box's `1`/`2` edge markers meet the block's `1`/`2` markers on its middle two rows, which is exactly rows 32–33 for the 9.\n\nContinuing with ACTION4 to push the beam toward contact.",
+  "raw_response": "The beam is advancing steadily and predictably: it grows 3 columns per grid step, ~6 columns per action. Last frame it ended at col 22; now grid 0 shows it to col 25 and grid 1 to col 28, still perfectly held on rows 32–33 with the same `2,1,1`/`1,1,2` weave. The 9 block's left edge is col 42, so I need contact around col 41 — roughly two more ACTION4 presses (28→34→40, then one more to bridge).\n\nCorrection to my earlier read: the bottom bar did **not** tick this time — the `3` run still starts at col 57, same as last frame. So the earlier col 58→57 shift was probably the beam launching rather than a per-press fuel drain. That's a relief; it means I'm not on a hard press budget and shouldn't rush a misaligned shot.\n\nNo hazards have appeared and nothing else on the board is moving, so the only risk is the beam terminating early or the row alignment being off by one when it reaches the target. The legend at rows 57–60 confirms the pairing I want: the box's `1`/`2` edge markers meet the block's `1`/`2` markers on its middle two rows, which is exactly rows 32–33 for the 9.\n\nContinuing with ACTION4 to push the beam toward contact.",
+  "seen_frame_idx": 31,
+  "seen_frame_hash": "52d300551b098839aa7934ee850d000022b7bc5f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 33,
+  "action_id": 4,
+  "actual_action_log": [
+   "[extend]:[skewer_magenta_1]:[position(11_30)_(35_30);bbox(-24_6);level(1)]:The magenta skewer, anchored at (11,30) and running right, extends from length 18 to 24."
+  ],
+  "predicted_action_log": "The beam tip is now at col 34 in grid 1 (both rows 32 and 33), so it needs 7 more columns to reach col 41 and butt against the 9 block's left edge at col 42. At ~6 columns per action, one more press should land the tip right at or adjacent to the target — possibly making contact this turn.\n\nI checked the connector parity and it works out exactly. The weave repeats every 3 columns with '2' on the upper row at cols 17, 20, 23, ... i.e. every column ≡ 17 (mod 3). Since 41 = 17 + 24, col 41 will carry '2' on row 32 and '1' on row 33. The legend at rows 58–59 shows the socket immediately left of each block is '2' over '1' (e.g. col 38 before the 9 at cols 39–42). So my beam will arrive with precisely the mating pattern — no off-by-one in either row or phase.\n\nBottom bar is still unchanged with `3` starting at col 57, confirming no per-action drain. Nothing hazardous has spawned. Pressing ACTION4 again to complete the connection.",
+  "raw_response": "The beam tip is now at col 34 in grid 1 (both rows 32 and 33), so it needs 7 more columns to reach col 41 and butt against the 9 block's left edge at col 42. At ~6 columns per action, one more press should land the tip right at or adjacent to the target — possibly making contact this turn.\n\nI checked the connector parity and it works out exactly. The weave repeats every 3 columns with '2' on the upper row at cols 17, 20, 23, ... i.e. every column ≡ 17 (mod 3). Since 41 = 17 + 24, col 41 will carry '2' on row 32 and '1' on row 33. The legend at rows 58–59 shows the socket immediately left of each block is '2' over '1' (e.g. col 38 before the 9 at cols 39–42). So my beam will arrive with precisely the mating pattern — no off-by-one in either row or phase.\n\nBottom bar is still unchanged with `3` starting at col 57, confirming no per-action drain. Nothing hazardous has spawned. Pressing ACTION4 again to complete the connection.",
+  "seen_frame_idx": 32,
+  "seen_frame_hash": "a6612de4927e70f9efb0bb109378f930a0e9aa2e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 34,
+  "action_id": 4,
+  "actual_action_log": [
+   "[change]:[steps]:[count(172)_(171);level(1)]:The light-gray step bar near the bottom (y=53) shrinks from the right (57→56 px).",
+   "[extend]:[skewer_magenta_1]:[position(11_30)_(41_30);bbox(-30_6);level(1)]:The magenta skewer, anchored at (11,30) and running right, extends from length 24 to 30."
+  ],
+  "predicted_action_log": "The beam tip is now at col 40 on both rows (row 32: ...38='2', 39='1', 40='1'; row 33 mirrored), leaving exactly one empty column at col 41 before the 9 block's left edge at col 42. My parity calculation holds: col 41 ≡ 17 (mod 3), so it will render '2' on row 32 and '1' on row 33 — precisely the socket pattern the legend shows immediately left of a block (col 38 in the rows 58–59 reference). One more press should seat the connector and complete the link.\n\nImportant correction: the bottom bar **did** tick this time — the `3` run now starts at col 56, down from 57. So there *is* a consumable resource that decrements, just not on every single press. That reinforces finishing this connection now rather than spending extra presses exploring.\n\nThe 8 block at rows 25–28 (cols 18–21) and the 14 block at rows 37–40 sit off the beam's row, so they're not candidates for this shot; the 9 at rows 31–34 is the only block straddling rows 32–33. Pressing ACTION4 to close the final column.",
+  "raw_response": "The beam tip is now at col 40 on both rows (row 32: ...38='2', 39='1', 40='1'; row 33 mirrored), leaving exactly one empty column at col 41 before the 9 block's left edge at col 42. My parity calculation holds: col 41 ≡ 17 (mod 3), so it will render '2' on row 32 and '1' on row 33 — precisely the socket pattern the legend shows immediately left of a block (col 38 in the rows 58–59 reference). One more press should seat the connector and complete the link.\n\nImportant correction: the bottom bar **did** tick this time — the `3` run now starts at col 56, down from 57. So there *is* a consumable resource that decrements, just not on every single press. That reinforces finishing this connection now rather than spending extra presses exploring.\n\nThe 8 block at rows 25–28 (cols 18–21) and the 14 block at rows 37–40 sit off the beam's row, so they're not candidates for this shot; the 9 at rows 31–34 is the only block straddling rows 32–33. Pressing ACTION4 to close the final column.",
+  "seen_frame_idx": 33,
+  "seen_frame_hash": "29078ff30da99bda07d3baace747b22c7aa4cf59",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 35,
+  "action_id": 1,
+  "actual_action_log": [
+   "[change]:[color_block_2]:[shape(normal)_(extended);position(41_30);bbox(6_6);level(1)]:The blue block at (41,30) appears to stretch as the skewer pushes through.",
+   "[change]:[color_block_2]:[shape(extended)_(normal);position(41_30);bbox(6_6);level(1)]:The blue block at (41,30) returns to its normal shape.",
+   "[extend]:[skewer_magenta_1]:[position(11_30)_(47_30);bbox(-36_6);level(1)]:The magenta skewer, anchored at (11,30) and running right, extends from length 30 to 36."
+  ],
+  "predicted_action_log": "The connection succeeded: the 9 block grew vertically (now rows 30–35, cols 42–45) and the beam pierced it, emerging at col 46 on rows 32/33 in Grid 2. Importantly, the bottom bar's `3` run **grew** from starting at col 57 to col 56 — so I had it backwards earlier; the `3` segment is a progress/charge meter that extends, not a resource draining away.\n\nScore is still 0, which suggests a single connection isn't enough — the legend at rows 57–63 lays out the source box followed by 8, then 14, then 9 in left-to-right order, implying all three blocks must be linked (possibly in that order) before points register. The 8 block sits at rows 25–28 (cols 18–21) and the 14 block at rows 37–40 (cols 42–45), both off my current row-32/33 firing line.\n\nThe tall column of alternating `2`/`3` pairs at cols 13–14, spanning rows 14–40 and interrupted exactly where the emitter box sits (rows 30–36), looks like a vertical rail the emitter slides along — the pairs are likely step stops. I'll press ACTION1 to test moving the emitter up toward the 8 block's rows.",
+  "raw_response": "The connection succeeded: the 9 block grew vertically (now rows 30–35, cols 42–45) and the beam pierced it, emerging at col 46 on rows 32/33 in Grid 2. Importantly, the bottom bar's `3` run **grew** from starting at col 57 to col 56 — so I had it backwards earlier; the `3` segment is a progress/charge meter that extends, not a resource draining away.\n\nScore is still 0, which suggests a single connection isn't enough — the legend at rows 57–63 lays out the source box followed by 8, then 14, then 9 in left-to-right order, implying all three blocks must be linked (possibly in that order) before points register. The 8 block sits at rows 25–28 (cols 18–21) and the 14 block at rows 37–40 (cols 42–45), both off my current row-32/33 firing line.\n\nThe tall column of alternating `2`/`3` pairs at cols 13–14, spanning rows 14–40 and interrupted exactly where the emitter box sits (rows 30–36), looks like a vertical rail the emitter slides along — the pairs are likely step stops. I'll press ACTION1 to test moving the emitter up toward the 8 block's rows.",
+  "seen_frame_idx": 34,
+  "seen_frame_hash": "1ee17bb9ed253390584f4ead9f8c19060a123230",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 36,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_30)_(11_24);bbox(36_6);level(1)]:The magenta skewer moves from (11,30) to (11,24).",
+   "[move]:[color_block_2]:[position(41_30)_(41_24);bbox(6_6);level(1)]:The blue block moves from (41,30) to (41,24).",
+   "[move]:[color_block_3]:[position(17_24)_(17_18);bbox(6_6);level(1)]:The red block moves from (17,24) to (17,18)."
+  ],
+  "predicted_action_log": "The move worked, and revealed something important: the linked 9 block traveled **with** the emitter. The emitter box climbed from rows 30–36 to rows 24–30 (beam now on rows 26/27), and the 9 block rose in lockstep from rows 30–35 to rows 25–29, still pierced at cols 42–45. Meanwhile the unlinked 14 block stayed put at rows 37–40 — confirming that connected blocks become attached cargo while unconnected ones are fixed scenery.\n\nThe 8 block also shifted up (rows 25–28 → 19–22), so the whole left column of the field scrolls, but the key point is the beam and its captured 9 move as one unit. The beam on rows 26/27 is now only about 4–5 rows below the 8 block's span at rows 19–22, and the 8 sits at cols 18–21 — well inside the beam's current reach.\n\nEach ACTION1 appears to advance roughly 5–6 rows, matching the 2/3 pair spacing on the cols 13–14 rail, so one more press should land the beam squarely on the 8 block's rows. Pressing ACTION1 to line up with the 8.",
+  "raw_response": "The move worked, and revealed something important: the linked 9 block traveled **with** the emitter. The emitter box climbed from rows 30–36 to rows 24–30 (beam now on rows 26/27), and the 9 block rose in lockstep from rows 30–35 to rows 25–29, still pierced at cols 42–45. Meanwhile the unlinked 14 block stayed put at rows 37–40 — confirming that connected blocks become attached cargo while unconnected ones are fixed scenery.\n\nThe 8 block also shifted up (rows 25–28 → 19–22), so the whole left column of the field scrolls, but the key point is the beam and its captured 9 move as one unit. The beam on rows 26/27 is now only about 4–5 rows below the 8 block's span at rows 19–22, and the 8 sits at cols 18–21 — well inside the beam's current reach.\n\nEach ACTION1 appears to advance roughly 5–6 rows, matching the 2/3 pair spacing on the cols 13–14 rail, so one more press should land the beam squarely on the 8 block's rows. Pressing ACTION1 to line up with the 8.",
+  "seen_frame_idx": 35,
+  "seen_frame_hash": "0d3055add147c5db75244f1fff446b4a40d9237e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 37,
+  "action_id": 2,
+  "actual_action_log": [
+   "[change]:[steps]:[count(169)_(168);level(1)]:The light-gray step bar near the bottom (y=53) shrinks from the right (56→55 px).",
+   "[move]:[skewer_magenta_1]:[position(11_24)_(11_18);bbox(36_6);level(1)]:The magenta skewer moves from (11,24) to (11,18).",
+   "[move]:[color_block_2]:[position(41_24)_(41_18);bbox(6_6);level(1)]:The blue block moves from (41,24) to (41,18).",
+   "[move]:[color_block_3]:[position(17_18)_(17_12);bbox(6_6);level(1)]:The red block moves from (17,18) to (17,12)."
+  ],
+  "predicted_action_log": "Key discovery: the 8 block is **also** attached to the emitter — it has kept a constant 7-row offset above the beam through both ACTION1 presses (25–28 vs beam 32/33 at start, now 13–16 vs beam 20/21). So I can never bring the 8 into the beam by moving vertically; it travels with me, permanently out of alignment. The 9 block likewise rides along, pierced at cols 42–45.\n\nThe 14 block at rows 37–40 (cols 42–45), by contrast, has **not** moved at all — it stayed put through all three of my actions. That makes it the only genuinely fixed target left, and the one thing worth steering toward. The bottom-bar `3` meter keeps extending leftward with every action (col 57 → 56 → 55), so each move costs something and I shouldn't waste presses climbing further away.\n\nThe beam is currently at rows 20/21, roughly 17 rows above the 14 block, and each ACTION1 shifted me about 6 rows — so about three ACTION2 presses should bring the beam down onto rows 37–40 to pierce the 14. Reversing direction now with ACTION2.",
+  "raw_response": "Key discovery: the 8 block is **also** attached to the emitter — it has kept a constant 7-row offset above the beam through both ACTION1 presses (25–28 vs beam 32/33 at start, now 13–16 vs beam 20/21). So I can never bring the 8 into the beam by moving vertically; it travels with me, permanently out of alignment. The 9 block likewise rides along, pierced at cols 42–45.\n\nThe 14 block at rows 37–40 (cols 42–45), by contrast, has **not** moved at all — it stayed put through all three of my actions. That makes it the only genuinely fixed target left, and the one thing worth steering toward. The bottom-bar `3` meter keeps extending leftward with every action (col 57 → 56 → 55), so each move costs something and I shouldn't waste presses climbing further away.\n\nThe beam is currently at rows 20/21, roughly 17 rows above the 14 block, and each ACTION1 shifted me about 6 rows — so about three ACTION2 presses should bring the beam down onto rows 37–40 to pierce the 14. Reversing direction now with ACTION2.",
+  "seen_frame_idx": 36,
+  "seen_frame_hash": "21a0bf1edb5b285741dea597179f160ecf696460",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 38,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_18)_(11_24);bbox(36_6);level(1)]:The magenta skewer moves from (11,18) to (11,24).",
+   "[move]:[color_block_2]:[position(41_18)_(41_24);bbox(6_6);level(1)]:The blue block moves from (41,18) to (41,24)."
+  ],
+  "predicted_action_log": "The ACTION2 press moved the emitter **down** only 3 rows (beam 20/21 → 23/24), less than the ~6 rows each ACTION1 gave, and critically the 8 block did **not** follow this time — it stayed at rows 13–16 while I descended, so it was never truly attached; only the 9 block at cols 42–45 rides with me (now rows 22–25). The 14 block remains rock-solid at rows 37–40.\n\nAlso notable: the bottom-bar `3` segment stopped at col 55 this turn instead of shifting again, so it may track vertical position rather than count actions — meaning downward moves might be \"free\" or at least reversible, easing my worry about wasted presses.\n\nThe beam at rows 23/24 still needs to drop about 14 rows to reach the 14 block's span at 37–40. At roughly 3 rows per downward press that's several more ACTION2s, so I'll keep pressing down and watch whether the step size grows.",
+  "raw_response": "The ACTION2 press moved the emitter **down** only 3 rows (beam 20/21 → 23/24), less than the ~6 rows each ACTION1 gave, and critically the 8 block did **not** follow this time — it stayed at rows 13–16 while I descended, so it was never truly attached; only the 9 block at cols 42–45 rides with me (now rows 22–25). The 14 block remains rock-solid at rows 37–40.\n\nAlso notable: the bottom-bar `3` segment stopped at col 55 this turn instead of shifting again, so it may track vertical position rather than count actions — meaning downward moves might be \"free\" or at least reversible, easing my worry about wasted presses.\n\nThe beam at rows 23/24 still needs to drop about 14 rows to reach the 14 block's span at 37–40. At roughly 3 rows per downward press that's several more ACTION2s, so I'll keep pressing down and watch whether the step size grows.",
+  "seen_frame_idx": 37,
+  "seen_frame_hash": "f8960936931a6333f9a70c60e947a46e049674a3",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 39,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_24)_(11_30);bbox(36_6);level(1)]:The magenta skewer moves from (11,24) to (11,30).",
+   "[move]:[color_block_2]:[position(41_24)_(41_30);bbox(6_6);level(1)]:The blue block moves from (41,24) to (41,30)."
+  ],
+  "predicted_action_log": "Correcting my earlier read: each ACTION2 press advances the beam ~6 rows per frame (23/24 → 29/30 → 32/33 across the two grids), not 3. The 8 block at rows 13–16 and the 14 block at rows 37–40 are both **stationary**; only the 9 block travels with the emitter (rows 28–31, then 31–34), staying centered on the beam — so the 9 appears to be the currently-carried/selected piece rather than a target.\n\nCritically, the beam is now at rows 32/33 and the 14 block spans 37–40, needing the beam at 38/39 to be centered the same way the 9 is. That's exactly one more 6-row step, so a single ACTION2 should land the alignment — overshooting past row 40 would waste presses and force a climb back.\n\nThe bottom-panel legend showing 8, 14, and 9 blocks each pierced by the 1/2 stripe pair looks like a checklist of pieces to align, which supports lining up on 14 next and then trying ACTION5 to lock it in.",
+  "raw_response": "Correcting my earlier read: each ACTION2 press advances the beam ~6 rows per frame (23/24 → 29/30 → 32/33 across the two grids), not 3. The 8 block at rows 13–16 and the 14 block at rows 37–40 are both **stationary**; only the 9 block travels with the emitter (rows 28–31, then 31–34), staying centered on the beam — so the 9 appears to be the currently-carried/selected piece rather than a target.\n\nCritically, the beam is now at rows 32/33 and the 14 block spans 37–40, needing the beam at 38/39 to be centered the same way the 9 is. That's exactly one more 6-row step, so a single ACTION2 should land the alignment — overshooting past row 40 would waste presses and force a climb back.\n\nThe bottom-panel legend showing 8, 14, and 9 blocks each pierced by the 1/2 stripe pair looks like a checklist of pieces to align, which supports lining up on 14 next and then trying ACTION5 to lock it in.",
+  "seen_frame_idx": 38,
+  "seen_frame_hash": "5816b55d94ae52d802579cfa2144ff9de711c03f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 40,
+  "action_id": 5,
+  "actual_action_log": [
+   "[change]:[steps]:[count(166)_(165);level(1)]:The light-gray step bar near the bottom (y=53) shrinks from the right (55→54 px)."
+  ],
+  "predicted_action_log": "This press produced **no movement**: the emitter box is still at rows 30–36 with the beam on rows 32/33, identical to the last grid. Meanwhile the bottom-bar `3` region grew leftward by one cell (now starting at col 54 instead of 55), which strongly suggests that stripe is a *cost/penalty meter* that ticks on every action — so wasted presses are actively harmful, not free as I guessed earlier.\n\nDownward travel appears blocked at this row, likely because the carried 9 block (rows 31–34) can't pass the stationary 14 block at rows 37–40. Continuing to spam ACTION2 will just burn meter with no progress.\n\nThe sensible pivot is to release/commit the carried 9 with ACTION5 — the 9 is already spanning the beam rows exactly like the legend pieces at the bottom, so it may already satisfy its alignment condition and free the emitter to move on to the 14.",
+  "raw_response": "This press produced **no movement**: the emitter box is still at rows 30–36 with the beam on rows 32/33, identical to the last grid. Meanwhile the bottom-bar `3` region grew leftward by one cell (now starting at col 54 instead of 55), which strongly suggests that stripe is a *cost/penalty meter* that ticks on every action — so wasted presses are actively harmful, not free as I guessed earlier.\n\nDownward travel appears blocked at this row, likely because the carried 9 block (rows 31–34) can't pass the stationary 14 block at rows 37–40. Continuing to spam ACTION2 will just burn meter with no progress.\n\nThe sensible pivot is to release/commit the carried 9 with ACTION5 — the 9 is already spanning the beam rows exactly like the legend pieces at the bottom, so it may already satisfy its alignment condition and free the emitter to move on to the 14.",
+  "seen_frame_idx": 39,
+  "seen_frame_hash": "6a44ed8d990ced80cd559a0b9cf476c686982e6c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 41,
+  "action_id": 1,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was a genuine no-op — grid byte-identical and, notably, the bottom `3` bar did **not** grow this time (still starts at col 54), so that bar likely tracks failed/blocked *movement* attempts rather than every action. Two dead presses in a row means down is hard-blocked and there's nothing here to confirm.\n\nRe-reading the layout: the emitter box (6/0) spans rows 30–36 and its beam is pinned at rows 32/33, with the 9 block at cols 42–45 already straddling it. The bottom legend shows the box plus **all three** of 8, 14, and 9 pierced by the beam — so that's a completion checklist, and only the 9 is currently satisfied. The 8 sits far up at rows 13–16 and the 14 just below at rows 37–40.\n\nSince down is blocked, the remaining direction with a real target is up toward the 8. The vertical 2/3 stripe ladder at cols 13–14 probably encodes where the emitter may stop, so I'll try ACTION1 and watch whether the box actually shifts and whether the penalty bar grows.",
+  "raw_response": "ACTION5 was a genuine no-op — grid byte-identical and, notably, the bottom `3` bar did **not** grow this time (still starts at col 54), so that bar likely tracks failed/blocked *movement* attempts rather than every action. Two dead presses in a row means down is hard-blocked and there's nothing here to confirm.\n\nRe-reading the layout: the emitter box (6/0) spans rows 30–36 and its beam is pinned at rows 32/33, with the 9 block at cols 42–45 already straddling it. The bottom legend shows the box plus **all three** of 8, 14, and 9 pierced by the beam — so that's a completion checklist, and only the 9 is currently satisfied. The 8 sits far up at rows 13–16 and the 14 just below at rows 37–40.\n\nSince down is blocked, the remaining direction with a real target is up toward the 8. The vertical 2/3 stripe ladder at cols 13–14 probably encodes where the emitter may stop, so I'll try ACTION1 and watch whether the box actually shifts and whether the penalty bar grows.",
+  "seen_frame_idx": 40,
+  "seen_frame_hash": "6a44ed8d990ced80cd559a0b9cf476c686982e6c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 42,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_30)_(11_24);bbox(36_6);level(1)]:The magenta skewer moves from (11,30) to (11,24).",
+   "[move]:[color_block_2]:[position(41_30)_(41_24);bbox(6_6);level(1)]:The blue block moves from (41,30) to (41,24)."
+  ],
+  "predicted_action_log": "Good — ACTION1 finally moved something, and it moved **twice in one frame**: the emitter box went rows 30–35 → 27–32 (grid 0) → 24–29 (grid 1), i.e. 3 rows per grid step, with the beam now on rows 26/27. Critically, the 9 block at cols 42–45 slid up in lockstep with the beam, confirming it's latched/carried rather than a fixed target.\n\nThe 14 block at cols 42–45 stayed put at rows 37–40 and the 8 at cols 18–21 stayed at rows 13–16, so those are the stationary goals. The bottom `3` bar did not grow, so real movement seems not to be penalized — only the two blocked/no-op presses cost me, which fits the \"wasted press\" reading.\n\nSince the 8 needs the beam at rows ~14/15 and I'm at 26/27, that's about 12 rows = roughly 4 more ACTION1 presses at this rate. I'll press up again and verify the step size stays 3 (and watch whether the carried 9 hits the row-12 wall first, which would re-block me).",
+  "raw_response": "Good — ACTION1 finally moved something, and it moved **twice in one frame**: the emitter box went rows 30–35 → 27–32 (grid 0) → 24–29 (grid 1), i.e. 3 rows per grid step, with the beam now on rows 26/27. Critically, the 9 block at cols 42–45 slid up in lockstep with the beam, confirming it's latched/carried rather than a fixed target.\n\nThe 14 block at cols 42–45 stayed put at rows 37–40 and the 8 at cols 18–21 stayed at rows 13–16, so those are the stationary goals. The bottom `3` bar did not grow, so real movement seems not to be penalized — only the two blocked/no-op presses cost me, which fits the \"wasted press\" reading.\n\nSince the 8 needs the beam at rows ~14/15 and I'm at 26/27, that's about 12 rows = roughly 4 more ACTION1 presses at this rate. I'll press up again and verify the step size stays 3 (and watch whether the carried 9 hits the row-12 wall first, which would re-block me).",
+  "seen_frame_idx": 41,
+  "seen_frame_hash": "4c8f6b8d69b73ebf7e477c1d6f95d2ac90412a45",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 43,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_24)_(11_18);bbox(36_6);level(1)]:The magenta skewer moves from (11,24) to (11,18).",
+   "[move]:[color_block_2]:[position(41_24)_(41_18);bbox(6_6);level(1)]:The blue block moves from (41,24) to (41,18)."
+  ],
+  "predicted_action_log": "Beam is now at rows 20/21 (box rows 18–23), having moved another 6 rows (two 3-row grid steps per press) — consistent and no penalty growth. The carried 9 block tracks along at rows 19–22.\n\nKey alignment insight: in the bottom legend, the beam sits exactly on the middle two rows of each 4-row target block. The 8 occupies rows 13–16, so I need the beam on rows 14/15 — and notably the col 13–14 ladder shows a `2,2` pair precisely at rows 14–15, which matches my hypothesis that the `2` pairs mark legal alignment stops (the long `3` runs being non-stop zones).\n\nFrom beam rows 20/21, one more ACTION1 (6 rows) lands the beam exactly on rows 14/15, piercing the 8 at cols 18–21. That should be the second checklist item after the 9. I'll press up once more and expect either a score tick or a visual latch on the 8.",
+  "raw_response": "Beam is now at rows 20/21 (box rows 18–23), having moved another 6 rows (two 3-row grid steps per press) — consistent and no penalty growth. The carried 9 block tracks along at rows 19–22.\n\nKey alignment insight: in the bottom legend, the beam sits exactly on the middle two rows of each 4-row target block. The 8 occupies rows 13–16, so I need the beam on rows 14/15 — and notably the col 13–14 ladder shows a `2,2` pair precisely at rows 14–15, which matches my hypothesis that the `2` pairs mark legal alignment stops (the long `3` runs being non-stop zones).\n\nFrom beam rows 20/21, one more ACTION1 (6 rows) lands the beam exactly on rows 14/15, piercing the 8 at cols 18–21. That should be the second checklist item after the 9. I'll press up once more and expect either a score tick or a visual latch on the 8.",
+  "seen_frame_idx": 42,
+  "seen_frame_hash": "0c859ff8e9351a3f94f2f3b726dcaef50ed0ca40",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 44,
+  "action_id": 5,
+  "actual_action_log": [
+   "[change]:[steps]:[count(163)_(162);level(1)]:The light-gray step bar near the bottom (y=53) shrinks from the right (54→53 px)."
+  ],
+  "predicted_action_log": "The press was rejected: this frame has only one grid and it's identical to the previous grid 1 (box rows 18–23, beam rows 20/21) — no movement at all. Meanwhile the bottom bar's `3` run extended one cell left (col 54 → 53), which confirms that counter is a wasted-press/penalty meter, not a progress meter. So up is now hard-blocked; the emitter can't rise past the 4-field boundary at row 12 with the 8 block occupying rows 13–16.\n\nMy row-alignment theory was wrong: the beam never needed to reach rows 14/15, and the `2`/`3` pairs in the col 13–14 ladder are just decoration on the track, not stop markers. What matters is that I'm carrying the 9 at cols 42–45 and it's stuck against the right side.\n\nRather than burn another press on a blocked direction, I should try ACTION5 here to see if it releases/deposits the carried 9 into the legend slot — that's the only untested mechanic and the 9's slot in the bottom legend is at cols 39–42, close to where my carried copy sits.",
+  "raw_response": "The press was rejected: this frame has only one grid and it's identical to the previous grid 1 (box rows 18–23, beam rows 20/21) — no movement at all. Meanwhile the bottom bar's `3` run extended one cell left (col 54 → 53), which confirms that counter is a wasted-press/penalty meter, not a progress meter. So up is now hard-blocked; the emitter can't rise past the 4-field boundary at row 12 with the 8 block occupying rows 13–16.\n\nMy row-alignment theory was wrong: the beam never needed to reach rows 14/15, and the `2`/`3` pairs in the col 13–14 ladder are just decoration on the track, not stop markers. What matters is that I'm carrying the 9 at cols 42–45 and it's stuck against the right side.\n\nRather than burn another press on a blocked direction, I should try ACTION5 here to see if it releases/deposits the carried 9 into the legend slot — that's the only untested mechanic and the 9's slot in the bottom legend is at cols 39–42, close to where my carried copy sits.",
+  "seen_frame_idx": 43,
+  "seen_frame_hash": "90c864f8b42c7060a4665443937f0b592ab2af2c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 45,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was a pure no-op: the grid is byte-identical to the previous frame and, notably, the penalty bar did **not** advance (3s still start at col 53), so Enter isn't a wasted press — it simply has no bound function here. That also kills my \"deposit the carried 9\" theory; the 9 at cols 42–45 isn't something I'm carrying, it's a fixed feature of the field.\n\nRethinking the layout: the 6-bordered box with the 0 pattern at rows 18–23 / cols 11–16 is the player object, and the two beam rows (20/21) shoot right from it across the whole 4-field. The 8 (rows 13–16), 9 (rows 19–22) and 14 (rows 37–40) blocks all sit at fixed rows, and the bottom legend shows the same three blocks in a row with a beam passing through each — so the goal is likely to line the beam up on each block in turn, which requires *vertical* travel only, and up is now blocked by the field edge at row 12.\n\nSince ACTION1 is hard-blocked and ACTION5 is inert, the untested axis is horizontal. I'll press ACTION4 (right) to see whether the box translates toward the 9/14 columns or whether the field itself scrolls — either result tells me which axis actually carries progress, at the cost of at most one penalty tick.",
+  "raw_response": "ACTION5 was a pure no-op: the grid is byte-identical to the previous frame and, notably, the penalty bar did **not** advance (3s still start at col 53), so Enter isn't a wasted press — it simply has no bound function here. That also kills my \"deposit the carried 9\" theory; the 9 at cols 42–45 isn't something I'm carrying, it's a fixed feature of the field.\n\nRethinking the layout: the 6-bordered box with the 0 pattern at rows 18–23 / cols 11–16 is the player object, and the two beam rows (20/21) shoot right from it across the whole 4-field. The 8 (rows 13–16), 9 (rows 19–22) and 14 (rows 37–40) blocks all sit at fixed rows, and the bottom legend shows the same three blocks in a row with a beam passing through each — so the goal is likely to line the beam up on each block in turn, which requires *vertical* travel only, and up is now blocked by the field edge at row 12.\n\nSince ACTION1 is hard-blocked and ACTION5 is inert, the untested axis is horizontal. I'll press ACTION4 (right) to see whether the box translates toward the 9/14 columns or whether the field itself scrolls — either result tells me which axis actually carries progress, at the cost of at most one penalty tick.",
+  "seen_frame_idx": 44,
+  "seen_frame_hash": "90c864f8b42c7060a4665443937f0b592ab2af2c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 46,
+  "action_id": 2,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION4 was another no-op — grid byte-identical and, like ACTION5, no penalty tick. So Up (blocked, ticked the penalty bar), Enter and Right are all dead; only Down, Left, and click remain untested. The absence of a tick on 4/5 suggests the bar only advances on genuinely illegal *moves*, while unbound keys cost nothing.\n\nThe strongest structural read: the 6-bordered box (rows 18–23, cols 11–16) is a slider mounted on the vertical 2/2–3/3 ladder at cols 13–14, which runs from row 14 all the way down to row 40. The box currently occupies rows 18–23, and the ladder continues well below it, so downward travel is the direction with actual room. Meanwhile the three target blocks sit at fixed rows: 8 at 13–16 (above, unreachable), 9 at 19–22 (essentially where my beam already is), and 14 at 37–40 (far below).\n\nThat makes the 14 block at rows 37–40 the reachable objective — I need the beam rows to descend from 20/21 down to ~38/39. I'll press ACTION2 to test downward motion along the ladder.",
+  "raw_response": "ACTION4 was another no-op — grid byte-identical and, like ACTION5, no penalty tick. So Up (blocked, ticked the penalty bar), Enter and Right are all dead; only Down, Left, and click remain untested. The absence of a tick on 4/5 suggests the bar only advances on genuinely illegal *moves*, while unbound keys cost nothing.\n\nThe strongest structural read: the 6-bordered box (rows 18–23, cols 11–16) is a slider mounted on the vertical 2/2–3/3 ladder at cols 13–14, which runs from row 14 all the way down to row 40. The box currently occupies rows 18–23, and the ladder continues well below it, so downward travel is the direction with actual room. Meanwhile the three target blocks sit at fixed rows: 8 at 13–16 (above, unreachable), 9 at 19–22 (essentially where my beam already is), and 14 at 37–40 (far below).\n\nThat makes the 14 block at rows 37–40 the reachable objective — I need the beam rows to descend from 20/21 down to ~38/39. I'll press ACTION2 to test downward motion along the ladder.",
+  "seen_frame_idx": 45,
+  "seen_frame_hash": "90c864f8b42c7060a4665443937f0b592ab2af2c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 47,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[skewer_magenta_1]:[position(11_18)_(11_24);bbox(36_6);level(1)]:The magenta skewer moves from (11,18) to (11,24).",
+   "[move]:[color_block_2]:[position(41_18)_(41_24);bbox(6_6);level(1)]:The blue block moves from (41,18) to (41,24)."
+  ],
+  "predicted_action_log": "ACTION2 works and reveals the real mechanic: the box slid from rows 18–23 to 21–26 (Grid 0) then 24–29 (Grid 1), so one press = 6 rows of travel, animated in two 3-row steps. Crucially, the 9 block at cols 42–45 moved *with* the beam (rows 19–22 → 25–28), while the 8 block (rows 13–16) and 14 block (rows 37–40) stayed put. So the 9 is my carried payload riding the beam's right end, and the 8/14 are fixed docking targets.\n\nBeam rows are now 26/27 with the payload spanning 25–28. The 14 target sits at rows 37–40, which needs the payload centered there — two more ACTION2 presses (12 rows) would put the beam at 38/39 and the 9 exactly over 14. The penalty bar at row 53 is still unchanged (3s from col 53), confirming legal moves cost nothing.\n\nI'll press ACTION2 again to continue descending toward the 14 dock and confirm the 6-row-per-press rate holds.",
+  "raw_response": "ACTION2 works and reveals the real mechanic: the box slid from rows 18–23 to 21–26 (Grid 0) then 24–29 (Grid 1), so one press = 6 rows of travel, animated in two 3-row steps. Crucially, the 9 block at cols 42–45 moved *with* the beam (rows 19–22 → 25–28), while the 8 block (rows 13–16) and 14 block (rows 37–40) stayed put. So the 9 is my carried payload riding the beam's right end, and the 8/14 are fixed docking targets.\n\nBeam rows are now 26/27 with the payload spanning 25–28. The 14 target sits at rows 37–40, which needs the payload centered there — two more ACTION2 presses (12 rows) would put the beam at 38/39 and the 9 exactly over 14. The penalty bar at row 53 is still unchanged (3s from col 53), confirming legal moves cost nothing.\n\nI'll press ACTION2 again to continue descending toward the 14 dock and confirm the 6-row-per-press rate holds.",
+  "seen_frame_idx": 46,
+  "seen_frame_hash": "f31f425e8f5b2e56bcf4b20e992c06f621dd06b5",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 48,
+  "action_id": 2,
+  "actual_action_log": [
+   "[change]:[steps]:[count(160)_(159);level(1)]:The light-gray step bar near the bottom (y=53) shrinks from the right (53→52 px).",
+   "[move]:[skewer_magenta_1]:[position(11_24)_(11_30);bbox(36_6);level(1)]:The magenta skewer moves from (11,24) to (11,30).",
+   "[move]:[color_block_2]:[position(41_24)_(41_30);bbox(6_6);level(1)]:The blue block moves from (41,24) to (41,30)."
+  ],
+  "predicted_action_log": "Progress confirmed: box moved 24–29 → 27–32 → 30–35, another clean 6 rows per press, and the 9 payload now spans rows 31–34 with the beam at 32/33. But the penalty bar *did* tick this time (row 53: 3s now start at col 52 instead of 53), so movement isn't entirely free — the bar seems to advance every other move or on a timer, giving me roughly 52 ticks of headroom. Efficiency still matters.\n\nThe alignment math is now exact: one more ACTION2 puts the payload at rows 37–40, precisely matching the fixed 14 dock at cols 42–45, rows 37–40. That's the moment to attempt a deposit rather than continue past it — overshooting means paying more ticks to come back, and the ladder ends around row 40 anyway.\n\nI'll press ACTION2 to land the payload exactly on the 14 dock, then try ACTION5 as the interact/deposit key on the following turn.",
+  "raw_response": "Progress confirmed: box moved 24–29 → 27–32 → 30–35, another clean 6 rows per press, and the 9 payload now spans rows 31–34 with the beam at 32/33. But the penalty bar *did* tick this time (row 53: 3s now start at col 52 instead of 53), so movement isn't entirely free — the bar seems to advance every other move or on a timer, giving me roughly 52 ticks of headroom. Efficiency still matters.\n\nThe alignment math is now exact: one more ACTION2 puts the payload at rows 37–40, precisely matching the fixed 14 dock at cols 42–45, rows 37–40. That's the moment to attempt a deposit rather than continue past it — overshooting means paying more ticks to come back, and the ladder ends around row 40 anyway.\n\nI'll press ACTION2 to land the payload exactly on the 14 dock, then try ACTION5 as the interact/deposit key on the following turn.",
+  "seen_frame_idx": 47,
+  "seen_frame_hash": "467797377247ebdca4a25287bd78b15230351936",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 49,
+  "action_id": 5,
+  "actual_action_log": [],
+  "predicted_action_log": "That press was a **no-op**: the box still spans rows 30–35 with the 9 payload at rows 31–34, byte-identical to the previous frame's Grid 1, and only one grid was returned (no animation steps). The penalty bar at row 53 also stayed at col 52, which fits — the game seems to charge nothing for a rejected move, but I burned a real action.\n\nSo descent is now blocked. The 14 dock sits at rows 37–40, one 6-row step below, and I can't reach it with ACTION2. Note the left-hand marker ladder at cols 13–14: the rows just below the box are 3,3 / 3,3 (rows 36–37), and my earlier legal stops always landed on stretches bordered by 2,2 pairs. That suggests **3 = blocked rung, 2 = valid stop**, so the beam physically cannot pass the 3-run below it.\n\nSince the 9 is already at its farthest reachable point and can't dock with 14, the intended move must be something other than translation — either release the payload here with ACTION5, or shift it laterally along the beam with ACTION4/ACTION3. I'll try ACTION5 to test whether it drops/latches the 9, since that's the one untested verb and it costs no travel.",
+  "raw_response": "That press was a **no-op**: the box still spans rows 30–35 with the 9 payload at rows 31–34, byte-identical to the previous frame's Grid 1, and only one grid was returned (no animation steps). The penalty bar at row 53 also stayed at col 52, which fits — the game seems to charge nothing for a rejected move, but I burned a real action.\n\nSo descent is now blocked. The 14 dock sits at rows 37–40, one 6-row step below, and I can't reach it with ACTION2. Note the left-hand marker ladder at cols 13–14: the rows just below the box are 3,3 / 3,3 (rows 36–37), and my earlier legal stops always landed on stretches bordered by 2,2 pairs. That suggests **3 = blocked rung, 2 = valid stop**, so the beam physically cannot pass the 3-run below it.\n\nSince the 9 is already at its farthest reachable point and can't dock with 14, the intended move must be something other than translation — either release the payload here with ACTION5, or shift it laterally along the beam with ACTION4/ACTION3. I'll try ACTION5 to test whether it drops/latches the 9, since that's the one untested verb and it costs no travel.",
+  "seen_frame_idx": 48,
+  "seen_frame_hash": "995f5399aaa3cf8d84f4f76a2cb6cde1659f3eff",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 50,
+  "action_id": 1,
+  "actual_action_log": [],
+  "predicted_action_log": "Two consecutive no-ops now: ACTION5 returned a byte-identical frame (bar still at col 52), just as ACTION2 did. So neither \"down\" nor \"interact\" does anything from this state, and my earlier read that the box had been descending 6 rows per press was almost certainly wrong — the 6-box has been parked at rows 30–35, cols 11–16 the whole time, and the 8/9/14 blocks are fixed scenery, not a payload I'm carrying.\n\nBetter reading: the left ladder at cols 13–14 spans rows 14–40 in 2/3 segments and the box sits mid-ladder, so vertical travel may already be at a limit in the down direction. The bottom strip (rows 56–60) looks like a legend: the same 6/0 box drawn beside 8, 14, and 9 swatches, which hints the goal is to match the box against one of those three targets rather than move it downward.\n\nSince down and enter are both dead, I should probe an untried direction. I'll press ACTION1 (up) — if the box shifts along the ladder that confirms vertical control still exists and tells me which axis is live, at the cost of one action.",
+  "raw_response": "Two consecutive no-ops now: ACTION5 returned a byte-identical frame (bar still at col 52), just as ACTION2 did. So neither \"down\" nor \"interact\" does anything from this state, and my earlier read that the box had been descending 6 rows per press was almost certainly wrong — the 6-box has been parked at rows 30–35, cols 11–16 the whole time, and the 8/9/14 blocks are fixed scenery, not a payload I'm carrying.\n\nBetter reading: the left ladder at cols 13–14 spans rows 14–40 in 2/3 segments and the box sits mid-ladder, so vertical travel may already be at a limit in the down direction. The bottom strip (rows 56–60) looks like a legend: the same 6/0 box drawn beside 8, 14, and 9 swatches, which hints the goal is to match the box against one of those three targets rather than move it downward.\n\nSince down and enter are both dead, I should probe an untried direction. I'll press ACTION1 (up) — if the box shifts along the ladder that confirms vertical control still exists and tells me which axis is live, at the cost of one action.",
+  "seen_frame_idx": 49,
+  "seen_frame_hash": "995f5399aaa3cf8d84f4f76a2cb6cde1659f3eff",
+  "level": 1,
+  "is_transition_step": false
+ }
+]

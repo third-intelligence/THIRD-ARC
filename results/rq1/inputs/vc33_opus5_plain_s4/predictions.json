@@ -1,0 +1,678 @@
+[
+ {
+  "step": 2,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "Observation: ACTION1 (Up) produced no change at all — the grid is byte-identical to the previous frame, so Up either isn't a valid input here or the arrow piece is blocked/not controlled that way. The arrow (4/11) still sits at rows 44–49, cols 46–51 pointing right, the 5-wall with its 11 gap at cols 38–39 is unchanged, and the yellow 9 blocks remain at cols 60–63. Since the arrow's tip points right, the next sensible probe is ACTION4 (Right) to see if it translates toward the black region, or ACTION5 to \"fire/confirm\" if it's a launcher rather than a mover.",
+  "raw_response": "Observation: ACTION1 (Up) produced no change at all — the grid is byte-identical to the previous frame, so Up either isn't a valid input here or the arrow piece is blocked/not controlled that way. The arrow (4/11) still sits at rows 44–49, cols 46–51 pointing right, the 5-wall with its 11 gap at cols 38–39 is unchanged, and the yellow 9 blocks remain at cols 60–63. Since the arrow's tip points right, the next sensible probe is ACTION4 (Right) to see if it translates toward the black region, or ACTION5 to \"fire/confirm\" if it's a launcher rather than a mover.",
+  "seen_frame_idx": 1,
+  "seen_frame_hash": "30a78d3d5519812a1f987c965d481c2f8203455c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 3,
+  "action_id": 5,
+  "actual_action_log": [],
+  "predicted_action_log": "Observation: ACTION4 (Right) also produced a byte-identical frame — nothing moved, same as with Up. So the simple directional inputs appear inert in this state; the arrow piece at rows 44–49 / cols 46–51 is not moved by W/D. That points to this being a click/point-driven puzzle (ACTION6) or one needing a confirm press (ACTION5) to activate. Next I should try ACTION5 to see if it commits/launches, and if that also does nothing, probe with ACTION6 clicks on the arrow itself or on the 11 gap at cols 38–39 in the wall.",
+  "raw_response": "Observation: ACTION4 (Right) also produced a byte-identical frame — nothing moved, same as with Up. So the simple directional inputs appear inert in this state; the arrow piece at rows 44–49 / cols 46–51 is not moved by W/D. That points to this being a click/point-driven puzzle (ACTION6) or one needing a confirm press (ACTION5) to activate. Next I should try ACTION5 to see if it commits/launches, and if that also does nothing, probe with ACTION6 clicks on the arrow itself or on the 11 gap at cols 38–39 in the wall.",
+  "seen_frame_idx": 2,
+  "seen_frame_hash": "30a78d3d5519812a1f987c965d481c2f8203455c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 4,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "Observation: ACTION5 also left the grid byte-identical — Up, Right and Enter all do nothing, so this level is almost certainly driven purely by ACTION6 clicks/points. The interactive candidates are the right-pointing arrow (4s with 11 tip at rows 44–49, cols 46–51), the 11 gap in the 5-wall at cols 38–39 (rows 28–31), and the four 9-blocks at cols 60–63 (rows 24–27 and 32–35). My next move should be a click directly on the arrow body, e.g. x=48, y=46, to test whether clicking selects/activates it; if nothing changes I'll click the 11 tip or the wall gap instead.",
+  "raw_response": "Observation: ACTION5 also left the grid byte-identical — Up, Right and Enter all do nothing, so this level is almost certainly driven purely by ACTION6 clicks/points. The interactive candidates are the right-pointing arrow (4s with 11 tip at rows 44–49, cols 46–51), the 11 gap in the 5-wall at cols 38–39 (rows 28–31), and the four 9-blocks at cols 60–63 (rows 24–27 and 32–35). My next move should be a click directly on the arrow body, e.g. x=48, y=46, to test whether clicking selects/activates it; if nothing changes I'll click the 11 tip or the wall gap instead.",
+  "seen_frame_idx": 3,
+  "seen_frame_hash": "30a78d3d5519812a1f987c965d481c2f8203455c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 5,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(50)_(49);level(1)]:The pink step bar at the top shrinks from the right (64→63 px)."
+  ],
+  "predicted_action_log": "Observation: My click on the arrow body (48,46) had one visible effect: cell (row 0, col 63) changed from 7 to 4 — the top bar appears to be a selection/log register, and it recorded value 4, the color of the arrow I clicked. So clicking does select objects and the top row acts as a slot/queue that fills from the right. The arrow itself didn't move yet, suggesting a two-step interaction: select an object, then click a destination or a second object. Next I should click a plausible target — the 11 gap in the 5-wall at (x=38, y=29) or the 9-block at (x=61, y=26) — to see if the selected 4-arrow acts on it, and watch whether row 0 gains another entry.",
+  "raw_response": "Observation: My click on the arrow body (48,46) had one visible effect: cell (row 0, col 63) changed from 7 to 4 — the top bar appears to be a selection/log register, and it recorded value 4, the color of the arrow I clicked. So clicking does select objects and the top row acts as a slot/queue that fills from the right. The arrow itself didn't move yet, suggesting a two-step interaction: select an object, then click a destination or a second object. Next I should click a plausible target — the 11 gap in the 5-wall at (x=38, y=29) or the 9-block at (x=61, y=26) — to see if the selected 4-arrow acts on it, and watch whether row 0 gains another entry.",
+  "seen_frame_idx": 4,
+  "seen_frame_hash": "358e06a9dc9aa20a833176fa1dbd7b8a8db788c0",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 6,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(49)_(48);level(1)]:The pink step bar at the top shrinks from the right (63→61 px)."
+  ],
+  "predicted_action_log": "Observation: The top-row register grew from one 4 (col 63) to three 4s (cols 61–63) — so my second click added two units, not one; this looks like a cost/penalty counter filling leftward with each click, possibly a limited click budget. Neither the arrow, the wall gap, nor the 9-blocks moved at all, so plain clicks on scenery seem to accomplish nothing but burn the counter. Before spending more, the most promising untried target is the 11-colored tip of the arrow itself (e.g. x=51, y=46) or the 11 pair inside the wall gap, since 11 appears in both the arrow tip and the wall gap and may be the actual interactive \"key\" color linking them.",
+  "raw_response": "Observation: The top-row register grew from one 4 (col 63) to three 4s (cols 61–63) — so my second click added two units, not one; this looks like a cost/penalty counter filling leftward with each click, possibly a limited click budget. Neither the arrow, the wall gap, nor the 9-blocks moved at all, so plain clicks on scenery seem to accomplish nothing but burn the counter. Before spending more, the most promising untried target is the 11-colored tip of the arrow itself (e.g. x=51, y=46) or the 11 pair inside the wall gap, since 11 appears in both the arrow tip and the wall gap and may be the actual interactive \"key\" color linking them.",
+  "seen_frame_idx": 5,
+  "seen_frame_hash": "51905948a09c0381f9ae56492b8dc9c4e6642275",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 7,
+  "action_id": 4,
+  "actual_action_log": [
+   "[change]:[steps]:[count(48)_(47);level(1)]:The pink step bar at the top shrinks from the right (61→60 px)."
+  ],
+  "predicted_action_log": "Observation: The register in row 0 now holds four 4s (cols 60–63), incrementing with every click while the board itself remains completely static — no movement of the 4-arrow, the 11 markers, the 5-wall, or the 9-blocks. That strongly suggests clicks are being counted (a budget or penalty) but are not the operative control here. I should stop clicking and test the simple directional inputs instead; ACTION4 (Right) fits the arrow at rows 44–49 pointing right toward the 11 tip and the 0 corridor, and would reveal whether the arrow/agent moves and whether row 0 stops filling.",
+  "raw_response": "Observation: The register in row 0 now holds four 4s (cols 60–63), incrementing with every click while the board itself remains completely static — no movement of the 4-arrow, the 11 markers, the 5-wall, or the 9-blocks. That strongly suggests clicks are being counted (a budget or penalty) but are not the operative control here. I should stop clicking and test the simple directional inputs instead; ACTION4 (Right) fits the arrow at rows 44–49 pointing right toward the 11 tip and the 0 corridor, and would reveal whether the arrow/agent moves and whether row 0 stops filling.",
+  "seen_frame_idx": 6,
+  "seen_frame_hash": "2d533a199c94751f0a4bb3d3b1fb306c1aa782f4",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 8,
+  "action_id": 5,
+  "actual_action_log": [],
+  "predicted_action_log": "Observation: ACTION4 produced a completely identical frame — and crucially the row-0 counter stayed at four 4s, whereas each click added to it. So directional inputs appear inert (at least Right), and only ACTION6 clicks register any state change; the counter is likely a click/progress tally rather than a pure penalty. Worth one test of ACTION5 (Enter/Space) to see if a non-click simple input does anything; if it too leaves the frame identical, then clicks are the only channel and I should aim them at distinctive targets — the 9-blocks (cols 60–63, rows 24–27 or 32–35) or the 11 gap in the 5-wall at cols 38–39 — rather than empty 3/0 background.",
+  "raw_response": "Observation: ACTION4 produced a completely identical frame — and crucially the row-0 counter stayed at four 4s, whereas each click added to it. So directional inputs appear inert (at least Right), and only ACTION6 clicks register any state change; the counter is likely a click/progress tally rather than a pure penalty. Worth one test of ACTION5 (Enter/Space) to see if a non-click simple input does anything; if it too leaves the frame identical, then clicks are the only channel and I should aim them at distinctive targets — the 9-blocks (cols 60–63, rows 24–27 or 32–35) or the 11 gap in the 5-wall at cols 38–39 — rather than empty 3/0 background.",
+  "seen_frame_idx": 7,
+  "seen_frame_hash": "2d533a199c94751f0a4bb3d3b1fb306c1aa782f4",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 9,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "Observation: ACTION5 also produced a byte-identical frame with the row-0 counter frozen at four 4s, confirming all four simple inputs are inert — clicks are the sole channel that mutates state. My earlier click at (51,46) landed on an 11 cell in the arrow's tip and only bumped the counter, so generic clicks may be no-ops that still cost budget. Next I should probe a structurally different target: the 11 notch breaking the 5-wall at cols 38–39, rows 28–31, which looks like a gate/door and is the most plausible interactive element.",
+  "raw_response": "Observation: ACTION5 also produced a byte-identical frame with the row-0 counter frozen at four 4s, confirming all four simple inputs are inert — clicks are the sole channel that mutates state. My earlier click at (51,46) landed on an 11 cell in the arrow's tip and only bumped the counter, so generic clicks may be no-ops that still cost budget. Next I should probe a structurally different target: the 11 notch breaking the 5-wall at cols 38–39, rows 28–31, which looks like a gate/door and is the most plausible interactive element.",
+  "seen_frame_idx": 8,
+  "seen_frame_hash": "2d533a199c94751f0a4bb3d3b1fb306c1aa782f4",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 10,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(47)_(46);level(1)]:The pink step bar at the top shrinks from the right (60→59 px)."
+  ],
+  "predicted_action_log": "Observation: The click at the 11 gate (38,29) again changed nothing except the row-0 counter, which is now five 4s — so it increments once per click regardless of target, acting as a click/attempt tally rather than feedback. Two distinct 11-targets (the wall gap, the arrow tip) both did nothing, which hints my coordinate order may be flipped, or that the 4-colored body of the right-pointing arrow (cols 46–49, rows 44–49) is the actual button rather than its 11 edge. Next I'll click squarely on a 4 cell of that arrow, e.g. (48,47), to test the arrow-as-button hypothesis before spending more clicks.",
+  "raw_response": "Observation: The click at the 11 gate (38,29) again changed nothing except the row-0 counter, which is now five 4s — so it increments once per click regardless of target, acting as a click/attempt tally rather than feedback. Two distinct 11-targets (the wall gap, the arrow tip) both did nothing, which hints my coordinate order may be flipped, or that the 4-colored body of the right-pointing arrow (cols 46–49, rows 44–49) is the actual button rather than its 11 edge. Next I'll click squarely on a 4 cell of that arrow, e.g. (48,47), to test the arrow-as-button hypothesis before spending more clicks.",
+  "seen_frame_idx": 9,
+  "seen_frame_hash": "ba85c7cd5c302bfeeba8f1d7048eb3b264a35467",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 11,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(46)_(45);level(1)]:The pink step bar at the top shrinks from the right (59→58 px)."
+  ],
+  "predicted_action_log": "Observation: The counter in row 0 has grown to six 4s, incrementing by exactly one per click and extending leftward from col 63 — likely a click/turn budget filling up, so wasted clicks are actively costly. All three clicked targets (arrow tip 11, wall gap 11, arrow body 4) produced zero structural change, so those shapes may be static decoration/legend rather than buttons. The unexplored distinct elements are the two 9-colored blocks at cols 60–63 (rows 24–27 and rows 32–35), which flank the 5 wall symmetrically and stand out as the only other color class; I'll click the upper 9 block at (61,25) next.",
+  "raw_response": "Observation: The counter in row 0 has grown to six 4s, incrementing by exactly one per click and extending leftward from col 63 — likely a click/turn budget filling up, so wasted clicks are actively costly. All three clicked targets (arrow tip 11, wall gap 11, arrow body 4) produced zero structural change, so those shapes may be static decoration/legend rather than buttons. The unexplored distinct elements are the two 9-colored blocks at cols 60–63 (rows 24–27 and rows 32–35), which flank the 5 wall symmetrically and stand out as the only other color class; I'll click the upper 9 block at (61,25) next.",
+  "seen_frame_idx": 10,
+  "seen_frame_hash": "1f0ad317115dbb115ef341d74db5460b45e16444",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 12,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_arrow_3w]:[position(46_44)_(50_44);bbox(6_6);level(1)]:The yellow ship moves from (46,44) to (50,44).",
+   "[shrink]:[slot_6h16w]:[position(64_32)_(56_32);bbox(8_32);level(1)]:The white pillar shrinks right (tip moves from (52,32) to (56,32), anchor at (64,32)).",
+   "[extend]:[slot_16h14w]:[position(64_0)_(28_0);bbox(36_28);level(1)]:The white pillar extends left (tip moves from (32,0) to (28,0), anchor at (64,0)).",
+   "[change]:[steps]:[count(45)_(44);level(1)]:The pink step bar at the top shrinks from the right (58→56 px)."
+  ],
+  "predicted_action_log": "Observation: Big breakthrough — clicking the upper 9 block at (61,25) actually changed the layout: the top 0 region's left edge moved from col 32 to col 28 (grew 4 left), the lower-right 0 region's left edge moved from 52 to 56 (shrank 4), and the whole 4/11 arrow shape slid 4 columns right (46–51 → 50–55). The row-0 counter jumped by two this time, suggesting effective moves cost more or that it tracks progress rather than clicks. So the 9 blocks are the real controls: the upper one grows the top region and pushes the arrow right, and the lower 9 block (rows 32–35) is likely its counterpart; I'll click it at (61,34) to check whether it reverses the arrow or advances a second slider.",
+  "raw_response": "Observation: Big breakthrough — clicking the upper 9 block at (61,25) actually changed the layout: the top 0 region's left edge moved from col 32 to col 28 (grew 4 left), the lower-right 0 region's left edge moved from 52 to 56 (shrank 4), and the whole 4/11 arrow shape slid 4 columns right (46–51 → 50–55). The row-0 counter jumped by two this time, suggesting effective moves cost more or that it tracks progress rather than clicks. So the 9 blocks are the real controls: the upper one grows the top region and pushes the arrow right, and the lower 9 block (rows 32–35) is likely its counterpart; I'll click it at (61,34) to check whether it reverses the arrow or advances a second slider.",
+  "seen_frame_idx": 11,
+  "seen_frame_hash": "61afa911fe3d63770a94a85b71b2b0235cf9b1fb",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 13,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_arrow_3w]:[position(50_44)_(46_44);bbox(6_6);level(1)]:The yellow ship moves from (50,44) to (46,44).",
+   "[extend]:[slot_6h16w]:[position(64_32)_(52_32);bbox(12_32);level(1)]:The white pillar extends left (tip moves from (56,32) to (52,32), anchor at (64,32)).",
+   "[shrink]:[slot_16h14w]:[position(64_0)_(32_0);bbox(32_28);level(1)]:The white pillar shrinks right (tip moves from (28,0) to (32,0), anchor at (64,0)).",
+   "[change]:[steps]:[count(44)_(43);level(1)]:The pink step bar at the top shrinks from the right (56→55 px)."
+  ],
+  "predicted_action_log": "Observation: The lower 9 block acted as the exact inverse of the upper one — everything snapped back to the original layout (top 0 edge at col 32, arrow 4/11 back at cols 48–51), so the two 9 blocks are +4 / −4 controls on a single slider, and the row-0 4-counter (now 9 wide) just ticks up per action regardless. The plausible objective is to align the arrow's 11 tip (cols 50–51) with the 11 gap in the 5 wall (cols 38–39), which requires moving left 12 columns, i.e. three presses of the lower 9 block. I'll press the lower 9 block again at (61,34) to confirm it can decrement past the start position.",
+  "raw_response": "Observation: The lower 9 block acted as the exact inverse of the upper one — everything snapped back to the original layout (top 0 edge at col 32, arrow 4/11 back at cols 48–51), so the two 9 blocks are +4 / −4 controls on a single slider, and the row-0 4-counter (now 9 wide) just ticks up per action regardless. The plausible objective is to align the arrow's 11 tip (cols 50–51) with the 11 gap in the 5 wall (cols 38–39), which requires moving left 12 columns, i.e. three presses of the lower 9 block. I'll press the lower 9 block again at (61,34) to confirm it can decrement past the start position.",
+  "seen_frame_idx": 12,
+  "seen_frame_hash": "90495189b86d3d4fb620b26afa9b6dab58181d7e",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 14,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_arrow_3w]:[position(46_44)_(42_44);bbox(6_6);level(1)]:The yellow ship moves from (46,44) to (42,44).",
+   "[extend]:[slot_6h16w]:[position(64_32)_(48_32);bbox(16_32);level(1)]:The white pillar extends left (tip moves from (52,32) to (48,32), anchor at (64,32)).",
+   "[shrink]:[slot_16h14w]:[position(64_0)_(36_0);bbox(28_28);level(1)]:The white pillar shrinks right (tip moves from (32,0) to (36,0), anchor at (64,0)).",
+   "[change]:[steps]:[count(43)_(42);level(1)]:The pink step bar at the top shrinks from the right (55→54 px)."
+  ],
+  "predicted_action_log": "Observation: Confirmed the lower 9 block is a −4 shifter: the arrow moved from cols 48–51 to 44–47 (tip 11 now at 46–47) and the top 0 region's left edge moved right 4 (32→36). The 11 gap in the 5 wall sits at cols 38–39, so two more presses of the lower 9 block should place the arrow's 11 tip exactly at 38–39, which is likely the win alignment. Next action: click (61,34) again.",
+  "raw_response": "Observation: Confirmed the lower 9 block is a −4 shifter: the arrow moved from cols 48–51 to 44–47 (tip 11 now at 46–47) and the top 0 region's left edge moved right 4 (32→36). The 11 gap in the 5 wall sits at cols 38–39, so two more presses of the lower 9 block should place the arrow's 11 tip exactly at 38–39, which is likely the win alignment. Next action: click (61,34) again.",
+  "seen_frame_idx": 13,
+  "seen_frame_hash": "603fa30eb3aad05b6f40daf632025e7029d5b157",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 15,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_arrow_3w]:[position(42_44)_(38_44);bbox(6_6);level(1)]:The yellow ship moves from (42,44) to (38,44).",
+   "[extend]:[slot_6h16w]:[position(64_32)_(44_32);bbox(20_32);level(1)]:The white pillar extends left (tip moves from (48,32) to (44,32), anchor at (64,32)).",
+   "[shrink]:[slot_16h14w]:[position(64_0)_(40_0);bbox(24_28);level(1)]:The white pillar shrinks right (tip moves from (36,0) to (40,0), anchor at (64,0)).",
+   "[change]:[steps]:[count(42)_(41);level(1)]:The pink step bar at the top shrinks from the right (54→52 px)."
+  ],
+  "predicted_action_log": "Observation: Each lower-9 press shifts everything left by 4: the arrow tip 11 went 50–51 → 46–47 → 42–43, and the top 0 boundary moved 32 → 36 → 40. The 11 slot in the 5 wall is at cols 38–39, so exactly one more −4 press should align the arrow tip with the gap, likely triggering the score/win. Next action: click the lower 9 block at (61,34).",
+  "raw_response": "Observation: Each lower-9 press shifts everything left by 4: the arrow tip 11 went 50–51 → 46–47 → 42–43, and the top 0 boundary moved 32 → 36 → 40. The 11 slot in the 5 wall is at cols 38–39, so exactly one more −4 press should align the arrow tip with the gap, likely triggering the score/win. Next action: click the lower 9 block at (61,34).",
+  "seen_frame_idx": 14,
+  "seen_frame_hash": "3122a68f356019fe0375edc2401acc2b0eb29c06",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 16,
+  "action_id": 0,
+  "actual_action_log": [
+   "[move]:[joint_arrow_3w]:[position(38_44)_(34_44);bbox(6_6);level(1)]:The yellow ship moves from (38,44) to (34,44).",
+   "[match]:[joint_arrow_3w]:[color(yellow);position(34_44);bbox(6_6);level(1)]:The yellow line at (34,44) matches the target height.",
+   "[extend]:[slot_6h16w]:[position(64_32)_(40_32);bbox(24_32);level(1)]:The white pillar extends left (tip moves from (44,32) to (40,32), anchor at (64,32)).",
+   "[shrink]:[slot_16h14w]:[position(64_0)_(44_0);bbox(20_28);level(1)]:The white pillar shrinks right (tip moves from (40,0) to (44,0), anchor at (64,0)).",
+   "[win]:[game]:[level(1)]:All lines match their target heights — the level is cleared.",
+   "[level_transition]:[game]:[level(1)_(2)]:Transition to level 2 (board reconstructed).",
+   "[level_transition]:[steps]:[count(52)_(64);position(0_0);level(2)]:During the level transition, the bar-like strip at the top edge of the screen fully recovers (remaining 52→64)."
+  ],
+  "predicted_action_log": "",
+  "raw_response": "",
+  "seen_frame_idx": 15,
+  "seen_frame_hash": "7c185e8f3750e7aec4423aeb0224d4d294874a14",
+  "level": 2,
+  "is_transition_step": true,
+  "mechanical_miss": true,
+  "judge_skip": true,
+  "drop_class": "empty_output"
+ },
+ {
+  "step": 17,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "Level 2 is a mirrored version of level 1: the arrow now sits at rows 53–58 with its 14-tip at cols 8–9, and the matching 14 gap in the 5 wall (rows 41–44) is at cols 28–29, i.e. 20 columns to the right. The blue 9 pads are now on the left edge (cols 0–3), so the mirrored equivalent of last level's move is the 9 pad just below that wall, at rows 45–48. Clicking there should shift the arrow +4 columns per press, needing about five presses to line the tip up with the gap, then ACTION5 to advance.",
+  "raw_response": "Level 2 is a mirrored version of level 1: the arrow now sits at rows 53–58 with its 14-tip at cols 8–9, and the matching 14 gap in the 5 wall (rows 41–44) is at cols 28–29, i.e. 20 columns to the right. The blue 9 pads are now on the left edge (cols 0–3), so the mirrored equivalent of last level's move is the 9 pad just below that wall, at rows 45–48. Clicking there should shift the arrow +4 columns per press, needing about five presses to line the tip up with the gap, then ACTION5 to advance.",
+  "seen_frame_idx": 16,
+  "seen_frame_hash": "1a584a3f64905a9e75e48037aa69c2e9e0d5431a",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 18,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_dot_3w]:[position(8_52)_(12_52);bbox(6_6);level(2)]:The green ship moves from (8,52) to (12,52).",
+   "[shrink]:[slot_6h8w]:[position(0_24)_(8_24);bbox(-8_16);level(2)]:The white pillar shrinks left (tip moves from (12,24) to (8,24), anchor at (0,24)).",
+   "[extend]:[slot_4h10w]:[position(0_44)_(12_44);bbox(-12_20);level(2)]:The white pillar extends right (tip moves from (8,44) to (12,44), anchor at (0,44)).",
+   "[change]:[steps]:[count(50)_(49);level(2)]:The pink step bar at the top shrinks from the right (64→63 px)."
+  ],
+  "predicted_action_log": "The click on the 9 pad at rows 45–48 shifted the arrow right by 4 columns (tip now at cols 12–13 instead of 8–9). The target 14 gap in the wall is at cols 28–29, so I need 4 more identical presses to align. Repeating the same click is the efficient path.",
+  "raw_response": "The click on the 9 pad at rows 45–48 shifted the arrow right by 4 columns (tip now at cols 12–13 instead of 8–9). The target 14 gap in the wall is at cols 28–29, so I need 4 more identical presses to align. Repeating the same click is the efficient path.",
+  "seen_frame_idx": 17,
+  "seen_frame_hash": "7039d48a335e8a675c683e44904c17eccbf3c23e",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 19,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_dot_3w]:[position(12_52)_(16_52);bbox(6_6);level(2)]:The green ship moves from (12,52) to (16,52).",
+   "[shrink]:[slot_6h8w]:[position(0_24)_(4_24);bbox(-4_16);level(2)]:The white pillar shrinks left (tip moves from (8,24) to (4,24), anchor at (0,24)).",
+   "[extend]:[slot_4h10w]:[position(0_44)_(16_44);bbox(-16_20);level(2)]:The white pillar extends right (tip moves from (12,44) to (16,44), anchor at (0,44)).",
+   "[change]:[steps]:[count(49)_(48);level(2)]:The pink step bar at the top shrinks from the right (63→61 px)."
+  ],
+  "predicted_action_log": "Two presses have moved the arrow tip from cols 8–9 to cols 16–17, confirming a steady +4 columns per click on the 9 pad at rows 45–48. The gap in the 5 wall stays at cols 28–29, so exactly three more identical clicks (20, 24, 28) will align the tip before I fire with ACTION5.",
+  "raw_response": "Two presses have moved the arrow tip from cols 8–9 to cols 16–17, confirming a steady +4 columns per click on the 9 pad at rows 45–48. The gap in the 5 wall stays at cols 28–29, so exactly three more identical clicks (20, 24, 28) will align the tip before I fire with ACTION5.",
+  "seen_frame_idx": 18,
+  "seen_frame_hash": "af55570fbabd7234acf2a804f651f0e44ac53357",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 20,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_dot_3w]:[position(16_52)_(20_52);bbox(6_6);level(2)]:The green ship moves from (16,52) to (20,52).",
+   "[shrink]:[slot_6h8w]:[position(0_24)_(0_24);bbox(4_16);level(2)]:The white pillar shrinks left (tip moves from (4,24) to (0,24), anchor at (0,24)).",
+   "[extend]:[slot_4h10w]:[position(0_44)_(20_44);bbox(-20_20);level(2)]:The white pillar extends right (tip moves from (16,44) to (20,44), anchor at (0,44)).",
+   "[change]:[steps]:[count(48)_(47);level(2)]:The pink step bar at the top shrinks from the right (61→60 px)."
+  ],
+  "predicted_action_log": "The arrow's 14 marker has advanced to cols 20–21, still +4 per click on the 9 pad. Note the middle region (rows 28–35) has now fully filled with 3, so progress bar seems to be shrinking — I should finish quickly. Two more clicks (to 24–25, then 28–29) will line the 14 tip up with the wall gap at cols 28–29 before firing.",
+  "raw_response": "The arrow's 14 marker has advanced to cols 20–21, still +4 per click on the 9 pad. Note the middle region (rows 28–35) has now fully filled with 3, so progress bar seems to be shrinking — I should finish quickly. Two more clicks (to 24–25, then 28–29) will line the 14 tip up with the wall gap at cols 28–29 before firing.",
+  "seen_frame_idx": 19,
+  "seen_frame_hash": "23fd890406746c760a2dd7525fb1d92a57439e35",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 21,
+  "action_id": 4,
+  "actual_action_log": [
+   "[change]:[steps]:[count(47)_(46);level(2)]:The pink step bar at the top shrinks from the right (60→59 px)."
+  ],
+  "predicted_action_log": "The click produced no arrow movement this time — the 14 tip is still at cols 20–21, while only the top-right 4 bar grew (now 4 cells), suggesting that bar is a limited resource/timer being consumed by wasted inputs. The 9 pad may have hit its limit or the click no longer registers; I should try a directional input (ACTION4 for right) to nudge the arrow the remaining 8 columns toward the gap at 28–29.",
+  "raw_response": "The click produced no arrow movement this time — the 14 tip is still at cols 20–21, while only the top-right 4 bar grew (now 4 cells), suggesting that bar is a limited resource/timer being consumed by wasted inputs. The 9 pad may have hit its limit or the click no longer registers; I should try a directional input (ACTION4 for right) to nudge the arrow the remaining 8 columns toward the gap at 28–29.",
+  "seen_frame_idx": 20,
+  "seen_frame_hash": "608badf481046d77f255dc9468b19159a9560126",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 22,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "Nothing changed — both the click at (2,46) and ACTION4 produced identical frames, so the arrow at cols 20–21 is stuck and simple directional inputs are ignored. The 9 pads at rows 16–19, 24–27, 36–39 and 44–47 are likely separate buttons; the one I've been using may now be exhausted. Next I should try clicking a different 9 pad (e.g. (2,26)) to see which control still moves the 14 tip toward the gap at cols 28–29.",
+  "raw_response": "Nothing changed — both the click at (2,46) and ACTION4 produced identical frames, so the arrow at cols 20–21 is stuck and simple directional inputs are ignored. The 9 pads at rows 16–19, 24–27, 36–39 and 44–47 are likely separate buttons; the one I've been using may now be exhausted. Next I should try clicking a different 9 pad (e.g. (2,26)) to see which control still moves the 14 tip toward the gap at cols 28–29.",
+  "seen_frame_idx": 21,
+  "seen_frame_hash": "608badf481046d77f255dc9468b19159a9560126",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 23,
+  "action_id": 6,
+  "actual_action_log": [
+   "[extend]:[slot_6h8w]:[position(0_24)_(4_24);bbox(-4_16);level(2)]:The white pillar extends right (tip moves from (0,24) to (4,24), anchor at (0,24)).",
+   "[shrink]:[slot_26h10w]:[position(0_0)_(48_0);bbox(-48_20);level(2)]:The white pillar shrinks left (tip moves from (52,0) to (48,0), anchor at (0,0)).",
+   "[change]:[steps]:[count(46)_(45);level(2)]:The pink step bar at the top shrinks from the right (59→58 px)."
+  ],
+  "predicted_action_log": "Clicking the second 9 pad (row 26) did something: the 3-region in rows 1–19 advanced left from col 52 to col 48, and the block at rows 28–35, cols 0–3 flipped from 3 to 0 — so that pad seems to trade board territory, letting the 3 flood creep leftward while opening a 0 corridor on the left edge. The top-right 4 bar keeps growing with every action (now 6 cells), reinforcing that it's a step/timer counter I shouldn't waste. Since 3 encroachment looks hazardous, I should stop poking that pad and instead click directly on a 14 marker (e.g. (28,41)) to test whether the 14 cells are the interactive goal objects.",
+  "raw_response": "Clicking the second 9 pad (row 26) did something: the 3-region in rows 1–19 advanced left from col 52 to col 48, and the block at rows 28–35, cols 0–3 flipped from 3 to 0 — so that pad seems to trade board territory, letting the 3 flood creep leftward while opening a 0 corridor on the left edge. The top-right 4 bar keeps growing with every action (now 6 cells), reinforcing that it's a step/timer counter I shouldn't waste. Since 3 encroachment looks hazardous, I should stop poking that pad and instead click directly on a 14 marker (e.g. (28,41)) to test whether the 14 cells are the interactive goal objects.",
+  "seen_frame_idx": 22,
+  "seen_frame_hash": "200b5beb4ffee5b55ec7402f0b0058f01dfd7a6d",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 24,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(45)_(44);level(2)]:The pink step bar at the top shrinks from the right (58→56 px)."
+  ],
+  "predicted_action_log": "The 14 click was wasted — the board is unchanged except the top-right 4 counter grew by 2 (now 8 cells), confirming only the left-edge 9 pads are interactive and every action costs counter. Structure-wise there are three sliding shutters: the 3-edge in rows 1–19 (now col 48), the 3-edge in rows 41–44 (col 44), and the vertical 3-edge at col 20 in rows 45–63, with a right-pointing 14/4 arrow at rows 53–58 cols 20–25 that likely marks which shutter must be pushed and in which direction. The 14 pair at rows 41–44 cols 28–29 is probably the target gap that a shutter edge must reach. Next I should test the untried top pad at (2,18) to learn which shutter it drives before spending more actions.",
+  "raw_response": "The 14 click was wasted — the board is unchanged except the top-right 4 counter grew by 2 (now 8 cells), confirming only the left-edge 9 pads are interactive and every action costs counter. Structure-wise there are three sliding shutters: the 3-edge in rows 1–19 (now col 48), the 3-edge in rows 41–44 (col 44), and the vertical 3-edge at col 20 in rows 45–63, with a right-pointing 14/4 arrow at rows 53–58 cols 20–25 that likely marks which shutter must be pushed and in which direction. The 14 pair at rows 41–44 cols 28–29 is probably the target gap that a shutter edge must reach. Next I should test the untried top pad at (2,18) to learn which shutter it drives before spending more actions.",
+  "seen_frame_idx": 23,
+  "seen_frame_hash": "a3a20616ce67b7e93f90528c783dea74e1ae9378",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 25,
+  "action_id": 6,
+  "actual_action_log": [
+   "[shrink]:[slot_6h8w]:[position(0_24)_(0_24);bbox(4_16);level(2)]:The white pillar shrinks left (tip moves from (4,24) to (0,24), anchor at (0,24)).",
+   "[extend]:[slot_26h10w]:[position(0_0)_(52_0);bbox(-52_20);level(2)]:The white pillar extends right (tip moves from (48,0) to (52,0), anchor at (0,0)).",
+   "[change]:[steps]:[count(44)_(43);level(2)]:The pink step bar at the top shrinks from the right (56→55 px)."
+  ],
+  "predicted_action_log": "Clicking the row 16–19 pad exactly reversed the row 24–27 pad's effect: the rows 1–19 3-edge slid back right (48→52) and the rows 28–35 left cells returned from 0 to 3. So those two 9 pads are an opposing up/down pair controlling one shutter, and I've now wasted two moves undoing myself — the 4 counter is up to 9. The four 9-pad groups (rows 16–19, 24–27, 36–39, 45–48) likely each drive one of the three 3-shutters, and progress probably means opening a 0 path so the 14 markers align. Next I should test an untried pad, e.g. row 38, to map which shutter it moves rather than re-toggling the pair I already know.",
+  "raw_response": "Clicking the row 16–19 pad exactly reversed the row 24–27 pad's effect: the rows 1–19 3-edge slid back right (48→52) and the rows 28–35 left cells returned from 0 to 3. So those two 9 pads are an opposing up/down pair controlling one shutter, and I've now wasted two moves undoing myself — the 4 counter is up to 9. The four 9-pad groups (rows 16–19, 24–27, 36–39, 45–48) likely each drive one of the three 3-shutters, and progress probably means opening a 0 path so the 14 markers align. Next I should test an untried pad, e.g. row 38, to map which shutter it moves rather than re-toggling the pair I already know.",
+  "seen_frame_idx": 24,
+  "seen_frame_hash": "f8d5af0c8484fba00cddbccc720f4f241e7b9828",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 26,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_dot_3w]:[position(20_52)_(16_52);bbox(6_6);level(2)]:The green ship moves from (20,52) to (16,52).",
+   "[extend]:[slot_6h8w]:[position(0_24)_(4_24);bbox(-4_16);level(2)]:The white pillar extends right (tip moves from (0,24) to (4,24), anchor at (0,24)).",
+   "[shrink]:[slot_4h10w]:[position(0_44)_(16_44);bbox(-16_20);level(2)]:The white pillar shrinks left (tip moves from (20,44) to (16,44), anchor at (0,44)).",
+   "[change]:[steps]:[count(43)_(42);level(2)]:The pink step bar at the top shrinks from the right (55→54 px)."
+  ],
+  "predicted_action_log": "The row 36–39 pad moved the bottom shutter's edge (and its 14/4 arrow) left by 4, from col 20 to col 16 — the wrong direction if the goal is to align that 14 marker with the fixed 14 pair at rows 41–44 cols 28–29. So the pads come in up/down pairs per shutter: rows 24–27 moves the top shutter left, rows 16–19 right; rows 36–39 moves the bottom shutter left, so rows 45–48 should move it right. Next I'll click the rows 45–48 pad to confirm rightward motion and start driving the bottom 14 toward col 28.",
+  "raw_response": "The row 36–39 pad moved the bottom shutter's edge (and its 14/4 arrow) left by 4, from col 20 to col 16 — the wrong direction if the goal is to align that 14 marker with the fixed 14 pair at rows 41–44 cols 28–29. So the pads come in up/down pairs per shutter: rows 24–27 moves the top shutter left, rows 16–19 right; rows 36–39 moves the bottom shutter left, so rows 45–48 should move it right. Next I'll click the rows 45–48 pad to confirm rightward motion and start driving the bottom 14 toward col 28.",
+  "seen_frame_idx": 25,
+  "seen_frame_hash": "dc807bbfd638c5452336bcac49d0651682ab8021",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 27,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_dot_3w]:[position(16_52)_(20_52);bbox(6_6);level(2)]:The green ship moves from (16,52) to (20,52).",
+   "[shrink]:[slot_6h8w]:[position(0_24)_(0_24);bbox(4_16);level(2)]:The white pillar shrinks left (tip moves from (4,24) to (0,24), anchor at (0,24)).",
+   "[extend]:[slot_4h10w]:[position(0_44)_(20_44);bbox(-20_20);level(2)]:The white pillar extends right (tip moves from (16,44) to (20,44), anchor at (0,44)).",
+   "[change]:[steps]:[count(42)_(41);level(2)]:The pink step bar at the top shrinks from the right (54→52 px)."
+  ],
+  "predicted_action_log": "Confirmed: the rows 45–48 pad moves the bottom shutter right (+4 cols, back to col 20), while rows 36–39 moves it left; the rows 28–35 left indicator cells toggle 0↔3 with these presses, likely showing which shutter is \"selected/latched.\" The bottom 14 arrow at cols 20–21 needs to reach cols 28–29 to line up with the fixed 14 stripe in rows 41–44, which is exactly two more right-presses. Each click also advances the top 4 counter leftward (54→52), so it's a move/budget meter — I should stop probing and just press rows 45–48 twice.",
+  "raw_response": "Confirmed: the rows 45–48 pad moves the bottom shutter right (+4 cols, back to col 20), while rows 36–39 moves it left; the rows 28–35 left indicator cells toggle 0↔3 with these presses, likely showing which shutter is \"selected/latched.\" The bottom 14 arrow at cols 20–21 needs to reach cols 28–29 to line up with the fixed 14 stripe in rows 41–44, which is exactly two more right-presses. Each click also advances the top 4 counter leftward (54→52), so it's a move/budget meter — I should stop probing and just press rows 45–48 twice.",
+  "seen_frame_idx": 26,
+  "seen_frame_hash": "553f35a001fdf5a213cfaddf5b567cb36cd8f3af",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 28,
+  "action_id": 4,
+  "actual_action_log": [
+   "[change]:[steps]:[count(41)_(40);level(2)]:The pink step bar at the top shrinks from the right (52→51 px)."
+  ],
+  "predicted_action_log": "The last click on the rows 45–48 pad produced no shutter movement — the bottom region's edge stayed at col 19/arrow at cols 20–21 — so that pad seems exhausted or capped, while the top-right 4 counter still ticked up (now starting col 51), meaning wasted actions still cost. Notably the rows 28–35 block is now uniformly 3, suggesting a selection/latch state changed with my clicks. Since clicking pads is no longer moving the shutter, I should test a directional simple input (ACTION4) to see if the latched shutter/arrow responds to right movement instead.",
+  "raw_response": "The last click on the rows 45–48 pad produced no shutter movement — the bottom region's edge stayed at col 19/arrow at cols 20–21 — so that pad seems exhausted or capped, while the top-right 4 counter still ticked up (now starting col 51), meaning wasted actions still cost. Notably the rows 28–35 block is now uniformly 3, suggesting a selection/latch state changed with my clicks. Since clicking pads is no longer moving the shutter, I should test a directional simple input (ACTION4) to see if the latched shutter/arrow responds to right movement instead.",
+  "seen_frame_idx": 27,
+  "seen_frame_hash": "d59162a1c50f80ab2f147eb4dabfee73e29cf225",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 29,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "Both my last two actions produced identical frames — ACTION4 changed nothing at all, and the top-right 4 counter stayed at col 51, so simple directional inputs appear inert and my earlier \"pad\" reading was wrong. The interactive elements are more likely the 14/4 glyphs themselves: the rows 53–58 cluster at cols 20–25 forms a right-pointing arrowhead (14 shaft at 20–21, 4 tip widening at 22–25), and the rows 41–44 14 stripe at cols 28–29 sits in the grey band as a target/slot. Next I should click directly on that arrow glyph (around x=23, y=55) rather than the left 9 blocks, to see if the arrow itself is the actuator.",
+  "raw_response": "Both my last two actions produced identical frames — ACTION4 changed nothing at all, and the top-right 4 counter stayed at col 51, so simple directional inputs appear inert and my earlier \"pad\" reading was wrong. The interactive elements are more likely the 14/4 glyphs themselves: the rows 53–58 cluster at cols 20–25 forms a right-pointing arrowhead (14 shaft at 20–21, 4 tip widening at 22–25), and the rows 41–44 14 stripe at cols 28–29 sits in the grey band as a target/slot. Next I should click directly on that arrow glyph (around x=23, y=55) rather than the left 9 blocks, to see if the arrow itself is the actuator.",
+  "seen_frame_idx": 28,
+  "seen_frame_hash": "d59162a1c50f80ab2f147eb4dabfee73e29cf225",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 30,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(40)_(39);level(2)]:The pink step bar at the top shrinks from the right (51→50 px)."
+  ],
+  "predicted_action_log": "The click on the arrowhead did register — the row‑0 counter of 4s extended one cell leftward (now from col 50 vs 51) — while ACTION4 produced literally no change, confirming only ACTION6 clicks are read and each click consumes one tick of that top bar. So the bar is likely a limited budget/timer growing toward the left, and I must stop probing blindly. Structurally the left edge has four candidate 9‑buttons (rows 16‑19, 24‑27, 36‑39, 44‑47) flanking two grey 5 rails (rows 20‑23, 40‑43) that each contain a 14 marker, so a 9‑button probably slides the 14 marker along its rail. I already tried the bottom button (2,46) with no visible effect, so next I'll test the button adjacent to the upper rail at (2,26) and watch the 14 at cols 28‑29 for movement.",
+  "raw_response": "The click on the arrowhead did register — the row‑0 counter of 4s extended one cell leftward (now from col 50 vs 51) — while ACTION4 produced literally no change, confirming only ACTION6 clicks are read and each click consumes one tick of that top bar. So the bar is likely a limited budget/timer growing toward the left, and I must stop probing blindly. Structurally the left edge has four candidate 9‑buttons (rows 16‑19, 24‑27, 36‑39, 44‑47) flanking two grey 5 rails (rows 20‑23, 40‑43) that each contain a 14 marker, so a 9‑button probably slides the 14 marker along its rail. I already tried the bottom button (2,46) with no visible effect, so next I'll test the button adjacent to the upper rail at (2,26) and watch the 14 at cols 28‑29 for movement.",
+  "seen_frame_idx": 29,
+  "seen_frame_hash": "5a55015b7fc1a810b1c8365f2bed2dbe6eaddc33",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 31,
+  "action_id": 6,
+  "actual_action_log": [
+   "[extend]:[slot_6h8w]:[position(0_24)_(4_24);bbox(-4_16);level(2)]:The white pillar extends right (tip moves from (0,24) to (4,24), anchor at (0,24)).",
+   "[shrink]:[slot_26h10w]:[position(0_0)_(48_0);bbox(-48_20);level(2)]:The white pillar shrinks left (tip moves from (52,0) to (48,0), anchor at (0,0)).",
+   "[change]:[steps]:[count(39)_(38);level(2)]:The pink step bar at the top shrinks from the right (50→49 px)."
+  ],
+  "predicted_action_log": "The click at (2,26) clearly did something real: the 9‑block region below it (rows 28–35, cols 0–3) flipped from 3 to 0, and the big right‑hand 3 panel in rows 1–19 jumped four columns leftward (edge 52 → 48), while the top 4 counter ticked one more. So the left‑edge 9 blocks are genuine buttons and pressing them fills/extends the right panel — the meter grew far more from this press than from my earlier arrow click. Next I'll press the top‑most 9 button at (2,18) to see whether each distinct button advances the panel again, watching both the rows 1–19 edge and whether that button's neighboring block greys out.",
+  "raw_response": "The click at (2,26) clearly did something real: the 9‑block region below it (rows 28–35, cols 0–3) flipped from 3 to 0, and the big right‑hand 3 panel in rows 1–19 jumped four columns leftward (edge 52 → 48), while the top 4 counter ticked one more. So the left‑edge 9 blocks are genuine buttons and pressing them fills/extends the right panel — the meter grew far more from this press than from my earlier arrow click. Next I'll press the top‑most 9 button at (2,18) to see whether each distinct button advances the panel again, watching both the rows 1–19 edge and whether that button's neighboring block greys out.",
+  "seen_frame_idx": 30,
+  "seen_frame_hash": "75768f7f18001fda6fb1e8162cbf053b9fe9eaf7",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 32,
+  "action_id": 6,
+  "actual_action_log": [
+   "[shrink]:[slot_6h8w]:[position(0_24)_(0_24);bbox(4_16);level(2)]:The white pillar shrinks left (tip moves from (4,24) to (0,24), anchor at (0,24)).",
+   "[extend]:[slot_26h10w]:[position(0_0)_(52_0);bbox(-52_20);level(2)]:The white pillar extends right (tip moves from (48,0) to (52,0), anchor at (0,0)).",
+   "[change]:[steps]:[count(38)_(37);level(2)]:The pink step bar at the top shrinks from the right (49→47 px)."
+  ],
+  "predicted_action_log": "Comparing frames, my (2,18) press exactly undid the (2,26) press: rows 28–35 cols 0–3 flipped back from 0 to 3, and the rows 1–19 right panel edge slid back from col 48 to col 52. So the paired 9 blocks flanking each grey rail act as opposing toggles (one opens a passage/lowers the panel, its partner closes it) — pressing them alternately just burns ticks off the row‑0 counter, which has now advanced from col 50 to 47. I've wasted two moves undoing myself, so I'll stop toggling that pair and instead test the lower button group at (2,38), watching whether the rows 40–43 rail's 14 marker (cols 28–29) shifts or the rows 41–44 panel edge at col 44 moves.",
+  "raw_response": "Comparing frames, my (2,18) press exactly undid the (2,26) press: rows 28–35 cols 0–3 flipped back from 0 to 3, and the rows 1–19 right panel edge slid back from col 48 to col 52. So the paired 9 blocks flanking each grey rail act as opposing toggles (one opens a passage/lowers the panel, its partner closes it) — pressing them alternately just burns ticks off the row‑0 counter, which has now advanced from col 50 to 47. I've wasted two moves undoing myself, so I'll stop toggling that pair and instead test the lower button group at (2,38), watching whether the rows 40–43 rail's 14 marker (cols 28–29) shifts or the rows 41–44 panel edge at col 44 moves.",
+  "seen_frame_idx": 31,
+  "seen_frame_hash": "9075ca46c5911edbf6634018cc4e67dd5d621148",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 33,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_dot_3w]:[position(20_52)_(16_52);bbox(6_6);level(2)]:The green ship moves from (20,52) to (16,52).",
+   "[extend]:[slot_6h8w]:[position(0_24)_(4_24);bbox(-4_16);level(2)]:The white pillar extends right (tip moves from (0,24) to (4,24), anchor at (0,24)).",
+   "[shrink]:[slot_4h10w]:[position(0_44)_(16_44);bbox(-16_20);level(2)]:The white pillar shrinks left (tip moves from (20,44) to (16,44), anchor at (0,44)).",
+   "[change]:[steps]:[count(37)_(36);level(2)]:The pink step bar at the top shrinks from the right (47→46 px)."
+  ],
+  "predicted_action_log": "The (2,38) press was productive: the whole lower panel (rows 44–63) slid four columns left, its 14/4 marker moving from cols 20–21 to 16–17, and rows 28–35 cols 0–3 flipped back to 0. So each button press shifts its associated panel leftward in 4‑wide steps, and the 14 markers are the things converging — the bottom 14 column is now only 16 cols from the left wall, while the mid‑rail 14 sits at cols 28–29 and the upper panel edge is at col 52. The row‑0 counter has crept from 49 to 46, so it's likely a move/time budget; I should keep pressing productive buttons in one direction rather than toggling. I'll press (2,38) again to advance the same lower panel another step.",
+  "raw_response": "The (2,38) press was productive: the whole lower panel (rows 44–63) slid four columns left, its 14/4 marker moving from cols 20–21 to 16–17, and rows 28–35 cols 0–3 flipped back to 0. So each button press shifts its associated panel leftward in 4‑wide steps, and the 14 markers are the things converging — the bottom 14 column is now only 16 cols from the left wall, while the mid‑rail 14 sits at cols 28–29 and the upper panel edge is at col 52. The row‑0 counter has crept from 49 to 46, so it's likely a move/time budget; I should keep pressing productive buttons in one direction rather than toggling. I'll press (2,38) again to advance the same lower panel another step.",
+  "seen_frame_idx": 32,
+  "seen_frame_hash": "0ba3052cd1397373b37d973aa673114548895c0f",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 34,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_dot_3w]:[position(16_52)_(12_52);bbox(6_6);level(2)]:The green ship moves from (16,52) to (12,52).",
+   "[extend]:[slot_6h8w]:[position(0_24)_(8_24);bbox(-8_16);level(2)]:The white pillar extends right (tip moves from (4,24) to (8,24), anchor at (0,24)).",
+   "[shrink]:[slot_4h10w]:[position(0_44)_(12_44);bbox(-12_20);level(2)]:The white pillar shrinks left (tip moves from (16,44) to (12,44), anchor at (0,44)).",
+   "[change]:[steps]:[count(36)_(35);level(2)]:The pink step bar at the top shrinks from the right (46→45 px)."
+  ],
+  "predicted_action_log": "Two consecutive (2,38) presses moved the bottom panel's 14/4 marker from cols 20→16→12, and simultaneously the middle band (rows 24–39) opened another 4 columns of 0-space (now 0 out to col 7). So this button reliably advances things leftward in 4-column steps, and nothing has reversed. The row‑0 top bar has ticked from 46 to 45, a slow drain, so continuing to press the same productive button is cheap. The 14 marker needs three more steps to reach the left wall, so I'll press (2,38) again.",
+  "raw_response": "Two consecutive (2,38) presses moved the bottom panel's 14/4 marker from cols 20→16→12, and simultaneously the middle band (rows 24–39) opened another 4 columns of 0-space (now 0 out to col 7). So this button reliably advances things leftward in 4-column steps, and nothing has reversed. The row‑0 top bar has ticked from 46 to 45, a slow drain, so continuing to press the same productive button is cheap. The 14 marker needs three more steps to reach the left wall, so I'll press (2,38) again.",
+  "seen_frame_idx": 33,
+  "seen_frame_hash": "7607fea1366552b2da7a5539d01c065c8dc4e1b0",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 35,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_dot_3w]:[position(12_52)_(8_52);bbox(6_6);level(2)]:The green ship moves from (12,52) to (8,52).",
+   "[extend]:[slot_6h8w]:[position(0_24)_(12_24);bbox(-12_16);level(2)]:The white pillar extends right (tip moves from (8,24) to (12,24), anchor at (0,24)).",
+   "[shrink]:[slot_4h10w]:[position(0_44)_(8_44);bbox(-8_20);level(2)]:The white pillar shrinks left (tip moves from (12,44) to (8,44), anchor at (0,44)).",
+   "[change]:[steps]:[count(35)_(34);level(2)]:The pink step bar at the top shrinks from the right (45→44 px)."
+  ],
+  "predicted_action_log": "Progress is consistent: the bottom panel's 14/4 marker has walked 20→16→12→8, so two more presses put it flush against the left wall at cols 0–1. Meanwhile the middle band (rows 24–39) gained another 4 columns of 0-space (now out to col 11), confirming both regions advance together with each (2,38) press. The row‑0 bar has shrunk one cell per action (44 now), so it's a per‑action budget with plenty of slack, but no reason to waste moves. I'll press (2,38) again.",
+  "raw_response": "Progress is consistent: the bottom panel's 14/4 marker has walked 20→16→12→8, so two more presses put it flush against the left wall at cols 0–1. Meanwhile the middle band (rows 24–39) gained another 4 columns of 0-space (now out to col 11), confirming both regions advance together with each (2,38) press. The row‑0 bar has shrunk one cell per action (44 now), so it's a per‑action budget with plenty of slack, but no reason to waste moves. I'll press (2,38) again.",
+  "seen_frame_idx": 34,
+  "seen_frame_hash": "6942f152dc447f8c849d38eabf2b87e2cd636aff",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 36,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_dot_3w]:[position(8_52)_(4_52);bbox(6_6);level(2)]:The green ship moves from (8,52) to (4,52).",
+   "[extend]:[slot_6h8w]:[position(0_24)_(16_24);bbox(-16_16);level(2)]:The white pillar extends right (tip moves from (12,24) to (16,24), anchor at (0,24)).",
+   "[shrink]:[slot_4h10w]:[position(0_44)_(4_44);bbox(-4_20);level(2)]:The white pillar shrinks left (tip moves from (8,44) to (4,44), anchor at (0,44)).",
+   "[change]:[steps]:[count(34)_(33);level(2)]:The pink step bar at the top shrinks from the right (44→42 px)."
+  ],
+  "predicted_action_log": "The 14/4 marker in the bottom band (rows 52–57) has stepped 12→8→4 and now sits at cols 4–5, with only the 4-wide 0/9 wall strip left to its left — one more press should seat it at cols 0–1. Notably the free 0-space behind it collapsed (3-fill advanced to col 4), so the corridor closes as the marker travels, meaning there's no going back. The middle band's marker region also advanced to col 15. Row‑0 bar is at 42, still ample. I'll press (2,38) once more to dock the bottom marker.",
+  "raw_response": "The 14/4 marker in the bottom band (rows 52–57) has stepped 12→8→4 and now sits at cols 4–5, with only the 4-wide 0/9 wall strip left to its left — one more press should seat it at cols 0–1. Notably the free 0-space behind it collapsed (3-fill advanced to col 4), so the corridor closes as the marker travels, meaning there's no going back. The middle band's marker region also advanced to col 15. Row‑0 bar is at 42, still ample. I'll press (2,38) once more to dock the bottom marker.",
+  "seen_frame_idx": 35,
+  "seen_frame_hash": "84fac786e7bbdcc753b13425e90150d091427224",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 37,
+  "action_id": 6,
+  "actual_action_log": [
+   "[move]:[joint_dot_3w]:[position(4_52)_(0_52);bbox(6_6);level(2)]:The green ship moves from (4,52) to (0,52).",
+   "[extend]:[slot_6h8w]:[position(0_24)_(20_24);bbox(-20_16);level(2)]:The white pillar extends right (tip moves from (16,24) to (20,24), anchor at (0,24)).",
+   "[shrink]:[slot_4h10w]:[position(0_44)_(0_44);bbox(4_20);level(2)]:The white pillar shrinks left (tip moves from (4,44) to (0,44), anchor at (0,44)).",
+   "[change]:[steps]:[count(33)_(32);level(2)]:The pink step bar at the top shrinks from the right (42→41 px)."
+  ],
+  "predicted_action_log": "The bottom marker has now docked at cols 0–1 and its entire band filled in with 3s, so that objective looks complete (though the score still reads 1 — it may register on the next tick). The middle band's fill front advanced again to col 19, so that region is the remaining active area, and the row‑0 budget bar is down to 41 cells — still plenty. I'll continue with (2,38) to keep driving the remaining band toward the left wall.",
+  "raw_response": "The bottom marker has now docked at cols 0–1 and its entire band filled in with 3s, so that objective looks complete (though the score still reads 1 — it may register on the next tick). The middle band's fill front advanced again to col 19, so that region is the remaining active area, and the row‑0 budget bar is down to 41 cells — still plenty. I'll continue with (2,38) to keep driving the remaining band toward the left wall.",
+  "seen_frame_idx": 36,
+  "seen_frame_hash": "175fd5aaafd88e2fa5fdbb60cd4dc44a790bd0f4",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 38,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(32)_(31);level(2)]:The pink step bar at the top shrinks from the right (41→40 px)."
+  ],
+  "predicted_action_log": "That press achieved nothing structurally — the middle band's fill front stayed at col 19 and the bottom marker is already docked; only the row‑0 budget bar ticked down (41→40), so (2,38) is now a dead click. The only remaining unresolved feature is the 14 marker at cols 28–29 in the 5-band rows 40–43, which hasn't budged all game. Next I should target that marker directly (or the empty 0-corridor left of col 20) rather than repeating the old spot, to avoid burning more of the shrinking budget.",
+  "raw_response": "That press achieved nothing structurally — the middle band's fill front stayed at col 19 and the bottom marker is already docked; only the row‑0 budget bar ticked down (41→40), so (2,38) is now a dead click. The only remaining unresolved feature is the 14 marker at cols 28–29 in the 5-band rows 40–43, which hasn't budged all game. Next I should target that marker directly (or the empty 0-corridor left of col 20) rather than repeating the old spot, to avoid burning more of the shrinking budget.",
+  "seen_frame_idx": 37,
+  "seen_frame_hash": "0923ab4f8750998dabc6005244a09cda43e4bcff",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 39,
+  "action_id": 3,
+  "actual_action_log": [
+   "[change]:[steps]:[count(31)_(30);level(2)]:The pink step bar at the top shrinks from the right (40→38 px)."
+  ],
+  "predicted_action_log": "Clicking the 14 marker did nothing either — the marker stayed at cols 28–29 and the middle band's fill front is still frozen at col 19, while the row‑0 budget dropped again (40→38, and it fell by 2 this time). That suggests ACTION6 clicks are simply consuming budget without effect here, so directional/simple inputs are more likely the real controls. Next I'll test ACTION3 (Left) to try to drive the fill front leftward toward col 0 instead of wasting more clicks.",
+  "raw_response": "Clicking the 14 marker did nothing either — the marker stayed at cols 28–29 and the middle band's fill front is still frozen at col 19, while the row‑0 budget dropped again (40→38, and it fell by 2 this time). That suggests ACTION6 clicks are simply consuming budget without effect here, so directional/simple inputs are more likely the real controls. Next I'll test ACTION3 (Left) to try to drive the fill front leftward toward col 0 instead of wasting more clicks.",
+  "seen_frame_idx": 38,
+  "seen_frame_hash": "681882fd5fd1771f5d41122a41aee7a406c2e6df",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 40,
+  "action_id": 5,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION3 (Left) was a complete no-op: the grid is byte-identical to the previous frame, and even the row‑0 budget bar didn't tick (still 7s to col 37, 4s from 38). So Left costs nothing but does nothing — the fill front at col 19, the 14 marker at cols 28–29, and the docked bottom-left 14/4 block are all unchanged. Since clicks burn budget and Left is inert, I should probe the other cheap simple inputs — ACTION5 (Enter/confirm) is the most likely to commit or advance the current selection.",
+  "raw_response": "ACTION3 (Left) was a complete no-op: the grid is byte-identical to the previous frame, and even the row‑0 budget bar didn't tick (still 7s to col 37, 4s from 38). So Left costs nothing but does nothing — the fill front at col 19, the 14 marker at cols 28–29, and the docked bottom-left 14/4 block are all unchanged. Since clicks burn budget and Left is inert, I should probe the other cheap simple inputs — ACTION5 (Enter/confirm) is the most likely to commit or advance the current selection.",
+  "seen_frame_idx": 39,
+  "seen_frame_hash": "681882fd5fd1771f5d41122a41aee7a406c2e6df",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 41,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was also a pure no-op — the frame is byte-for-byte identical again, and the row‑0 budget bar didn't tick (7s still to col 37). So both Left and Enter are inert, meaning the only inputs that have registered anything so far are clicks, which each burned 1–2 budget units. Before spending more budget on clicks, I should finish the cheap probe set: ACTION1/2/4 remain untested, and vertical movement is plausible given the horizontal band structure (rows 16–19, 20–23, 24–27 etc.). I'll try ACTION4 (Right) next, since the fill fronts all advance rightward and that direction matches the layout's grain.",
+  "raw_response": "ACTION5 was also a pure no-op — the frame is byte-for-byte identical again, and the row‑0 budget bar didn't tick (7s still to col 37). So both Left and Enter are inert, meaning the only inputs that have registered anything so far are clicks, which each burned 1–2 budget units. Before spending more budget on clicks, I should finish the cheap probe set: ACTION1/2/4 remain untested, and vertical movement is plausible given the horizontal band structure (rows 16–19, 20–23, 24–27 etc.). I'll try ACTION4 (Right) next, since the fill fronts all advance rightward and that direction matches the layout's grain.",
+  "seen_frame_idx": 40,
+  "seen_frame_hash": "681882fd5fd1771f5d41122a41aee7a406c2e6df",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 42,
+  "action_id": 6,
+  "actual_action_log": [],
+  "predicted_action_log": "All three tested simple inputs (Left, Right, Enter) are confirmed no-ops — identical frames, no tick on the row‑0 budget bar (7s to col 37). This is almost certainly a click-driven puzzle where only ACTION6 registers, so further simple-action probing wastes turns; at most I'd try ACTION1/2 once, but the evidence says don't. The distinctive interactive candidates are the two 14-colored markers: the vertical 14 pair at cols 28–29 spanning rows 40–43 (embedded in a 5 divider band) and the 14/4 block at cols 0–3, rows 52–57. Since the 14 in the 5-band is the only anomaly inside an otherwise uniform divider, I'll click it directly at (29,41) to test whether 14 tiles are the actionable handles.",
+  "raw_response": "All three tested simple inputs (Left, Right, Enter) are confirmed no-ops — identical frames, no tick on the row‑0 budget bar (7s to col 37). This is almost certainly a click-driven puzzle where only ACTION6 registers, so further simple-action probing wastes turns; at most I'd try ACTION1/2 once, but the evidence says don't. The distinctive interactive candidates are the two 14-colored markers: the vertical 14 pair at cols 28–29 spanning rows 40–43 (embedded in a 5 divider band) and the 14/4 block at cols 0–3, rows 52–57. Since the 14 in the 5-band is the only anomaly inside an otherwise uniform divider, I'll click it directly at (29,41) to test whether 14 tiles are the actionable handles.",
+  "seen_frame_idx": 41,
+  "seen_frame_hash": "681882fd5fd1771f5d41122a41aee7a406c2e6df",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 43,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(30)_(29);level(2)]:The pink step bar at the top shrinks from the right (38→37 px)."
+  ],
+  "predicted_action_log": "Clicking the 14 pair at (29,41) produced zero change — no cell diff and no tick on the row‑0 bar (7s still ending at col 37), same as the three dead simple inputs. So 14 tiles in the 5‑divider band are not handles, and my earlier assumption that clicks reliably cost budget looks wrong too; some clicks are simply ignored. The frame is best read as a stack of horizontal bands whose 3‑colored fill fronts start at very different columns (52 for rows 1–19, 56 for rows 20–23, 20 for rows 24–39, 44 for rows 40–43, 4 for rows 44–47, full for rows 48+), with 9‑blocks at cols 0–3 marking certain bands. The other 14 anomaly — the 14/4 block at cols 0–3, rows 52–57 — sits in the fully-filled region and is the remaining untested candidate, so I'll click it at (1,54) next.",
+  "raw_response": "Clicking the 14 pair at (29,41) produced zero change — no cell diff and no tick on the row‑0 bar (7s still ending at col 37), same as the three dead simple inputs. So 14 tiles in the 5‑divider band are not handles, and my earlier assumption that clicks reliably cost budget looks wrong too; some clicks are simply ignored. The frame is best read as a stack of horizontal bands whose 3‑colored fill fronts start at very different columns (52 for rows 1–19, 56 for rows 20–23, 20 for rows 24–39, 44 for rows 40–43, 4 for rows 44–47, full for rows 48+), with 9‑blocks at cols 0–3 marking certain bands. The other 14 anomaly — the 14/4 block at cols 0–3, rows 52–57 — sits in the fully-filled region and is the remaining untested candidate, so I'll click it at (1,54) next.",
+  "seen_frame_idx": 42,
+  "seen_frame_hash": "b32b315f4c3aa88a4da7a19f5fd3831414664a85",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 44,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(29)_(28);level(2)]:The pink step bar at the top shrinks from the right (37→36 px)."
+  ],
+  "predicted_action_log": "Confirmed the key mechanic: the row‑0 bar is a click budget, and it only ticks on ACTION6 — 7s ended at col 37 initially, col 36 after my click on (29,41), and col 35 now after (1,54). So clicks cost time, simple actions are free no‑ops, and I have ~36 clicks left. Both 14 markers are inert. The real structure is a bottom‑up flood of 3: fill fronts per band are col 52 (rows 1–19), 56 (rows 20–23), 20 (rows 24–39), 44 (rows 40–43), 4 (rows 44–47), and total from row 48 down — so lower bands are nearly consumed and I likely lose when the flood reaches the top. The untested distinctive objects are the 9 blocks at cols 0–3 (rows 16–19, 24–27, 36–39, 44–47), which flank the open 0 corridors; I'll click one at (1,17) to see if they act as gates or valves.",
+  "raw_response": "Confirmed the key mechanic: the row‑0 bar is a click budget, and it only ticks on ACTION6 — 7s ended at col 37 initially, col 36 after my click on (29,41), and col 35 now after (1,54). So clicks cost time, simple actions are free no‑ops, and I have ~36 clicks left. Both 14 markers are inert. The real structure is a bottom‑up flood of 3: fill fronts per band are col 52 (rows 1–19), 56 (rows 20–23), 20 (rows 24–39), 44 (rows 40–43), 4 (rows 44–47), and total from row 48 down — so lower bands are nearly consumed and I likely lose when the flood reaches the top. The untested distinctive objects are the 9 blocks at cols 0–3 (rows 16–19, 24–27, 36–39, 44–47), which flank the open 0 corridors; I'll click one at (1,17) to see if they act as gates or valves.",
+  "seen_frame_idx": 43,
+  "seen_frame_hash": "b63f43f8c8ab4a7e321a26fda4c7ab89cc8b6a88",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 45,
+  "action_id": 6,
+  "actual_action_log": [
+   "[shrink]:[slot_6h8w]:[position(0_24)_(16_24);bbox(-16_16);level(2)]:The white pillar shrinks left (tip moves from (20,24) to (16,24), anchor at (0,24)).",
+   "[extend]:[slot_26h10w]:[position(0_0)_(56_0);bbox(-56_20);level(2)]:The white pillar extends right (tip moves from (52,0) to (56,0), anchor at (0,0)).",
+   "[change]:[steps]:[count(28)_(27);level(2)]:The pink step bar at the top shrinks from the right (36→35 px)."
+  ],
+  "predicted_action_log": "Important discovery: clicking the 9 block at (1,17) actually moved fill — the top band's 3‑front retreated from col 52 to 56 (4 columns of 3 removed from rows 1–19) while the rows 24–39 band's front advanced from col 20 to 16 (4 columns gained). So the 9 blocks at cols 0–3 are functional valves: pressing one appears to transfer a 4‑column slug of 3 out of its own band and into the next band down, and the budget bar ticked again (7s now end at col 34, ~34 clicks left). The 5 rows are solid walls separating bands, and the 9 pads sit adjacent to the 0 corridors that the 3 flows through. I'll press the same pad at (1,17) again to confirm the transfer is repeatable and directional before planning where to dump the fill.",
+  "raw_response": "Important discovery: clicking the 9 block at (1,17) actually moved fill — the top band's 3‑front retreated from col 52 to 56 (4 columns of 3 removed from rows 1–19) while the rows 24–39 band's front advanced from col 20 to 16 (4 columns gained). So the 9 blocks at cols 0–3 are functional valves: pressing one appears to transfer a 4‑column slug of 3 out of its own band and into the next band down, and the budget bar ticked again (7s now end at col 34, ~34 clicks left). The 5 rows are solid walls separating bands, and the 9 pads sit adjacent to the 0 corridors that the 3 flows through. I'll press the same pad at (1,17) again to confirm the transfer is repeatable and directional before planning where to dump the fill.",
+  "seen_frame_idx": 44,
+  "seen_frame_hash": "a65353938d2eddc41c8c6ac2b2c7990c38589bc3",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 46,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(27)_(26);level(2)]:The pink step bar at the top shrinks from the right (35→33 px)."
+  ],
+  "predicted_action_log": "Wasted click: pressing (1,17) a second time produced an identical grid — no fill moved, only the budget advanced (7s now end at col 32, ~32 clicks left). So each 9 pad appears to be a one-shot valve, or at least won't re-fire while its band's state is unchanged; repeating the same pad is pure loss. The distinct pads are the row‑groups 16–19 (used), 24–27, 36–39, and 44–47, plus the 14/4 stack at rows 52–57. Since the first press pulled 3 out of the top band (my likely lose condition) and pushed it into the row 24–39 band, I should test the next untouched pad at (1,25) to see whether it continues draining downward toward the already‑saturated bottom.",
+  "raw_response": "Wasted click: pressing (1,17) a second time produced an identical grid — no fill moved, only the budget advanced (7s now end at col 32, ~32 clicks left). So each 9 pad appears to be a one-shot valve, or at least won't re-fire while its band's state is unchanged; repeating the same pad is pure loss. The distinct pads are the row‑groups 16–19 (used), 24–27, 36–39, and 44–47, plus the 14/4 stack at rows 52–57. Since the first press pulled 3 out of the top band (my likely lose condition) and pushed it into the row 24–39 band, I should test the next untouched pad at (1,25) to see whether it continues draining downward toward the already‑saturated bottom.",
+  "seen_frame_idx": 45,
+  "seen_frame_hash": "417a555e40b65aebe3835cac643b773ab88acb44",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 47,
+  "action_id": 6,
+  "actual_action_log": [
+   "[extend]:[slot_6h8w]:[position(0_24)_(20_24);bbox(-20_16);level(2)]:The white pillar extends right (tip moves from (16,24) to (20,24), anchor at (0,24)).",
+   "[shrink]:[slot_26h10w]:[position(0_0)_(52_0);bbox(-52_20);level(2)]:The white pillar shrinks left (tip moves from (56,0) to (52,0), anchor at (0,0)).",
+   "[change]:[steps]:[count(26)_(25);level(2)]:The pink step bar at the top shrinks from the right (33→32 px)."
+  ],
+  "predicted_action_log": "Critical realization: the two presses cancel each other. Pressing the top pad (1,17) drained rows 1–19 (front 52→56) and filled the middle band (20→16); pressing the middle pad (1,25) did the exact reverse (top 56→52, middle 16→20). So each 9 pad transfers a 4-column slug of 3 between its band and the neighboring band, and alternating between adjacent pads just oscillates — I've burned 3 clicks for zero net progress (budget now ~31, 7s end at col 31). I must stop ping-ponging and probe a pad in a different band: the rows 36–39 pad, which borders the 5 wall containing the 14 markers at cols 28–29, is the most likely lever toward the 14 targets, so I'll click (1,37).",
+  "raw_response": "Critical realization: the two presses cancel each other. Pressing the top pad (1,17) drained rows 1–19 (front 52→56) and filled the middle band (20→16); pressing the middle pad (1,25) did the exact reverse (top 56→52, middle 16→20). So each 9 pad transfers a 4-column slug of 3 between its band and the neighboring band, and alternating between adjacent pads just oscillates — I've burned 3 clicks for zero net progress (budget now ~31, 7s end at col 31). I must stop ping-ponging and probe a pad in a different band: the rows 36–39 pad, which borders the 5 wall containing the 14 markers at cols 28–29, is the most likely lever toward the 14 targets, so I'll click (1,37).",
+  "seen_frame_idx": 46,
+  "seen_frame_hash": "1c185359d4ad41a94650cc350272a50ad12b18bf",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 48,
+  "action_id": 6,
+  "actual_action_log": [
+   "[change]:[steps]:[count(25)_(24);level(2)]:The pink step bar at the top shrinks from the right (32→31 px)."
+  ],
+  "predicted_action_log": "Another dead click: (1,37) produced zero change in the grid — the rows 24–39 band and everything else are identical, only the 7 budget bar shrank (now ending at col 31, ~30 clicks left). So the 9 pads are not all live; the 36–39 pad appears inert while the 16–19 and 24–27 pads only toggle 3 back and forth between their two bands. Pressing 9 pads is a trap that just burns the timer. The unique, untouched features are the 14 markers — the 4-tall block at cols 28–29 in the 5 wall (rows 40–43) and the 6-tall 14/4 stack at cols 0–1 (rows 52–57); since score went up once already, those 14s are likely the real targets/switches. I'll click the 14 marker at (28,41) next.",
+  "raw_response": "Another dead click: (1,37) produced zero change in the grid — the rows 24–39 band and everything else are identical, only the 7 budget bar shrank (now ending at col 31, ~30 clicks left). So the 9 pads are not all live; the 36–39 pad appears inert while the 16–19 and 24–27 pads only toggle 3 back and forth between their two bands. Pressing 9 pads is a trap that just burns the timer. The unique, untouched features are the 14 markers — the 4-tall block at cols 28–29 in the 5 wall (rows 40–43) and the 6-tall 14/4 stack at cols 0–1 (rows 52–57); since score went up once already, those 14s are likely the real targets/switches. I'll click the 14 marker at (28,41) next.",
+  "seen_frame_idx": 47,
+  "seen_frame_hash": "3ae30a09e00abe5f208a1629f29de62c20fd259d",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 49,
+  "action_id": 5,
+  "actual_action_log": [
+   "[change]:[steps]:[count(24)_(23);level(2)]:The pink step bar at the top shrinks from the right (31→29 px)."
+  ],
+  "predicted_action_log": "Clicking the 14 block at (28,41) changed nothing either — grid is byte-identical to last frame, only the 7 budget bar shrank again (now ends at col 29, ~28 clicks left). So both the wall 14s and the row-36 9 pad are inert, and the only pads that do anything (rows 16–19, 24–27) merely swap a 4-column slug of 3 between adjacent bands, which cancels out. Clicking is clearly not the primary control channel; I've spent 5 actions and gained nothing since the first score. The left-edge 14/4 stack at rows 52–57 with the 4-bulge at cols 4–5 looks like a directional indicator/selector rather than a button. I should stop clicking and test the simple inputs — ACTION5 (Enter/Space) to see if it confirms/advances a selection, then arrows to move it.",
+  "raw_response": "Clicking the 14 block at (28,41) changed nothing either — grid is byte-identical to last frame, only the 7 budget bar shrank again (now ends at col 29, ~28 clicks left). So both the wall 14s and the row-36 9 pad are inert, and the only pads that do anything (rows 16–19, 24–27) merely swap a 4-column slug of 3 between adjacent bands, which cancels out. Clicking is clearly not the primary control channel; I've spent 5 actions and gained nothing since the first score. The left-edge 14/4 stack at rows 52–57 with the 4-bulge at cols 4–5 looks like a directional indicator/selector rather than a button. I should stop clicking and test the simple inputs — ACTION5 (Enter/Space) to see if it confirms/advances a selection, then arrows to move it.",
+  "seen_frame_idx": 48,
+  "seen_frame_hash": "9d50432eae37ce2b8f2c48cd6c5ebb3ca432a9c1",
+  "level": 2,
+  "is_transition_step": false
+ },
+ {
+  "step": 50,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was completely inert *and* free — the 7 budget bar still ends at col 29, unchanged from last turn, whereas each ACTION6 click shortened it by one. That's an important discovery: only clicks consume the budget, so simple directional inputs cost nothing and can be probed safely. Nothing else moved in the grid, so Enter isn't the confirm key here. Next I'll try ACTION4 (Right) to see if any arrow moves the 3/0 boundary or the 14 markers without spending budget.",
+  "raw_response": "ACTION5 was completely inert *and* free — the 7 budget bar still ends at col 29, unchanged from last turn, whereas each ACTION6 click shortened it by one. That's an important discovery: only clicks consume the budget, so simple directional inputs cost nothing and can be probed safely. Nothing else moved in the grid, so Enter isn't the confirm key here. Next I'll try ACTION4 (Right) to see if any arrow moves the 3/0 boundary or the 14 markers without spending budget.",
+  "seen_frame_idx": 49,
+  "seen_frame_hash": "9d50432eae37ce2b8f2c48cd6c5ebb3ca432a9c1",
+  "level": 2,
+  "is_transition_step": false
+ }
+]

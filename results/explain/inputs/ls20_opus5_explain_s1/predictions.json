@@ -1,0 +1,673 @@
+[
+ {
+  "step": 2,
+  "action_id": 0,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_45)_(39_45);bbox(5_5);level(1)]:The player moves from (34,45) to (39,45).",
+   "[change]:[steps]:[count(42)_(41);level(1)]:The yellow step bar at the bottom shrinks from the left (42→41 px)."
+  ],
+  "predicted_action_log": "The key change: my 5-wide block that was at cols 34–38 (rows 44–46 colored 12, rows 47–49 colored 9) shifted right by exactly 5 columns to cols 39–43. So ACTION4 moves that 12/9 block right, one block-width (5 cells) per press — that block is my controllable piece, not the 0/1 marker. The 0/1 arrow-like marker at rows 31–33, cols 20–22 stayed completely still, so it's likely a signpost/hint (it looks like a directional indicator, possibly pointing left/down).\n\nAlso notable: the bottom 11-colored bar lost one segment — cells (row 60, col 13) and (row 61, col 13) flipped from 11 to 3, meaning that long bar is a move/fuel counter that depletes one unit per action. That means I must minimize actions or I'll run out. Nothing else changed (legends at top-right and bottom-left with their 9 patterns are static reference templates).\n\nWorking theory: the 12/9 block is a paint/stamp piece I must maneuver to reproduce the 9-pattern shown in the legends, or drive it to a goal location. Next I'll try ACTION1 (Up) to confirm vertical movement is also 5 cells and learn whether the 12 half indicates facing/direction.",
+  "raw_response": "The key change: my 5-wide block that was at cols 34–38 (rows 44–46 colored 12, rows 47–49 colored 9) shifted right by exactly 5 columns to cols 39–43. So ACTION4 moves that 12/9 block right, one block-width (5 cells) per press — that block is my controllable piece, not the 0/1 marker. The 0/1 arrow-like marker at rows 31–33, cols 20–22 stayed completely still, so it's likely a signpost/hint (it looks like a directional indicator, possibly pointing left/down).\n\nAlso notable: the bottom 11-colored bar lost one segment — cells (row 60, col 13) and (row 61, col 13) flipped from 11 to 3, meaning that long bar is a move/fuel counter that depletes one unit per action. That means I must minimize actions or I'll run out. Nothing else changed (legends at top-right and bottom-left with their 9 patterns are static reference templates).\n\nWorking theory: the 12/9 block is a paint/stamp piece I must maneuver to reproduce the 9-pattern shown in the legends, or drive it to a goal location. Next I'll try ACTION1 (Up) to confirm vertical movement is also 5 cells and learn whether the 12 half indicates facing/direction.",
+  "seen_frame_idx": 1,
+  "seen_frame_hash": "078aa0d41d52b23e50b7b0f15d920d2feb5c3b87",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 3,
+  "action_id": 3,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was a complete no-op: the 12/9 block stayed at rows 44–49, cols 39–43, no colors toggled, and critically the fuel/move bar at rows 60–61 did NOT deplete further (col 13 is still 3, cols 14–54 still 11). So only directional moves cost a unit; Space/Enter does nothing in this state, meaning it's not a \"confirm/stamp\" button yet — I wasted a turn but no resource.\n\nRevised read of the board: the block is 5 cells wide, and there's a 5-wide vertical corridor at cols 34–38 running from row 17 down to row 24 into the big arena, leading up into the framed box at rows 8–16 (which holds a 9-pattern template). The block STARTED aligned at cols 34–38 — exactly under that corridor — so my ACTION4 right-move pushed it out of alignment. Movement appears to snap in 5-cell steps, so I need one ACTION3 (left) to re-align to cols 34–38 before heading up.\n\nAlso note the block's own coloring: top 2 rows are 12, bottom 3 rows are 9 — this partial fill likely represents progress/how much of the target 9-pattern is complete, matching the 9-templates in the two legend boxes. Next I'll press ACTION3 to restore column alignment with the corridor.",
+  "raw_response": "ACTION5 was a complete no-op: the 12/9 block stayed at rows 44–49, cols 39–43, no colors toggled, and critically the fuel/move bar at rows 60–61 did NOT deplete further (col 13 is still 3, cols 14–54 still 11). So only directional moves cost a unit; Space/Enter does nothing in this state, meaning it's not a \"confirm/stamp\" button yet — I wasted a turn but no resource.\n\nRevised read of the board: the block is 5 cells wide, and there's a 5-wide vertical corridor at cols 34–38 running from row 17 down to row 24 into the big arena, leading up into the framed box at rows 8–16 (which holds a 9-pattern template). The block STARTED aligned at cols 34–38 — exactly under that corridor — so my ACTION4 right-move pushed it out of alignment. Movement appears to snap in 5-cell steps, so I need one ACTION3 (left) to re-align to cols 34–38 before heading up.\n\nAlso note the block's own coloring: top 2 rows are 12, bottom 3 rows are 9 — this partial fill likely represents progress/how much of the target 9-pattern is complete, matching the 9-templates in the two legend boxes. Next I'll press ACTION3 to restore column alignment with the corridor.",
+  "seen_frame_idx": 2,
+  "seen_frame_hash": "078aa0d41d52b23e50b7b0f15d920d2feb5c3b87",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 4,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(39_45)_(34_45);bbox(5_5);level(1)]:The player moves from (39,45) to (34,45).",
+   "[change]:[steps]:[count(41)_(40);level(1)]:The yellow step bar at the bottom shrinks from the left (41→40 px)."
+  ],
+  "predicted_action_log": "Confirmed: ACTION3 moved the block left exactly 5 columns, from cols 39–43 back to cols 34–38 (rows 44–48), so it now sits in the same column band as the narrow 5-wide corridor that runs up from row 24 to row 17 into the framed template box at rows 8–16. The block is 5×5: top two rows are 12, bottom three rows are 9 — unchanged, so color didn't toggle from the move.\n\nAlso the fuel/move bar shrank again: (row 60–61, col 14) flipped from 11 to 3, so the 11-bar now starts at col 15. That's two units consumed by my two directional moves, while ACTION5 cost nothing — confirming 11-cells = remaining moves (~41 left) and that only ACTION1–4 spend them.\n\nThe 0/1 marker at rows 31–33, cols 20–22 remains frozen and is in a separate left chamber, so it's decor/hint, not an actor. My plan: press ACTION1 to drive the block north through the cols 34–38 corridor toward the framed 9-pattern box, which I suspect is the goal/delivery slot. I'll watch whether vertical steps are also 5 cells and whether the 12 rows convert to 9 as I approach.",
+  "raw_response": "Confirmed: ACTION3 moved the block left exactly 5 columns, from cols 39–43 back to cols 34–38 (rows 44–48), so it now sits in the same column band as the narrow 5-wide corridor that runs up from row 24 to row 17 into the framed template box at rows 8–16. The block is 5×5: top two rows are 12, bottom three rows are 9 — unchanged, so color didn't toggle from the move.\n\nAlso the fuel/move bar shrank again: (row 60–61, col 14) flipped from 11 to 3, so the 11-bar now starts at col 15. That's two units consumed by my two directional moves, while ACTION5 cost nothing — confirming 11-cells = remaining moves (~41 left) and that only ACTION1–4 spend them.\n\nThe 0/1 marker at rows 31–33, cols 20–22 remains frozen and is in a separate left chamber, so it's decor/hint, not an actor. My plan: press ACTION1 to drive the block north through the cols 34–38 corridor toward the framed 9-pattern box, which I suspect is the goal/delivery slot. I'll watch whether vertical steps are also 5 cells and whether the 12 rows convert to 9 as I approach.",
+  "seen_frame_idx": 3,
+  "seen_frame_hash": "be7bc50dec3a999f69ae69613a7aa038e52b69b1",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 5,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_45)_(34_40);bbox(5_5);level(1)]:The player moves from (34,45) to (34,40).",
+   "[change]:[steps]:[count(40)_(39);level(1)]:The yellow step bar at the bottom shrinks from the left (40→39 px)."
+  ],
+  "predicted_action_log": "The block moved UP by 4 rows this time (from rows 44–48 to rows 40–44), staying in cols 34–38, and it cost one more fuel unit (col 15 in the row 60–61 bar flipped 11→3, so the bar now starts at col 16, ~39 units left). Note the step size was 4, not 5 — so vertical steps may be 4 while horizontal snaps were 5, or step size varies; I should track exact deltas rather than assume.\n\nColors are unchanged: rows 40–41 are still 12 and rows 42–44 still 9, so nothing toggled by moving. The path ahead in cols 34–38 is clear 3-floor all the way from row 39 up through the big arena (rows 25–39) and into the narrow 5-wide corridor at rows 17–24, which feeds the framed box at rows 8–16 containing the 9-pattern template. That's ~7–8 more upward steps if each is 4 rows.\n\nI'll press ACTION1 again to keep climbing and confirm the step size, watching for any color change as the block enters the corridor mouth at row 24.",
+  "raw_response": "The block moved UP by 4 rows this time (from rows 44–48 to rows 40–44), staying in cols 34–38, and it cost one more fuel unit (col 15 in the row 60–61 bar flipped 11→3, so the bar now starts at col 16, ~39 units left). Note the step size was 4, not 5 — so vertical steps may be 4 while horizontal snaps were 5, or step size varies; I should track exact deltas rather than assume.\n\nColors are unchanged: rows 40–41 are still 12 and rows 42–44 still 9, so nothing toggled by moving. The path ahead in cols 34–38 is clear 3-floor all the way from row 39 up through the big arena (rows 25–39) and into the narrow 5-wide corridor at rows 17–24, which feeds the framed box at rows 8–16 containing the 9-pattern template. That's ~7–8 more upward steps if each is 4 rows.\n\nI'll press ACTION1 again to keep climbing and confirm the step size, watching for any color change as the block enters the corridor mouth at row 24.",
+  "seen_frame_idx": 4,
+  "seen_frame_hash": "a06f75a007385baeac837270559736e7ea0dc8f3",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 6,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_40)_(34_35);bbox(5_5);level(1)]:The player moves from (34,40) to (34,35).",
+   "[change]:[steps]:[count(39)_(38);level(1)]:The yellow step bar at the bottom shrinks from the left (39→38 px)."
+  ],
+  "predicted_action_log": "The block advanced UP 5 rows this time (rows 40–44 → rows 35–39), still in cols 34–38, and one more fuel cell was eaten (col 16 flipped 11→3, bar now starts at col 17, ~38 units left). So vertical steps are inconsistent: 4 then 5 — likely the move snaps to grid boundaries rather than a fixed offset.\n\nColors still unchanged (rows 35–36 = 12, rows 37–39 = 9), so movement alone never recolors the block; a toggle must come from ACTION5 or from entering a special tile.\n\nPath check upward in cols 34–38: rows 30–34 are open 3, rows 25–29 are open 3, and the corridor rows 17–24 is exactly cols 34–38 — a perfect fit for the 5-wide block, which strongly suggests the corridor is the intended delivery chute into the framed box at rows 8–16. That box's interior (cols 33–39) holds a 9-pattern (row 11 cols 35–37, row 12 col 37, row 13 cols 35 & 37) that likely specifies the shape/colors I must present.\n\nI'll continue with ACTION1 to reach the corridor mouth, then reassess whether I need ACTION5 to convert the 12 rows to 9 before entering.",
+  "raw_response": "The block advanced UP 5 rows this time (rows 40–44 → rows 35–39), still in cols 34–38, and one more fuel cell was eaten (col 16 flipped 11→3, bar now starts at col 17, ~38 units left). So vertical steps are inconsistent: 4 then 5 — likely the move snaps to grid boundaries rather than a fixed offset.\n\nColors still unchanged (rows 35–36 = 12, rows 37–39 = 9), so movement alone never recolors the block; a toggle must come from ACTION5 or from entering a special tile.\n\nPath check upward in cols 34–38: rows 30–34 are open 3, rows 25–29 are open 3, and the corridor rows 17–24 is exactly cols 34–38 — a perfect fit for the 5-wide block, which strongly suggests the corridor is the intended delivery chute into the framed box at rows 8–16. That box's interior (cols 33–39) holds a 9-pattern (row 11 cols 35–37, row 12 col 37, row 13 cols 35 & 37) that likely specifies the shape/colors I must present.\n\nI'll continue with ACTION1 to reach the corridor mouth, then reassess whether I need ACTION5 to convert the 12 rows to 9 before entering.",
+  "seen_frame_idx": 5,
+  "seen_frame_hash": "204602a2f1e24f027ee0ac6f901550c7ab14c945",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 7,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_35)_(34_30);bbox(5_5);level(1)]:The player moves from (34,35) to (34,30).",
+   "[change]:[steps]:[count(38)_(37);level(1)]:The yellow step bar at the bottom shrinks from the left (38→37 px)."
+  ],
+  "predicted_action_log": "The block advanced UP another 5 rows (rows 35–39 → rows 30–34), still in cols 34–38, and one more fuel cell was consumed (col 17 flipped 11→3; bar now starts at col 18, ~37 units left). Step size has now been 5,5 after an initial 4, so I'll assume 5 per press.\n\nColors held constant again (rows 30–31 = 12, rows 32–34 = 9), confirming plain movement never recolors it. The small 0/1 glyph cluster at rows 31–33, cols 20–22 also stayed static, so it's decoration or a legend, not an active agent.\n\nAhead: rows 25–29 in cols 34–38 are open 3, so the next press lands me at rows 25–29; then rows 20–24 and 17–19 put me inside the 5-wide chute leading to the framed template box (rows 8–16). Two more ACTION1 presses should reach the chute mouth, where I'll compare my 12/9 stripe layout against the box's 9-pattern before committing.",
+  "raw_response": "The block advanced UP another 5 rows (rows 35–39 → rows 30–34), still in cols 34–38, and one more fuel cell was consumed (col 17 flipped 11→3; bar now starts at col 18, ~37 units left). Step size has now been 5,5 after an initial 4, so I'll assume 5 per press.\n\nColors held constant again (rows 30–31 = 12, rows 32–34 = 9), confirming plain movement never recolors it. The small 0/1 glyph cluster at rows 31–33, cols 20–22 also stayed static, so it's decoration or a legend, not an active agent.\n\nAhead: rows 25–29 in cols 34–38 are open 3, so the next press lands me at rows 25–29; then rows 20–24 and 17–19 put me inside the 5-wide chute leading to the framed template box (rows 8–16). Two more ACTION1 presses should reach the chute mouth, where I'll compare my 12/9 stripe layout against the box's 9-pattern before committing.",
+  "seen_frame_idx": 6,
+  "seen_frame_hash": "5b539dd9cc1d02ac13e23458daf02e05462be67c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 8,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_30)_(34_25);bbox(5_5);level(1)]:The player moves from (34,30) to (34,25).",
+   "[change]:[steps]:[count(37)_(36);level(1)]:The yellow step bar at the bottom shrinks from the left (37→36 px)."
+  ],
+  "predicted_action_log": "The block moved UP 5 more rows (rows 30–34 → rows 25–29) in cols 34–38, and another fuel cell was eaten (col 18 flipped 11→3; bar now starts at col 19, ~36 units left). Step size is consistently 5 now, and colors again stayed fixed (two 12 rows on top, three 9 rows below).\n\nNote the block just passed the wide horizontal band at rows 25–29 and is now sitting flush at the chute entrance: rows 17–24 in cols 34–38 form the exact 5-wide channel, so the next ACTION1 should carry me to rows 20–24, fully inside the chute with no lateral freedom.\n\nImportant mismatch to solve: the template box interior (rows 9–15, cols 33–39) shows 9s only at row 11 cols 35–37, row 12 col 37, row 13 cols 35 & 37 — a sparse pattern, whereas my payload is a solid 5×5 of 12/9 stripes. Since plain moves never recolor, ACTION5 is the only untested mechanic and likely toggles/carves the pattern. I'll advance once more into the chute, then try ACTION5 to see if the block's coloring changes before it reaches the box.",
+  "raw_response": "The block moved UP 5 more rows (rows 30–34 → rows 25–29) in cols 34–38, and another fuel cell was eaten (col 18 flipped 11→3; bar now starts at col 19, ~36 units left). Step size is consistently 5 now, and colors again stayed fixed (two 12 rows on top, three 9 rows below).\n\nNote the block just passed the wide horizontal band at rows 25–29 and is now sitting flush at the chute entrance: rows 17–24 in cols 34–38 form the exact 5-wide channel, so the next ACTION1 should carry me to rows 20–24, fully inside the chute with no lateral freedom.\n\nImportant mismatch to solve: the template box interior (rows 9–15, cols 33–39) shows 9s only at row 11 cols 35–37, row 12 col 37, row 13 cols 35 & 37 — a sparse pattern, whereas my payload is a solid 5×5 of 12/9 stripes. Since plain moves never recolor, ACTION5 is the only untested mechanic and likely toggles/carves the pattern. I'll advance once more into the chute, then try ACTION5 to see if the block's coloring changes before it reaches the box.",
+  "seen_frame_idx": 7,
+  "seen_frame_hash": "2c4ee1ecdab280598e588139e8e76a3eb34671a8",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 9,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_25)_(34_20);bbox(5_5);level(1)]:The player moves from (34,25) to (34,20).",
+   "[change]:[steps]:[count(36)_(35);level(1)]:The yellow step bar at the bottom shrinks from the left (36→35 px)."
+  ],
+  "predicted_action_log": "The block advanced UP 5 rows again (rows 25–29 → rows 20–24, still cols 34–38) and one more fuel cell was eaten (col 19 flipped 11→3; bar starts at col 20, ~35 left). Colors again unchanged: rows 20–21 are 12, rows 22–24 are 9.\n\nNotable change: the chute cells the block now occupies are surrounded by 4 rather than 3 — the block has cleared the big 3 band and only rows 17–19 of the 5-wide chute (cols 34–38) remain between it and the template box. So the next ACTION1 (5 rows) would land it at rows 15–19, pushing its top two rows into the box's interior/border at rows 15–16 — a partial entry that may clip the frame at row 16.\n\nThe box interior (rows 9–15, cols 33–39) has 9s only at row 11 cols 35–37, row 12 col 37, row 13 cols 35 & 37, while my payload is a solid 5×5 of 12/9 stripes — still mismatched. Since movement never recolors, I should test ACTION5 now, while safely inside the chute, to see if it reshapes/stamps the pattern before I commit to entering the frame.",
+  "raw_response": "The block advanced UP 5 rows again (rows 25–29 → rows 20–24, still cols 34–38) and one more fuel cell was eaten (col 19 flipped 11→3; bar starts at col 20, ~35 left). Colors again unchanged: rows 20–21 are 12, rows 22–24 are 9.\n\nNotable change: the chute cells the block now occupies are surrounded by 4 rather than 3 — the block has cleared the big 3 band and only rows 17–19 of the 5-wide chute (cols 34–38) remain between it and the template box. So the next ACTION1 (5 rows) would land it at rows 15–19, pushing its top two rows into the box's interior/border at rows 15–16 — a partial entry that may clip the frame at row 16.\n\nThe box interior (rows 9–15, cols 33–39) has 9s only at row 11 cols 35–37, row 12 col 37, row 13 cols 35 & 37, while my payload is a solid 5×5 of 12/9 stripes — still mismatched. Since movement never recolors, I should test ACTION5 now, while safely inside the chute, to see if it reshapes/stamps the pattern before I commit to entering the frame.",
+  "seen_frame_idx": 8,
+  "seen_frame_hash": "fb00b077b37c0165af0febdb503e21f3244bafc4",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 10,
+  "action_id": 1,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 produced no change at all: the block is still at rows 20–24, cols 34–38, colors identical (two 12 rows, three 9 rows), and the fuel bar still starts at col 20 (~35 left) — so ACTION5 is a no-op here and, importantly, cost no fuel. That rules out Enter/Space as a recolor or stamp mechanic at this position.\n\nConclusion: payload colors are fixed and only movement matters, so the 9-pattern inside the template box at rows 9–15 is likely just a decorative target marker rather than a shape I must match. The chute above me (rows 17–19, cols 34–38) is clear, with the box border at row 16 and interior rows 9–15.\n\nSince only 3 rows of chute remain but steps are 5 rows, the next ACTION1 should carry the block to rows 15–19, pushing its top row into the box interior — I'll advance UP and watch whether it passes cleanly through the row-16 border or gets blocked/clipped.",
+  "raw_response": "ACTION5 produced no change at all: the block is still at rows 20–24, cols 34–38, colors identical (two 12 rows, three 9 rows), and the fuel bar still starts at col 20 (~35 left) — so ACTION5 is a no-op here and, importantly, cost no fuel. That rules out Enter/Space as a recolor or stamp mechanic at this position.\n\nConclusion: payload colors are fixed and only movement matters, so the 9-pattern inside the template box at rows 9–15 is likely just a decorative target marker rather than a shape I must match. The chute above me (rows 17–19, cols 34–38) is clear, with the box border at row 16 and interior rows 9–15.\n\nSince only 3 rows of chute remain but steps are 5 rows, the next ACTION1 should carry the block to rows 15–19, pushing its top row into the box interior — I'll advance UP and watch whether it passes cleanly through the row-16 border or gets blocked/clipped.",
+  "seen_frame_idx": 9,
+  "seen_frame_hash": "fb00b077b37c0165af0febdb503e21f3244bafc4",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 11,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_20)_(34_15);bbox(5_5);level(1)]:The player moves from (34,20) to (34,15).",
+   "[change]:[steps]:[count(35)_(34);level(1)]:The yellow step bar at the bottom shrinks from the left (35→34 px)."
+  ],
+  "predicted_action_log": "The block advanced UP 5 rows again (rows 20–24 → rows 15–19, cols 34–38), and another fuel cell was consumed (col 20 flipped 11→3; bar now starts at col 21, ~34 left). Crucially, it entered the frame cleanly: its top two 12-rows now sit at row 15 (inside the box interior, flanked by 5s at cols 33/39) and row 16 (overwriting that segment of the box's bottom 3-border), while the three 9-rows trail at rows 17–19. No color change and no collision/blocking occurred.\n\nSo the box border is passable and the block simply overlays it — reinforcing that this is a delivery task, not a shape-matching one. The box interior spans rows 9–15; one more ACTION1 (5 rows) would put the block at rows 10–14, fully inside the interior with a one-row gap at row 9, which looks like the natural seated position.\n\nNext action: ACTION1 to seat the block fully inside the frame, then check whether the score increments or the state flips to WIN.",
+  "raw_response": "The block advanced UP 5 rows again (rows 20–24 → rows 15–19, cols 34–38), and another fuel cell was consumed (col 20 flipped 11→3; bar now starts at col 21, ~34 left). Crucially, it entered the frame cleanly: its top two 12-rows now sit at row 15 (inside the box interior, flanked by 5s at cols 33/39) and row 16 (overwriting that segment of the box's bottom 3-border), while the three 9-rows trail at rows 17–19. No color change and no collision/blocking occurred.\n\nSo the box border is passable and the block simply overlays it — reinforcing that this is a delivery task, not a shape-matching one. The box interior spans rows 9–15; one more ACTION1 (5 rows) would put the block at rows 10–14, fully inside the interior with a one-row gap at row 9, which looks like the natural seated position.\n\nNext action: ACTION1 to seat the block fully inside the frame, then check whether the score increments or the state flips to WIN.",
+  "seen_frame_idx": 10,
+  "seen_frame_hash": "ccb08990ce2f807b64992bc1f78a9643cfc367e7",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 12,
+  "action_id": 4,
+  "actual_action_log": [
+   "[bright]:[goal_highlight_frame]:[state(flash);position(1_53);bbox(10_10);level(1)]:The marker at (1,53) flashes white."
+  ],
+  "predicted_action_log": "No movement this time: the block stayed at rows 15–19 (top 12-rows at rows 15–16, 9-rows at 17–19), yet a fuel cell was still consumed (col 20 flipped 11→3; bar now starts at col 21, ~33 left). So ACTION1 is now blocked and wasting fuel.\n\nThe big new signal is animated: this Frame contains 6 grids, and in grids 0–4 the entire lower-left panel (rows 53–62, cols 1–10) recolored from 5 to 0 (black), then reverted to 5 in grid 5. That panel's 9-glyph pattern is unchanged inside it — it's a reference/indicator that just flashed dark, which reads as a rejection/error blink rather than a scoring event (score still 0).\n\nInterpretation: the block cannot rise past row 15 in its current column/config, and the flash is telling me the attempt was invalid — probably the payload's shape/colors must line up with the 9-marks inside the box (rows 11–13, cols 35–37) or with the left panel's glyph. Blindly repeating ACTION1 will just burn fuel, so next I'll test a lateral shift with ACTION4 (right) to see if the block can be re-aligned and whether horizontal moves also cost fuel.",
+  "raw_response": "No movement this time: the block stayed at rows 15–19 (top 12-rows at rows 15–16, 9-rows at 17–19), yet a fuel cell was still consumed (col 20 flipped 11→3; bar now starts at col 21, ~33 left). So ACTION1 is now blocked and wasting fuel.\n\nThe big new signal is animated: this Frame contains 6 grids, and in grids 0–4 the entire lower-left panel (rows 53–62, cols 1–10) recolored from 5 to 0 (black), then reverted to 5 in grid 5. That panel's 9-glyph pattern is unchanged inside it — it's a reference/indicator that just flashed dark, which reads as a rejection/error blink rather than a scoring event (score still 0).\n\nInterpretation: the block cannot rise past row 15 in its current column/config, and the flash is telling me the attempt was invalid — probably the payload's shape/colors must line up with the 9-marks inside the box (rows 11–13, cols 35–37) or with the left panel's glyph. Blindly repeating ACTION1 will just burn fuel, so next I'll test a lateral shift with ACTION4 (right) to see if the block can be re-aligned and whether horizontal moves also cost fuel.",
+  "seen_frame_idx": 11,
+  "seen_frame_hash": "4d3491cc48fff9ab7f96054f2262fd5e5131e75a",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 13,
+  "action_id": 5,
+  "actual_action_log": [
+   "[change]:[steps]:[count(34)_(33);level(1)]:The yellow step bar at the bottom shrinks from the left (34→33 px)."
+  ],
+  "predicted_action_log": "ACTION4 produced no movement at all: the block is still at rows 15–19, cols 34–38 (12-rows at 15–16, 9-rows at 17–19), identical to last frame. The only change is another fuel cell burned — col 21 flipped 11→3, so the bar now starts at col 22 with ~32 cells left. The left-panel glyph stayed 5-colored this time (no black flash), so no rejection blink accompanied the ignored move.\n\nKey conclusion: both ACTION1 (up) and ACTION4 (right) are now no-ops that still cost fuel, so the block is locked in place — it's already at its terminal seated position abutting the box's bottom border. Continuing to nudge directions will drain fuel to zero for nothing.\n\nSince the piece appears seated but the score hasn't incremented, the delivery likely needs an explicit commit/confirm. Next I'll try ACTION5 (Enter/Space) to attempt to lock in or submit the placement; if that also changes nothing, I'll switch to ACTION6 clicks targeting the box interior or the left indicator panel.",
+  "raw_response": "ACTION4 produced no movement at all: the block is still at rows 15–19, cols 34–38 (12-rows at 15–16, 9-rows at 17–19), identical to last frame. The only change is another fuel cell burned — col 21 flipped 11→3, so the bar now starts at col 22 with ~32 cells left. The left-panel glyph stayed 5-colored this time (no black flash), so no rejection blink accompanied the ignored move.\n\nKey conclusion: both ACTION1 (up) and ACTION4 (right) are now no-ops that still cost fuel, so the block is locked in place — it's already at its terminal seated position abutting the box's bottom border. Continuing to nudge directions will drain fuel to zero for nothing.\n\nSince the piece appears seated but the score hasn't incremented, the delivery likely needs an explicit commit/confirm. Next I'll try ACTION5 (Enter/Space) to attempt to lock in or submit the placement; if that also changes nothing, I'll switch to ACTION6 clicks targeting the box interior or the left indicator panel.",
+  "seen_frame_idx": 12,
+  "seen_frame_hash": "e15dfe40088266b491170f033fa9ba9882529920",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 14,
+  "action_id": 3,
+  "actual_action_log": [],
+  "predicted_action_log": "No change whatsoever this turn: the block is still parked at rows 15–19 / cols 34–38, and — importantly — the fuel bar did NOT shrink. Row 61 still runs 3s from col 13 to col 21 with 11s starting at col 22, exactly as before, so ACTION5 was a free no-op that consumed nothing. That's a useful discovery: Enter/Space is inert here, and only directional moves debit fuel.\n\nAlso note the lower-left panel is still 5-colored (it kept the lighter background it flipped to two frames ago rather than reverting to 0), and the 9-glyph inside it is unchanged. The box at rows 8–16 with its 9-marks at rows 11–13 and the 12/9 payload rows are all static.\n\nSince up and right are both blocked no-ops that waste fuel, and Enter does nothing, the remaining untested directions are down and left. ACTION3 (left) is the more promising, since the box's interior 9-marks sit at cols 35–37 while my 12-block spans 34–38 — a leftward nudge may be the alignment the puzzle wants. I'll try ACTION3 next.",
+  "raw_response": "No change whatsoever this turn: the block is still parked at rows 15–19 / cols 34–38, and — importantly — the fuel bar did NOT shrink. Row 61 still runs 3s from col 13 to col 21 with 11s starting at col 22, exactly as before, so ACTION5 was a free no-op that consumed nothing. That's a useful discovery: Enter/Space is inert here, and only directional moves debit fuel.\n\nAlso note the lower-left panel is still 5-colored (it kept the lighter background it flipped to two frames ago rather than reverting to 0), and the 9-glyph inside it is unchanged. The box at rows 8–16 with its 9-marks at rows 11–13 and the 12/9 payload rows are all static.\n\nSince up and right are both blocked no-ops that waste fuel, and Enter does nothing, the remaining untested directions are down and left. ACTION3 (left) is the more promising, since the box's interior 9-marks sit at cols 35–37 while my 12-block spans 34–38 — a leftward nudge may be the alignment the puzzle wants. I'll try ACTION3 next.",
+  "seen_frame_idx": 13,
+  "seen_frame_hash": "e15dfe40088266b491170f033fa9ba9882529920",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 15,
+  "action_id": 2,
+  "actual_action_log": [
+   "[change]:[steps]:[count(33)_(32);level(1)]:The yellow step bar at the bottom shrinks from the left (33→32 px)."
+  ],
+  "predicted_action_log": "ACTION3 also burned fuel without moving anything: the bar's leading cell col 22 flipped 11→3, so the fuel now starts at col 23 (~31 cells left), yet the 12-block is still exactly at rows 15–16 / cols 34–38 and the 9-target still at rows 17–19 / cols 34–38. Nothing else in the grid changed — box borders, the 9-marks at rows 11–13, the left panels and the 8-triplets at cols 56–63 are all identical.\n\nSo the tally is now: up, right, and left all cost fuel and do nothing; Enter is free and does nothing. That leaves down (ACTION2) as the only directional move never tried, and it's also the only geometrically sensible one — the 12-block sits directly above a same-width (5-wide) 9-colored slot at rows 17–19, which looks exactly like the destination it should drop into.\n\nI'll spend one action on ACTION2. If the block shifts down into the 9-slot, that confirms gravity/down is the live axis and I'll keep pressing down to seat it; if the fuel drops with no movement again, then no directional input is accepted and the real interaction must be ACTION6 clicks (likely on the box interior or the left glyph panels), which is where I'll pivot immediately rather than draining more fuel.",
+  "raw_response": "ACTION3 also burned fuel without moving anything: the bar's leading cell col 22 flipped 11→3, so the fuel now starts at col 23 (~31 cells left), yet the 12-block is still exactly at rows 15–16 / cols 34–38 and the 9-target still at rows 17–19 / cols 34–38. Nothing else in the grid changed — box borders, the 9-marks at rows 11–13, the left panels and the 8-triplets at cols 56–63 are all identical.\n\nSo the tally is now: up, right, and left all cost fuel and do nothing; Enter is free and does nothing. That leaves down (ACTION2) as the only directional move never tried, and it's also the only geometrically sensible one — the 12-block sits directly above a same-width (5-wide) 9-colored slot at rows 17–19, which looks exactly like the destination it should drop into.\n\nI'll spend one action on ACTION2. If the block shifts down into the 9-slot, that confirms gravity/down is the live axis and I'll keep pressing down to seat it; if the fuel drops with no movement again, then no directional input is accepted and the real interaction must be ACTION6 clicks (likely on the box interior or the left glyph panels), which is where I'll pivot immediately rather than draining more fuel.",
+  "seen_frame_idx": 14,
+  "seen_frame_hash": "8ff8e60e58768935969f277d3f6075722e477a1a",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 16,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_15)_(34_20);bbox(5_5);level(1)]:The player moves from (34,15) to (34,20).",
+   "[change]:[steps]:[count(32)_(31);level(1)]:The yellow step bar at the bottom shrinks from the left (32→31 px)."
+  ],
+  "predicted_action_log": "Big breakthrough — ACTION2 is the live input. The 12-block moved DOWN 5 rows, from rows 15–16 to rows 20–21 (cols 34–38 unchanged), exiting the box: the box's bottom edge at row 16 is now a solid 3-border (cols 32–40) and rows 17–19 that the block vacated turned from 9 to plain 3. Meanwhile the 9-region shifted from rows 17–19 to rows 22–24, i.e. the 9s sit directly *below* the block again — so the 9s look like a projected landing/shadow marker of the block's next hop, not a static goal. Fuel ticked one cell: row 61's 11-run now begins at col 24 instead of 23 (~30 left).\n\nConclusion: each ACTION2 costs 1 fuel and advances the block one \"step\" (5 rows) along a downward track, with the 9-shadow previewing the next stop. The corridor below is the big 3-field (rows 25–49) with a notable gap/channel at cols 29–33 and the 0/1 glyph cluster near rows 31–33 cols 20–22, which may be a hazard or a switch. Since up/left/right were confirmed dead here, I'll keep committing to ACTION2 to ride the block down and watch whether the 9-shadow keeps leading it toward the bottom panels.",
+  "raw_response": "Big breakthrough — ACTION2 is the live input. The 12-block moved DOWN 5 rows, from rows 15–16 to rows 20–21 (cols 34–38 unchanged), exiting the box: the box's bottom edge at row 16 is now a solid 3-border (cols 32–40) and rows 17–19 that the block vacated turned from 9 to plain 3. Meanwhile the 9-region shifted from rows 17–19 to rows 22–24, i.e. the 9s sit directly *below* the block again — so the 9s look like a projected landing/shadow marker of the block's next hop, not a static goal. Fuel ticked one cell: row 61's 11-run now begins at col 24 instead of 23 (~30 left).\n\nConclusion: each ACTION2 costs 1 fuel and advances the block one \"step\" (5 rows) along a downward track, with the 9-shadow previewing the next stop. The corridor below is the big 3-field (rows 25–49) with a notable gap/channel at cols 29–33 and the 0/1 glyph cluster near rows 31–33 cols 20–22, which may be a hazard or a switch. Since up/left/right were confirmed dead here, I'll keep committing to ACTION2 to ride the block down and watch whether the 9-shadow keeps leading it toward the bottom panels.",
+  "seen_frame_idx": 15,
+  "seen_frame_hash": "28a67f579084b7a88cec8d2f1c032e823800643c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 17,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_20)_(34_25);bbox(5_5);level(1)]:The player moves from (34,20) to (34,25).",
+   "[change]:[steps]:[count(31)_(30);level(1)]:The yellow step bar at the bottom shrinks from the left (31→30 px)."
+  ],
+  "predicted_action_log": "Confirmed pattern: ACTION2 advanced the block another 5 rows, from rows 20–21 to rows 25–26 (still cols 34–38), and the 9-shadow again jumped to sit right beneath it at rows 27–29. The rows it vacated (17–24) are now plain 3 track, and the block has entered the large 3-field, which conveniently has a 5-wide clear column at cols 34–38 all the way down. Fuel ticked one more: row 61's 11-run now starts at col 25 (~29 cells remaining).\n\nSo each ACTION2 = 1 fuel = 5 rows of descent, and the 9-shadow is a reliable preview of the landing zone. The block's column (34–38) stays inside 3-terrain past the row 30–39 band (where the gap at cols 29–33 is off to the left and irrelevant) and continues through rows 40–49, so there's no obstacle in the next few hops. The 0/1 glyph cluster at rows 31–33 / cols 20–22 is far left of my column, so it isn't a threat right now.\n\nAt 5 rows per action, reaching the bottom track around row 49–50 takes roughly 4–5 more presses, well within fuel. I'll keep pressing ACTION2 and watch for the moment the 9-shadow stops advancing or the block reaches the row-59/61 panel area, which is likely the goal region (possibly tied to the 8-triplets at cols 56–63).",
+  "raw_response": "Confirmed pattern: ACTION2 advanced the block another 5 rows, from rows 20–21 to rows 25–26 (still cols 34–38), and the 9-shadow again jumped to sit right beneath it at rows 27–29. The rows it vacated (17–24) are now plain 3 track, and the block has entered the large 3-field, which conveniently has a 5-wide clear column at cols 34–38 all the way down. Fuel ticked one more: row 61's 11-run now starts at col 25 (~29 cells remaining).\n\nSo each ACTION2 = 1 fuel = 5 rows of descent, and the 9-shadow is a reliable preview of the landing zone. The block's column (34–38) stays inside 3-terrain past the row 30–39 band (where the gap at cols 29–33 is off to the left and irrelevant) and continues through rows 40–49, so there's no obstacle in the next few hops. The 0/1 glyph cluster at rows 31–33 / cols 20–22 is far left of my column, so it isn't a threat right now.\n\nAt 5 rows per action, reaching the bottom track around row 49–50 takes roughly 4–5 more presses, well within fuel. I'll keep pressing ACTION2 and watch for the moment the 9-shadow stops advancing or the block reaches the row-59/61 panel area, which is likely the goal region (possibly tied to the 8-triplets at cols 56–63).",
+  "seen_frame_idx": 16,
+  "seen_frame_hash": "59f1fafc5f97ae2514c57b1cf8acc8e6c3cfbe33",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 18,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_25)_(34_30);bbox(5_5);level(1)]:The player moves from (34,25) to (34,30).",
+   "[change]:[steps]:[count(30)_(29);level(1)]:The yellow step bar at the bottom shrinks from the left (30→29 px)."
+  ],
+  "predicted_action_log": "Same clean pattern for a third time: the 12-block descended 5 rows from rows 25–26 to rows 30–31 (cols 34–38 fixed), and the 9-shadow followed to rows 32–34 directly below it. Rows 25–29 that it left behind reverted to uniform 3 track. Fuel ticked once more — row 61's 11-run now begins at col 26 (~28 cells left), confirming exactly 1 fuel per 5-row hop.\n\nImportantly, the block is now in the band (rows 30–39) where cols 29–33 are 4-void, but the block occupies cols 34–38, which is solid 3 on both this row-set and all the way down to row 49, so the void channel to its immediate left is not blocking. The 0/1 glyph cluster (rows 31–33, cols 20–22) is unchanged and sits on the far side of that void, so it appears inert/decorative from my lane.\n\nRemaining descent to the bottom of the 3-field (~row 49) is about 4 more hops, then the row 59–61 panel with the 11 fuel bar and 8-triplets. Fuel is ample. I'll press ACTION2 again and watch whether anything changes when the block crosses row 40 (where the left column narrows to cols 19–23) or reaches row 49.",
+  "raw_response": "Same clean pattern for a third time: the 12-block descended 5 rows from rows 25–26 to rows 30–31 (cols 34–38 fixed), and the 9-shadow followed to rows 32–34 directly below it. Rows 25–29 that it left behind reverted to uniform 3 track. Fuel ticked once more — row 61's 11-run now begins at col 26 (~28 cells left), confirming exactly 1 fuel per 5-row hop.\n\nImportantly, the block is now in the band (rows 30–39) where cols 29–33 are 4-void, but the block occupies cols 34–38, which is solid 3 on both this row-set and all the way down to row 49, so the void channel to its immediate left is not blocking. The 0/1 glyph cluster (rows 31–33, cols 20–22) is unchanged and sits on the far side of that void, so it appears inert/decorative from my lane.\n\nRemaining descent to the bottom of the 3-field (~row 49) is about 4 more hops, then the row 59–61 panel with the 11 fuel bar and 8-triplets. Fuel is ample. I'll press ACTION2 again and watch whether anything changes when the block crosses row 40 (where the left column narrows to cols 19–23) or reaches row 49.",
+  "seen_frame_idx": 17,
+  "seen_frame_hash": "af2e99bee67901197fbbee3c96ad4a5aeb2f046f",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 19,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_30)_(34_35);bbox(5_5);level(1)]:The player moves from (34,30) to (34,35).",
+   "[change]:[steps]:[count(29)_(28);level(1)]:The yellow step bar at the bottom shrinks from the left (29→28 px)."
+  ],
+  "predicted_action_log": "The block advanced 5 more rows, from rows 30–31 to rows 35–36 (cols 34–38 unchanged), with the 9-shadow shifting to rows 37–39 right beneath it. Rows 30–34 it vacated reverted to plain 3, and fuel ticked again: row 61's 11-run now begins at col 27 (~27 cells left). Everything else — the 0/1 glyph cluster at rows 31–33/cols 20–22, the top 9-pattern panel, the bottom 8-triplets — is static.\n\nKey upcoming detail: the 9-shadow now reaches row 39, the last row of the current band. Below that, rows 40–44 are void (4) at cols 24–33 but still solid 3 at cols 34–53, so my lane stays intact for the next hop to rows 40–41. The 3-field ends at row 49, however, with rows 50–51 being all 4 — so in roughly 2–3 more hops I'll hit the boundary, and that's where either a goal trigger or a fall happens.\n\nI'll take one more ACTION2 to land at rows 40–41 and inspect whether the shadow still previews a legal landing (rows 42–44) or whether the preview stops/changes color, which would signal I need a different action (perhaps ACTION5 or a lateral move) before the row-49 edge.",
+  "raw_response": "The block advanced 5 more rows, from rows 30–31 to rows 35–36 (cols 34–38 unchanged), with the 9-shadow shifting to rows 37–39 right beneath it. Rows 30–34 it vacated reverted to plain 3, and fuel ticked again: row 61's 11-run now begins at col 27 (~27 cells left). Everything else — the 0/1 glyph cluster at rows 31–33/cols 20–22, the top 9-pattern panel, the bottom 8-triplets — is static.\n\nKey upcoming detail: the 9-shadow now reaches row 39, the last row of the current band. Below that, rows 40–44 are void (4) at cols 24–33 but still solid 3 at cols 34–53, so my lane stays intact for the next hop to rows 40–41. The 3-field ends at row 49, however, with rows 50–51 being all 4 — so in roughly 2–3 more hops I'll hit the boundary, and that's where either a goal trigger or a fall happens.\n\nI'll take one more ACTION2 to land at rows 40–41 and inspect whether the shadow still previews a legal landing (rows 42–44) or whether the preview stops/changes color, which would signal I need a different action (perhaps ACTION5 or a lateral move) before the row-49 edge.",
+  "seen_frame_idx": 18,
+  "seen_frame_hash": "59a5ceadb17eeb1713e9a930dd052c22c6c739dc",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 20,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_35)_(34_40);bbox(5_5);level(1)]:The player moves from (34,35) to (34,40).",
+   "[change]:[steps]:[count(28)_(27);level(1)]:The yellow step bar at the bottom shrinks from the left (28→27 px)."
+  ],
+  "predicted_action_log": "Fourth identical hop: the 12-block moved down 5 rows from rows 35–36 to rows 40–41 (cols 34–38 fixed), with its 9-shadow now at rows 42–44. Rows 35–39 reverted to plain 3, and the fuel bar shortened once more — row 61's 11-run now starts at col 28 (~26 cells remaining), confirming the steady 1-fuel-per-hop cost.\n\nNotably the block crossed the row-40 boundary without any problem even though that band narrows the left corridor to cols 19–23 and voids cols 24–33; my lane at cols 34–38 remained solid 3 and the shadow rendered normally, so the void columns are irrelevant to me. The 0/1 glyph cluster still hasn't moved.\n\nThe critical moment is next: one more hop lands me at rows 45–46 with shadow at 47–49, which is exactly the last row of the 3-field (rows 50–51 are entirely 4). So this hop should be safe, but the one after that would push into empty space. I'll press ACTION2 now and then examine whether the shadow disappears or changes color at the row-49 edge before committing further.",
+  "raw_response": "Fourth identical hop: the 12-block moved down 5 rows from rows 35–36 to rows 40–41 (cols 34–38 fixed), with its 9-shadow now at rows 42–44. Rows 35–39 reverted to plain 3, and the fuel bar shortened once more — row 61's 11-run now starts at col 28 (~26 cells remaining), confirming the steady 1-fuel-per-hop cost.\n\nNotably the block crossed the row-40 boundary without any problem even though that band narrows the left corridor to cols 19–23 and voids cols 24–33; my lane at cols 34–38 remained solid 3 and the shadow rendered normally, so the void columns are irrelevant to me. The 0/1 glyph cluster still hasn't moved.\n\nThe critical moment is next: one more hop lands me at rows 45–46 with shadow at 47–49, which is exactly the last row of the 3-field (rows 50–51 are entirely 4). So this hop should be safe, but the one after that would push into empty space. I'll press ACTION2 now and then examine whether the shadow disappears or changes color at the row-49 edge before committing further.",
+  "seen_frame_idx": 19,
+  "seen_frame_hash": "ec0b01d7dd295ce835cab58ef916a73f65a3e68d",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 21,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_40)_(34_45);bbox(5_5);level(1)]:The player moves from (34,40) to (34,45).",
+   "[change]:[steps]:[count(27)_(26);level(1)]:The yellow step bar at the bottom shrinks from the left (27→26 px)."
+  ],
+  "predicted_action_log": "Fifth hop: the 12-block moved down 5 rows from rows 40–41 to rows 45–46, shadow now at rows 47–49, and fuel ticked again (row 61's 11-run starts at col 29, ~25 left). Importantly, the band I've entered is wider — rows 45–49 are now solid 3 continuously from col 19 through col 53, with the col 24–33 void that existed at rows 40–44 gone.\n\nThis is the last safe band: rows 50–51 are entirely 4, so another ACTION2 would push the block off the 3-field and likely cause a fall/GAME_OVER. The shadow already fills rows 47–49 exactly to the edge, which reads as \"bottom reached.\"\n\nSince vertical progress is exhausted, the next move should not be ACTION2. The two panels (top frame rows 8–16 and bottom-left rows 53–62) both display 9-patterns that look like target/goal templates, and my block's own shadow is 9-colored, hinting the goal is to place/commit the block. I'll try ACTION5 to lock or trigger placement at this bottom edge rather than risk stepping into the void.",
+  "raw_response": "Fifth hop: the 12-block moved down 5 rows from rows 40–41 to rows 45–46, shadow now at rows 47–49, and fuel ticked again (row 61's 11-run starts at col 29, ~25 left). Importantly, the band I've entered is wider — rows 45–49 are now solid 3 continuously from col 19 through col 53, with the col 24–33 void that existed at rows 40–44 gone.\n\nThis is the last safe band: rows 50–51 are entirely 4, so another ACTION2 would push the block off the 3-field and likely cause a fall/GAME_OVER. The shadow already fills rows 47–49 exactly to the edge, which reads as \"bottom reached.\"\n\nSince vertical progress is exhausted, the next move should not be ACTION2. The two panels (top frame rows 8–16 and bottom-left rows 53–62) both display 9-patterns that look like target/goal templates, and my block's own shadow is 9-colored, hinting the goal is to place/commit the block. I'll try ACTION5 to lock or trigger placement at this bottom edge rather than risk stepping into the void.",
+  "seen_frame_idx": 20,
+  "seen_frame_hash": "b4508add9560d96f3107ed73dc768012f1daf4bb",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 22,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was a complete no-op: the frame is byte-identical to the previous one — 12-block still at rows 45–46 (cols 34–38), 9-shadow still rows 47–49, and crucially the fuel bar did **not** shrink (row 61's 11-run still starts at col 29, ~25 left). So Enter/Space isn't bound to anything here, and it cost me nothing but a turn — no placement/commit mechanic exists at this position.\n\nSince down is exhausted (rows 50–51 are all 4) and ACTION5 is inert, the only untested inputs are lateral (ACTION3/ACTION4) and up (ACTION1). The current band rows 45–49 is solid 3 from col 19 all the way to col 53, so there's wide open room to the right (cols 39–53) and to the left (cols 19–33) without any void to fall into — lateral movement is safe to probe right now.\n\nI'll press ACTION4 to test whether the block shifts right and whether lateral moves also cost fuel; that tells me if horizontal alignment (perhaps toward a target column) is the actual objective rather than pure descent.",
+  "raw_response": "ACTION5 was a complete no-op: the frame is byte-identical to the previous one — 12-block still at rows 45–46 (cols 34–38), 9-shadow still rows 47–49, and crucially the fuel bar did **not** shrink (row 61's 11-run still starts at col 29, ~25 left). So Enter/Space isn't bound to anything here, and it cost me nothing but a turn — no placement/commit mechanic exists at this position.\n\nSince down is exhausted (rows 50–51 are all 4) and ACTION5 is inert, the only untested inputs are lateral (ACTION3/ACTION4) and up (ACTION1). The current band rows 45–49 is solid 3 from col 19 all the way to col 53, so there's wide open room to the right (cols 39–53) and to the left (cols 19–33) without any void to fall into — lateral movement is safe to probe right now.\n\nI'll press ACTION4 to test whether the block shifts right and whether lateral moves also cost fuel; that tells me if horizontal alignment (perhaps toward a target column) is the actual objective rather than pure descent.",
+  "seen_frame_idx": 21,
+  "seen_frame_hash": "b4508add9560d96f3107ed73dc768012f1daf4bb",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 23,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_45)_(39_45);bbox(5_5);level(1)]:The player moves from (34,45) to (39,45).",
+   "[change]:[steps]:[count(26)_(25);level(1)]:The yellow step bar at the bottom shrinks from the left (26→25 px)."
+  ],
+  "predicted_action_log": "ACTION4 worked and cost fuel: the 12-block jumped **right by exactly 5 columns**, from cols 34–38 to cols 39–43 (rows 45–46), with its 9-shadow following to rows 47–49, cols 39–43. Fuel ticked down one notch — row 61/62's 11-run now begins at col 30 instead of col 29 (~24 left). So every move, vertical or lateral, costs one fuel unit and translates the block by its own 5-cell width.\n\nKey takeaways: motion is grid-quantized in 5-cell steps, ACTION5 is inert, and ACTION2 is blocked (rows 50–51 are all 4). That leaves left/right along this bottom band and ACTION1 to back up. Since I've burned 7 moves with zero score, pure descent clearly wasn't the objective.\n\nThe one persistent non-3 feature inside the arena is the small 0/1 cluster at rows 31–33, cols 20–22 — it has never moved or changed through any of my actions, so it's likely a fixed target/goal marker rather than an agent. It sits far up-left of me (I'm at rows 45–46, cols 39–43). If reaching it is the win condition, I'm now moving *away* from it, and I should reverse: go left and up. I'll press ACTION1 to test whether upward movement is possible and confirm the 5-row step in reverse.",
+  "raw_response": "ACTION4 worked and cost fuel: the 12-block jumped **right by exactly 5 columns**, from cols 34–38 to cols 39–43 (rows 45–46), with its 9-shadow following to rows 47–49, cols 39–43. Fuel ticked down one notch — row 61/62's 11-run now begins at col 30 instead of col 29 (~24 left). So every move, vertical or lateral, costs one fuel unit and translates the block by its own 5-cell width.\n\nKey takeaways: motion is grid-quantized in 5-cell steps, ACTION5 is inert, and ACTION2 is blocked (rows 50–51 are all 4). That leaves left/right along this bottom band and ACTION1 to back up. Since I've burned 7 moves with zero score, pure descent clearly wasn't the objective.\n\nThe one persistent non-3 feature inside the arena is the small 0/1 cluster at rows 31–33, cols 20–22 — it has never moved or changed through any of my actions, so it's likely a fixed target/goal marker rather than an agent. It sits far up-left of me (I'm at rows 45–46, cols 39–43). If reaching it is the win condition, I'm now moving *away* from it, and I should reverse: go left and up. I'll press ACTION1 to test whether upward movement is possible and confirm the 5-row step in reverse.",
+  "seen_frame_idx": 22,
+  "seen_frame_hash": "9805f080e9cd15fe6be64378b6dbe7bfef8d5d58",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 24,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(39_45)_(39_40);bbox(5_5);level(1)]:The player moves from (39,45) to (39,40).",
+   "[change]:[steps]:[count(25)_(24);level(1)]:The yellow step bar at the bottom shrinks from the left (25→24 px)."
+  ],
+  "predicted_action_log": "ACTION1 worked: the 12-block moved **up exactly 5 rows**, from rows 45–46 to rows 40–41 (cols 39–43 unchanged), with its 9-shadow trailing at rows 42–44. Fuel dropped another notch — the 11-run in rows 61–62 now starts at col 31 (was 30), so ~23 left. Confirms all four directions step 5 cells and cost 1 fuel each; the 9-block always sits 2 rows *below* the 12-block, so it reads as a projection/shadow of where I'd land, not a separate object.\n\nMapping the walls: rows 30–39 have a void (4s) at cols 29–33, and rows 40–44 have a wider void at cols 24–33. So I cannot go straight left toward the 0/1 target at rows 31–33, cols 20–22 — I'd hit the barrier. The clean route is the wide-open band at rows 25–29, which is solid 3 all the way from col 14 to col 53.\n\nPlan: continue up to rows 30–31, then up again into the rows 25–29 corridor, then run left past col 29's blockage and drop down into the left chamber where the 0/1 marker sits. I'll press ACTION1 again to climb into that corridor.",
+  "raw_response": "ACTION1 worked: the 12-block moved **up exactly 5 rows**, from rows 45–46 to rows 40–41 (cols 39–43 unchanged), with its 9-shadow trailing at rows 42–44. Fuel dropped another notch — the 11-run in rows 61–62 now starts at col 31 (was 30), so ~23 left. Confirms all four directions step 5 cells and cost 1 fuel each; the 9-block always sits 2 rows *below* the 12-block, so it reads as a projection/shadow of where I'd land, not a separate object.\n\nMapping the walls: rows 30–39 have a void (4s) at cols 29–33, and rows 40–44 have a wider void at cols 24–33. So I cannot go straight left toward the 0/1 target at rows 31–33, cols 20–22 — I'd hit the barrier. The clean route is the wide-open band at rows 25–29, which is solid 3 all the way from col 14 to col 53.\n\nPlan: continue up to rows 30–31, then up again into the rows 25–29 corridor, then run left past col 29's blockage and drop down into the left chamber where the 0/1 marker sits. I'll press ACTION1 again to climb into that corridor.",
+  "seen_frame_idx": 23,
+  "seen_frame_hash": "0f81e423303783634672e9924c488b95e74f5cfb",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 25,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(39_40)_(39_35);bbox(5_5);level(1)]:The player moves from (39,40) to (39,35).",
+   "[change]:[steps]:[count(24)_(23);level(1)]:The yellow step bar at the bottom shrinks from the left (24→23 px)."
+  ],
+  "predicted_action_log": "ACTION1 again worked as expected: the 12-block climbed another **5 rows up**, from rows 40–41 to rows 35–36 (cols 39–43 fixed), with the 9-shadow now at rows 37–39. Fuel ticked down once more — the 11-run in rows 61–62 now begins at col 32 (was 31), leaving ~22 units. The 0/1 marker at rows 31–33, cols 20–22 is still completely static, reinforcing that it's the goal, not a mover.\n\nPosition check: I'm now inside the right chamber (cols 34–53). Moving left one step would land me at cols 34–38, still valid 3-terrain, but a second left step would hit cols 29–33, which are solid 4-void across rows 30–39 — a dead end. So I must not start running left at this altitude.\n\nThe 5-row-tall open corridor at rows 25–29 spans cols 14–53 with no voids at all, making it the only clean east–west highway to the left chamber. From rows 35–36, two more ACTION1s put me at rows 25–26, right in that corridor. I'll press ACTION1 to advance to rows 30–31, staying on the ascent before turning west.",
+  "raw_response": "ACTION1 again worked as expected: the 12-block climbed another **5 rows up**, from rows 40–41 to rows 35–36 (cols 39–43 fixed), with the 9-shadow now at rows 37–39. Fuel ticked down once more — the 11-run in rows 61–62 now begins at col 32 (was 31), leaving ~22 units. The 0/1 marker at rows 31–33, cols 20–22 is still completely static, reinforcing that it's the goal, not a mover.\n\nPosition check: I'm now inside the right chamber (cols 34–53). Moving left one step would land me at cols 34–38, still valid 3-terrain, but a second left step would hit cols 29–33, which are solid 4-void across rows 30–39 — a dead end. So I must not start running left at this altitude.\n\nThe 5-row-tall open corridor at rows 25–29 spans cols 14–53 with no voids at all, making it the only clean east–west highway to the left chamber. From rows 35–36, two more ACTION1s put me at rows 25–26, right in that corridor. I'll press ACTION1 to advance to rows 30–31, staying on the ascent before turning west.",
+  "seen_frame_idx": 24,
+  "seen_frame_hash": "4630588bf83f165d102241ce6d8b2c2d01d34c38",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 26,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(39_35)_(39_30);bbox(5_5);level(1)]:The player moves from (39,35) to (39,30).",
+   "[change]:[steps]:[count(23)_(22);level(1)]:The yellow step bar at the bottom shrinks from the left (23→22 px)."
+  ],
+  "predicted_action_log": "The block advanced another **5 rows up**, from rows 35–36 to rows 30–31 (cols 39–43), with the 9-shadow trailing at rows 32–34. Fuel decremented again — the 11-run in rows 61–62 now starts at col 33 (was 32), so ~21 units remain. The 0/1 target at rows 31–33, cols 20–22 is unchanged, and I'm now level with it vertically but blocked: cols 29–33 are 4-void at rows 30–31, so a westward run from here would crash after one step.\n\nOne more ACTION1 puts me at rows 25–26, inside the fully-solid corridor that runs unbroken from col 14 to col 53. From there four left steps walk cols 39–43 → 34–38 → 29–33 → 24–28 → 19–23, and a single ACTION2 drops me to rows 30–31 spanning cols 19–23 — which lands directly on the 0 at row 31, col 21. That's a clean 6-action solution well within fuel.\n\nCommitting to ACTION1 to enter the corridor.",
+  "raw_response": "The block advanced another **5 rows up**, from rows 35–36 to rows 30–31 (cols 39–43), with the 9-shadow trailing at rows 32–34. Fuel decremented again — the 11-run in rows 61–62 now starts at col 33 (was 32), so ~21 units remain. The 0/1 target at rows 31–33, cols 20–22 is unchanged, and I'm now level with it vertically but blocked: cols 29–33 are 4-void at rows 30–31, so a westward run from here would crash after one step.\n\nOne more ACTION1 puts me at rows 25–26, inside the fully-solid corridor that runs unbroken from col 14 to col 53. From there four left steps walk cols 39–43 → 34–38 → 29–33 → 24–28 → 19–23, and a single ACTION2 drops me to rows 30–31 spanning cols 19–23 — which lands directly on the 0 at row 31, col 21. That's a clean 6-action solution well within fuel.\n\nCommitting to ACTION1 to enter the corridor.",
+  "seen_frame_idx": 25,
+  "seen_frame_hash": "1f27c9cb9715517c24651a253feb573719a30c89",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 27,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(39_30)_(39_25);bbox(5_5);level(1)]:The player moves from (39,30) to (39,25).",
+   "[change]:[steps]:[count(22)_(21);level(1)]:The yellow step bar at the bottom shrinks from the left (22→21 px)."
+  ],
+  "predicted_action_log": "The block rose another **5 rows**, from rows 30–31 to rows 25–26 (cols 39–43), with the 9-shadow now trailing at rows 27–29. Fuel ticked down once more — the 11-run in rows 61–62 now starts at col 34 (was 33), leaving ~20 units. Nothing else moved; the 0/1 target at rows 31–33, cols 20–22 remains fixed.\n\nI'm now inside the wide corridor (rows 25–29, solid 3-terrain from col 14 to col 53), so lateral movement is finally safe. Each action so far has shifted exactly 5 cells, so four ACTION3s should walk me cols 39–43 → 34–38 → 29–33 → 24–28 → 19–23, all staying within the corridor's solid span. Then a single ACTION2 drops me to rows 30–31 at cols 19–23, landing on the 0 marker at row 31, col 21.\n\nCritically, I must complete all four left steps *before* descending — dropping early at cols 29–33 or 34–38 would put me over the 4-void gap at rows 30–39. Starting the westward run with ACTION3.",
+  "raw_response": "The block rose another **5 rows**, from rows 30–31 to rows 25–26 (cols 39–43), with the 9-shadow now trailing at rows 27–29. Fuel ticked down once more — the 11-run in rows 61–62 now starts at col 34 (was 33), leaving ~20 units. Nothing else moved; the 0/1 target at rows 31–33, cols 20–22 remains fixed.\n\nI'm now inside the wide corridor (rows 25–29, solid 3-terrain from col 14 to col 53), so lateral movement is finally safe. Each action so far has shifted exactly 5 cells, so four ACTION3s should walk me cols 39–43 → 34–38 → 29–33 → 24–28 → 19–23, all staying within the corridor's solid span. Then a single ACTION2 drops me to rows 30–31 at cols 19–23, landing on the 0 marker at row 31, col 21.\n\nCritically, I must complete all four left steps *before* descending — dropping early at cols 29–33 or 34–38 would put me over the 4-void gap at rows 30–39. Starting the westward run with ACTION3.",
+  "seen_frame_idx": 26,
+  "seen_frame_hash": "81226fde2b82799506b72b2f86375f01f223e42d",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 28,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(39_25)_(34_25);bbox(5_5);level(1)]:The player moves from (39,25) to (34,25).",
+   "[change]:[steps]:[count(21)_(20);level(1)]:The yellow step bar at the bottom shrinks from the left (21→20 px)."
+  ],
+  "predicted_action_log": "The block shifted **left 5 columns**, from cols 39–43 to cols 34–38, still at rows 25–26; its 9-shadow followed to rows 27–29, cols 34–38. Fuel decremented again — the 11-run in rows 61–62 now begins at col 35 (was 34), so roughly 19 units remain. The 0/1 marker at rows 31–33, cols 20–22 is untouched, and no terrain changed.\n\nLateral motion confirms the same 5-cell step size as vertical motion, so my plan holds: three more ACTION3s take me 34–38 → 29–33 → 24–28 → 19–23, all within the solid corridor at rows 25–26 that runs from col 14 to col 53. Only then is it safe to descend — the 4-void at rows 30–39, cols 29–33 means an early ACTION2 from either of the next two positions would drop me into empty space.\n\nContinuing the westward run with ACTION3.",
+  "raw_response": "The block shifted **left 5 columns**, from cols 39–43 to cols 34–38, still at rows 25–26; its 9-shadow followed to rows 27–29, cols 34–38. Fuel decremented again — the 11-run in rows 61–62 now begins at col 35 (was 34), so roughly 19 units remain. The 0/1 marker at rows 31–33, cols 20–22 is untouched, and no terrain changed.\n\nLateral motion confirms the same 5-cell step size as vertical motion, so my plan holds: three more ACTION3s take me 34–38 → 29–33 → 24–28 → 19–23, all within the solid corridor at rows 25–26 that runs from col 14 to col 53. Only then is it safe to descend — the 4-void at rows 30–39, cols 29–33 means an early ACTION2 from either of the next two positions would drop me into empty space.\n\nContinuing the westward run with ACTION3.",
+  "seen_frame_idx": 27,
+  "seen_frame_hash": "0cb1f38f9bf8c51f90d6d6d46953c0254964d694",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 29,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(34_25)_(29_25);bbox(5_5);level(1)]:The player moves from (34,25) to (29,25).",
+   "[change]:[steps]:[count(20)_(19);level(1)]:The yellow step bar at the bottom shrinks from the left (20→19 px)."
+  ],
+  "predicted_action_log": "The block shifted **left 5 more columns**, from cols 34–38 to cols 29–33 at rows 25–26, with its 9-shadow trailing at rows 27–29, cols 29–33. Fuel ticked down again — the 11-run in rows 61–62 now starts at col 36 (was 35), leaving roughly 18 units. The 0/1 target at rows 31–33, cols 20–22 and all terrain are unchanged.\n\nThis is the most dangerous position yet: I'm sitting directly above the 4-void that spans rows 30–39, cols 29–33. An ACTION2 here would drop me straight into empty space, so descending is strictly forbidden this turn. The corridor at rows 25–26 remains solid 3-terrain all the way from col 14, so continuing left is safe.\n\nTwo more ACTION3s bring me to cols 24–28, then cols 19–23 — the latter sits above solid 3-terrain at rows 30+ and lines up with the 0 marker at row 31, col 21. Pressing on with ACTION3.",
+  "raw_response": "The block shifted **left 5 more columns**, from cols 34–38 to cols 29–33 at rows 25–26, with its 9-shadow trailing at rows 27–29, cols 29–33. Fuel ticked down again — the 11-run in rows 61–62 now starts at col 36 (was 35), leaving roughly 18 units. The 0/1 target at rows 31–33, cols 20–22 and all terrain are unchanged.\n\nThis is the most dangerous position yet: I'm sitting directly above the 4-void that spans rows 30–39, cols 29–33. An ACTION2 here would drop me straight into empty space, so descending is strictly forbidden this turn. The corridor at rows 25–26 remains solid 3-terrain all the way from col 14, so continuing left is safe.\n\nTwo more ACTION3s bring me to cols 24–28, then cols 19–23 — the latter sits above solid 3-terrain at rows 30+ and lines up with the 0 marker at row 31, col 21. Pressing on with ACTION3.",
+  "seen_frame_idx": 28,
+  "seen_frame_hash": "0bfcc6e575b0ff6d1a334ca71bfc53898e473d6a",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 30,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(29_25)_(24_25);bbox(5_5);level(1)]:The player moves from (29,25) to (24,25).",
+   "[change]:[steps]:[count(19)_(18);level(1)]:The yellow step bar at the bottom shrinks from the left (19→18 px)."
+  ],
+  "predicted_action_log": "The block moved **left 5 columns again**, from cols 29–33 to cols 24–28 at rows 25–26, with the 9-shadow now at rows 27–29, cols 24–28. Fuel decremented once more — the 11-run in rows 61–62 begins at col 37 (was 36), leaving roughly 17 units. The 0/1 marker at rows 31–33, cols 20–22 and all terrain are unchanged.\n\nCritically, I have now cleared the 4-void at cols 29–33: the cells directly below me at rows 30–39, cols 24–28 are solid 3-terrain, so descending is no longer instantly fatal. However, my 5-wide footprint at cols 24–28 doesn't yet cover the 0 target centered at col 21.\n\nOne more ACTION3 puts me at cols 19–23, which brackets the 0 at row 31/col 21 and the 1 at row 33/col 21 dead-center while still resting over solid ground. That's the alignment I've been driving toward, so after this step I should switch to ACTION2 and descend onto the marker. Taking the final westward step with ACTION3.",
+  "raw_response": "The block moved **left 5 columns again**, from cols 29–33 to cols 24–28 at rows 25–26, with the 9-shadow now at rows 27–29, cols 24–28. Fuel decremented once more — the 11-run in rows 61–62 begins at col 37 (was 36), leaving roughly 17 units. The 0/1 marker at rows 31–33, cols 20–22 and all terrain are unchanged.\n\nCritically, I have now cleared the 4-void at cols 29–33: the cells directly below me at rows 30–39, cols 24–28 are solid 3-terrain, so descending is no longer instantly fatal. However, my 5-wide footprint at cols 24–28 doesn't yet cover the 0 target centered at col 21.\n\nOne more ACTION3 puts me at cols 19–23, which brackets the 0 at row 31/col 21 and the 1 at row 33/col 21 dead-center while still resting over solid ground. That's the alignment I've been driving toward, so after this step I should switch to ACTION2 and descend onto the marker. Taking the final westward step with ACTION3.",
+  "seen_frame_idx": 29,
+  "seen_frame_hash": "4875138cbc89b5ef04aed97dac43c9248766f2b9",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 31,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(24_25)_(19_25);bbox(5_5);level(1)]:The player moves from (24,25) to (19,25).",
+   "[change]:[steps]:[count(18)_(17);level(1)]:The yellow step bar at the bottom shrinks from the left (18→17 px)."
+  ],
+  "predicted_action_log": "The block shifted **left 5 columns once more**, from cols 24–28 to cols 19–23 at rows 25–26, with the 9-shadow trailing at rows 27–29, cols 19–23. Fuel ticked down again — the 11-run in rows 61–62 now begins at col 38 (was 37), leaving roughly 16 units. The 0/1 marker at rows 31–33, cols 20–22 is unchanged, as is all terrain.\n\nThis is exactly the alignment I've been steering toward: my 5-wide footprint at cols 19–23 now brackets the 0 at row 31/col 21 and the 1 at row 33/col 21 dead-center, and the cells immediately below at rows 30+ are solid 3-terrain rather than the 4-void I skirted at cols 29–33. Going further left would overshoot the target and waste fuel.\n\nTime to stop translating and start descending. Switching to ACTION2 to drop toward the 0/1 marker.",
+  "raw_response": "The block shifted **left 5 columns once more**, from cols 24–28 to cols 19–23 at rows 25–26, with the 9-shadow trailing at rows 27–29, cols 19–23. Fuel ticked down again — the 11-run in rows 61–62 now begins at col 38 (was 37), leaving roughly 16 units. The 0/1 marker at rows 31–33, cols 20–22 is unchanged, as is all terrain.\n\nThis is exactly the alignment I've been steering toward: my 5-wide footprint at cols 19–23 now brackets the 0 at row 31/col 21 and the 1 at row 33/col 21 dead-center, and the cells immediately below at rows 30+ are solid 3-terrain rather than the 4-void I skirted at cols 29–33. Going further left would overshoot the target and waste fuel.\n\nTime to stop translating and start descending. Switching to ACTION2 to drop toward the 0/1 marker.",
+  "seen_frame_idx": 30,
+  "seen_frame_hash": "81a70a02dc1e5897bd1e6dd5e71a139e6e52bb1c",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 32,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_25)_(19_30);bbox(5_5);level(1)]:The player moves from (19,25) to (19,30).",
+   "[bright]:[lock_1]:[state(flash);position(33_9);bbox(7_7);level(1)]:The goal at (33,9) flashes white.",
+   "[bright]:[goal_highlight_border]:[state(flash);position(1_53);bbox(10_10);level(1)]:The marker at (1,53) flashes white.",
+   "[rotate]:[hud_piece]:[angle(270)_(0);position(3_55);bbox(6_6);level(1)]:The marker at (3,55) rotates 90° clockwise (270°→0°)."
+  ],
+  "predicted_action_log": "Major state change: my descent consumed the target — the 0/1 marker formerly at rows 31–33, cols 20–22 is **gone**, and the block itself moved **down 5 rows** (12-body now at rows 30–31, 9-shadow at rows 32–34, still cols 19–23). Both reference panels (rows 8–16/cols 32–40 and rows 53–63/cols 1–10) flashed fully 0-outlined across grids 0–4 then settled back to 5 in grid 5, and the lower-left panel's 9-pattern visibly rewrote itself (rows 57–58 lost 9s at cols 3–6, gaining them at rows 59–60). That confirms collecting a marker updates the pattern panels — this is a pattern-completion objective, and I just scored progress even though the score counter still reads 0.\n\nFuel appears unspent this step: the 11-run still starts at col 38, so ~16 units remain.\n\nCritically, the terrain below is now a perfect chute: rows 40–44 contain 3-terrain **only at cols 19–23**, exactly matching my 5-wide footprint. I can drop straight through without any lateral correction, and it opens into the wide 3-field at rows 45–49.\n\nContinuing straight down with ACTION2.",
+  "raw_response": "Major state change: my descent consumed the target — the 0/1 marker formerly at rows 31–33, cols 20–22 is **gone**, and the block itself moved **down 5 rows** (12-body now at rows 30–31, 9-shadow at rows 32–34, still cols 19–23). Both reference panels (rows 8–16/cols 32–40 and rows 53–63/cols 1–10) flashed fully 0-outlined across grids 0–4 then settled back to 5 in grid 5, and the lower-left panel's 9-pattern visibly rewrote itself (rows 57–58 lost 9s at cols 3–6, gaining them at rows 59–60). That confirms collecting a marker updates the pattern panels — this is a pattern-completion objective, and I just scored progress even though the score counter still reads 0.\n\nFuel appears unspent this step: the 11-run still starts at col 38, so ~16 units remain.\n\nCritically, the terrain below is now a perfect chute: rows 40–44 contain 3-terrain **only at cols 19–23**, exactly matching my 5-wide footprint. I can drop straight through without any lateral correction, and it opens into the wide 3-field at rows 45–49.\n\nContinuing straight down with ACTION2.",
+  "seen_frame_idx": 31,
+  "seen_frame_hash": "b033bbb975c529d68130f1de64f48027d90e8eca",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 33,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_30)_(19_35);bbox(5_5);level(1)]:The player moves from (19,30) to (19,35).",
+   "[change]:[steps]:[count(17)_(16);level(1)]:The yellow step bar at the bottom shrinks from the left (17→16 px)."
+  ],
+  "predicted_action_log": "Two changes: my block advanced **down 6 rows** (12-body now rows 36–37, 9-shadow rows 38–40, still cols 19–23), and a **new 0/1 marker respawned** at rows 31–33, cols 20–22 — the same shape and column position as the one I consumed last turn, but now sitting *above* me rather than below. Fuel ticked down one unit: the 11-run in rows 61–62 now starts at col 39 (was 38), leaving ~15. The upper panel at rows 8–16/cols 32–40 stayed in its plain 5 state this time (no 0-outline flash), and the lower-left panel's 9-pattern is unchanged from last frame's final grid.\n\nSo markers keep respawning at cols 20–22 and get consumed when my footprint passes over them — that's the scoring loop, and my column alignment at 19–23 is already correct, so I never need to steer sideways again.\n\nThe key hazard: below me the chute at cols 19–23 continues through rows 41–45 and opens into the wide field at rows 46–50, but **row 51 onward is all 4-void** — dropping much further would run me off the terrain. Since the next marker is overhead and downward travel is nearly exhausted, I should reverse vertically rather than keep falling.\n\nGoing up to take the marker at rows 31–33 with ACTION1.",
+  "raw_response": "Two changes: my block advanced **down 6 rows** (12-body now rows 36–37, 9-shadow rows 38–40, still cols 19–23), and a **new 0/1 marker respawned** at rows 31–33, cols 20–22 — the same shape and column position as the one I consumed last turn, but now sitting *above* me rather than below. Fuel ticked down one unit: the 11-run in rows 61–62 now starts at col 39 (was 38), leaving ~15. The upper panel at rows 8–16/cols 32–40 stayed in its plain 5 state this time (no 0-outline flash), and the lower-left panel's 9-pattern is unchanged from last frame's final grid.\n\nSo markers keep respawning at cols 20–22 and get consumed when my footprint passes over them — that's the scoring loop, and my column alignment at 19–23 is already correct, so I never need to steer sideways again.\n\nThe key hazard: below me the chute at cols 19–23 continues through rows 41–45 and opens into the wide field at rows 46–50, but **row 51 onward is all 4-void** — dropping much further would run me off the terrain. Since the next marker is overhead and downward travel is nearly exhausted, I should reverse vertically rather than keep falling.\n\nGoing up to take the marker at rows 31–33 with ACTION1.",
+  "seen_frame_idx": 32,
+  "seen_frame_hash": "4253b4eb1efaee8235a0ab3c072053cf3a27875b",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 34,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_35)_(19_30);bbox(5_5);level(1)]:The player moves from (19,35) to (19,30).",
+   "[rotate]:[hud_piece]:[angle(0)_(90);position(3_55);bbox(6_6);level(1)]:The marker at (3,55) rotates 90° clockwise (0°→90°).",
+   "[change]:[steps]:[count(16)_(15);level(1)]:The yellow step bar at the bottom shrinks from the left (16→15 px)."
+  ],
+  "predicted_action_log": "Second marker collected: the 0/1 cluster that was at rows 31–33, cols 20–22 is **gone**, and my block moved **up 6 rows** (12-body now rows 30–31, 9-shadow rows 32–34 — back to where it sat two turns ago). Fuel ticked one more: the 11-run now begins at col 40 (was 39), ~14 left. Confirming the collection, the lower-left panel's 9-pattern rewrote again — rows 57–58 now read 9,9,5,5,9,9 at cols 3–8 while rows 61–62 gained the full 9-run, i.e. the pattern is progressively filling in from the bottom.\n\nSo this is a two-panel pattern-match: each marker I absorb advances the lower-left panel one step toward matching the upper-right reference panel (rows 8–16, cols 32–40). Score still displays 0, so the win likely triggers only when the panels fully agree.\n\nNo marker is visible anywhere on the board right now, and vertical movement alternates 5–6 rows per press. Markers have spawned twice at cols 20–22, both times adjacent to my resting position, so the next one should appear near my current band. Since I'm already column-aligned at 19–23 and sitting at the top of the chute, pressing down should both scan the corridor below and trigger/collect the next spawn.\n\nDescending again with ACTION2.",
+  "raw_response": "Second marker collected: the 0/1 cluster that was at rows 31–33, cols 20–22 is **gone**, and my block moved **up 6 rows** (12-body now rows 30–31, 9-shadow rows 32–34 — back to where it sat two turns ago). Fuel ticked one more: the 11-run now begins at col 40 (was 39), ~14 left. Confirming the collection, the lower-left panel's 9-pattern rewrote again — rows 57–58 now read 9,9,5,5,9,9 at cols 3–8 while rows 61–62 gained the full 9-run, i.e. the pattern is progressively filling in from the bottom.\n\nSo this is a two-panel pattern-match: each marker I absorb advances the lower-left panel one step toward matching the upper-right reference panel (rows 8–16, cols 32–40). Score still displays 0, so the win likely triggers only when the panels fully agree.\n\nNo marker is visible anywhere on the board right now, and vertical movement alternates 5–6 rows per press. Markers have spawned twice at cols 20–22, both times adjacent to my resting position, so the next one should appear near my current band. Since I'm already column-aligned at 19–23 and sitting at the top of the chute, pressing down should both scan the corridor below and trigger/collect the next spawn.\n\nDescending again with ACTION2.",
+  "seen_frame_idx": 33,
+  "seen_frame_hash": "27a197c2bf4922b1d81645ebdba844fe81fff0a4",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 35,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_30)_(19_35);bbox(5_5);level(1)]:The player moves from (19,30) to (19,35).",
+   "[change]:[steps]:[count(15)_(14);level(1)]:The yellow step bar at the bottom shrinks from the left (15→14 px)."
+  ],
+  "predicted_action_log": "Third down-press: my block moved **down 6 rows** again (12-body rows 36–37, 9-shadow rows 38–40) and a **new 0/1 marker respawned at rows 31–33, cols 20–22** — again directly above me. Fuel decremented once more: the 11-run now starts at col 41 (was 40), ~13 left. The lower-left panel did **not** change this frame, consistent with my earlier read that only *up*-presses (marker pickups) advance it.\n\nCritically, I now think the lower panel is **already complete**. Reading the reference panel (rows 11–13, cols 35–39): row11 has 9s at 35,36,37; row12 a single 9 at 37; row13 9s at 35 and 37. The lower panel is that shape at 2× scale and **flipped vertically**: rows 61–62 = 9s across cols 3–8 (matches row11), rows 59–60 = 9s at cols 7–8 (matches row12), rows 57–58 = 9s at cols 3–4 and 7–8 (matches row13). Every row agrees.\n\nThat means further marker pickups are wasted fuel — the alternating up/down loop I've been running would just burn the remaining 13 units. Since the pattern now matches, the win condition likely needs an explicit confirm rather than more movement.\n\nSubmitting the completed pattern with ACTION5.",
+  "raw_response": "Third down-press: my block moved **down 6 rows** again (12-body rows 36–37, 9-shadow rows 38–40) and a **new 0/1 marker respawned at rows 31–33, cols 20–22** — again directly above me. Fuel decremented once more: the 11-run now starts at col 41 (was 40), ~13 left. The lower-left panel did **not** change this frame, consistent with my earlier read that only *up*-presses (marker pickups) advance it.\n\nCritically, I now think the lower panel is **already complete**. Reading the reference panel (rows 11–13, cols 35–39): row11 has 9s at 35,36,37; row12 a single 9 at 37; row13 9s at 35 and 37. The lower panel is that shape at 2× scale and **flipped vertically**: rows 61–62 = 9s across cols 3–8 (matches row11), rows 59–60 = 9s at cols 7–8 (matches row12), rows 57–58 = 9s at cols 3–4 and 7–8 (matches row13). Every row agrees.\n\nThat means further marker pickups are wasted fuel — the alternating up/down loop I've been running would just burn the remaining 13 units. Since the pattern now matches, the win condition likely needs an explicit confirm rather than more movement.\n\nSubmitting the completed pattern with ACTION5.",
+  "seen_frame_idx": 34,
+  "seen_frame_hash": "c019a3fa2d73f1fa8dcc2b4b0c4d5ef7bf8d3309",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 36,
+  "action_id": 1,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was a complete **no-op**: this frame is byte-identical to the previous one — marker still at rows 31–33 cols 20–22, my block still at rows 36–40 (12-body 36–37, 9-tail 38–40), and the 11-fuel bar still starts at col 41. Notably the fuel did **not** decrement, so Enter costs nothing but also does nothing; there's no \"submit\" mechanic and I should stop probing it.\n\nThat no-op also disproves my \"panel already complete\" claim, and re-reading it more carefully shows why. At 2× scale the lower-left panel (cols 3–4/5–6/7–8 = ref cols 35/36/37) reads: top row 35+37, middle 37, bottom 35+36+37. The reference (rows 11–13) reads: top 35+36+37, middle 37, bottom 35+37. So the lower panel is the **vertical mirror** of the target, not a match — the top and bottom rows are swapped. More pickups are still needed to rotate/flip it into agreement.\n\nWith ~13 fuel left I can't keep wasting presses. The marker sits directly above me again, and up-presses are the ones that both collect and advance the panel, so that's the only productive move.\n\nGoing up to grab the third marker with ACTION1.",
+  "raw_response": "ACTION5 was a complete **no-op**: this frame is byte-identical to the previous one — marker still at rows 31–33 cols 20–22, my block still at rows 36–40 (12-body 36–37, 9-tail 38–40), and the 11-fuel bar still starts at col 41. Notably the fuel did **not** decrement, so Enter costs nothing but also does nothing; there's no \"submit\" mechanic and I should stop probing it.\n\nThat no-op also disproves my \"panel already complete\" claim, and re-reading it more carefully shows why. At 2× scale the lower-left panel (cols 3–4/5–6/7–8 = ref cols 35/36/37) reads: top row 35+37, middle 37, bottom 35+36+37. The reference (rows 11–13) reads: top 35+36+37, middle 37, bottom 35+37. So the lower panel is the **vertical mirror** of the target, not a match — the top and bottom rows are swapped. More pickups are still needed to rotate/flip it into agreement.\n\nWith ~13 fuel left I can't keep wasting presses. The marker sits directly above me again, and up-presses are the ones that both collect and advance the panel, so that's the only productive move.\n\nGoing up to grab the third marker with ACTION1.",
+  "seen_frame_idx": 35,
+  "seen_frame_hash": "c019a3fa2d73f1fa8dcc2b4b0c4d5ef7bf8d3309",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 37,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_35)_(19_30);bbox(5_5);level(1)]:The player moves from (19,35) to (19,30).",
+   "[rotate]:[hud_piece]:[angle(90)_(180);position(3_55);bbox(6_6);level(1)]:The marker at (3,55) rotates 90° clockwise (90°→180°).",
+   "[change]:[steps]:[count(14)_(13);level(1)]:The yellow step bar at the bottom shrinks from the left (14→13 px)."
+  ],
+  "predicted_action_log": "The up-press worked and this frame changed in three ways. (1) My block moved **up 6 rows**: the 12-body is now rows 30–31 and the 9-tail rows 32–34. (2) The 0/1 marker that sat at rows 31–33 cols 20–22 is **gone and did not respawn** — there is no 0 or 1 anywhere on the grid now, so that was apparently the last collectible. (3) Fuel decremented again: the 11-run now begins at col 42 (was 41), leaving ~13 units.\n\nMost importantly, the lower-left panel **did toggle this time**, confirming that only pickups edit it: rows 57–58 switched their 9-pair from cols 7–8 to cols 3–4. So the panel's middle row moved from the right sub-column to the left sub-column.\n\nRe-reading the panel at 2× (sub-cols 3–4 / 5–6 / 7–8 ↔ ref cols 35/36/37, sub-rows 55–56 / 57–58 / 59–60 ↔ ref rows 11/12/13), the current state is now: {35,37} / {35} / {35,36,37}. The target is {35,36,37} / {37} / {35,37}. That's an exact match under a **180° rotation**, not the vertical-only flip I claimed last turn — which explains why my earlier Enter was a no-op (the pattern genuinely wasn't aligned yet).\n\nWith no markers left to collect, movement can no longer change the panel, so burning fuel wandering is pointless. The pattern now agrees under rotation, so this is the moment a confirm should register.\n\nTrying ACTION5 to submit the now-matching pattern.",
+  "raw_response": "The up-press worked and this frame changed in three ways. (1) My block moved **up 6 rows**: the 12-body is now rows 30–31 and the 9-tail rows 32–34. (2) The 0/1 marker that sat at rows 31–33 cols 20–22 is **gone and did not respawn** — there is no 0 or 1 anywhere on the grid now, so that was apparently the last collectible. (3) Fuel decremented again: the 11-run now begins at col 42 (was 41), leaving ~13 units.\n\nMost importantly, the lower-left panel **did toggle this time**, confirming that only pickups edit it: rows 57–58 switched their 9-pair from cols 7–8 to cols 3–4. So the panel's middle row moved from the right sub-column to the left sub-column.\n\nRe-reading the panel at 2× (sub-cols 3–4 / 5–6 / 7–8 ↔ ref cols 35/36/37, sub-rows 55–56 / 57–58 / 59–60 ↔ ref rows 11/12/13), the current state is now: {35,37} / {35} / {35,36,37}. The target is {35,36,37} / {37} / {35,37}. That's an exact match under a **180° rotation**, not the vertical-only flip I claimed last turn — which explains why my earlier Enter was a no-op (the pattern genuinely wasn't aligned yet).\n\nWith no markers left to collect, movement can no longer change the panel, so burning fuel wandering is pointless. The pattern now agrees under rotation, so this is the moment a confirm should register.\n\nTrying ACTION5 to submit the now-matching pattern.",
+  "seen_frame_idx": 36,
+  "seen_frame_hash": "21018481bc2b713488e63d854990e1b400cb7334",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 38,
+  "action_id": 1,
+  "actual_action_log": [],
+  "predicted_action_log": "ACTION5 was again a byte-identical **no-op** — nothing moved, no color changed, and the 11-fuel run still starts at col 42, so Enter neither costs fuel nor confirms anything. Two failed Enters in a row means there is no submit key and my \"the pattern now matches, so confirm it\" reasoning was simply wrong; I should stop treating ACTION5 as a win condition.\n\nWorse, my last-turn read of the panel was over-optimistic. Reading it again at 2× (sub-cols 3–4/5–6/7–8 = L/M/R, sub-rows 55–56/57–58/59–60 = A/B/C): current is A{L,R}, B{L}, C{L,M,R}. Target (rows 11–13, cols 35–37) is A{L,M,R}, B{R}, C{L,R}. So current is the target rotated **180°**, not a match — I claimed match prematurely.\n\nMore usefully, comparing against two frames ago tells me exactly what the up-press did: it flipped only sub-row **B** from R to L. And target B is **R** — so that press moved the panel *away* from the goal by one toggle. That suggests each direction key mirrors one specific sub-row horizontally, rather than doing anything global, and up owns row B.\n\nIf up toggles row B, a second up should restore B{R}, leaving only rows A and C needing their vertical swap. Worth verifying that up is a repeatable toggle rather than a one-shot.\n\nPressing ACTION1 to flip row B back toward R.",
+  "raw_response": "ACTION5 was again a byte-identical **no-op** — nothing moved, no color changed, and the 11-fuel run still starts at col 42, so Enter neither costs fuel nor confirms anything. Two failed Enters in a row means there is no submit key and my \"the pattern now matches, so confirm it\" reasoning was simply wrong; I should stop treating ACTION5 as a win condition.\n\nWorse, my last-turn read of the panel was over-optimistic. Reading it again at 2× (sub-cols 3–4/5–6/7–8 = L/M/R, sub-rows 55–56/57–58/59–60 = A/B/C): current is A{L,R}, B{L}, C{L,M,R}. Target (rows 11–13, cols 35–37) is A{L,M,R}, B{R}, C{L,R}. So current is the target rotated **180°**, not a match — I claimed match prematurely.\n\nMore usefully, comparing against two frames ago tells me exactly what the up-press did: it flipped only sub-row **B** from R to L. And target B is **R** — so that press moved the panel *away* from the goal by one toggle. That suggests each direction key mirrors one specific sub-row horizontally, rather than doing anything global, and up owns row B.\n\nIf up toggles row B, a second up should restore B{R}, leaving only rows A and C needing their vertical swap. Worth verifying that up is a repeatable toggle rather than a one-shot.\n\nPressing ACTION1 to flip row B back toward R.",
+  "seen_frame_idx": 37,
+  "seen_frame_hash": "21018481bc2b713488e63d854990e1b400cb7334",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 39,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_30)_(19_25);bbox(5_5);level(1)]:The player moves from (19,30) to (19,25).",
+   "[change]:[steps]:[count(13)_(12);level(1)]:The yellow step bar at the bottom shrinks from the left (13→12 px)."
+  ],
+  "predicted_action_log": "Three things changed after this up-press, and importantly the panel was **not** one of them. (1) My block moved **up 5 rows**: the 12-body is now rows 25–26 and the 9-tail rows 27–29, resting against the top of the big room. (2) A **new 0/1 marker respawned** below me at rows 31–33, cols 20–22 (0 at r31c21; 1,0,0 at r32c20–22; 1 at r33c21) — so markers do keep regenerating and the previous one was not the last. (3) Fuel ticked down again: the 11-run now starts at col 43 (was 42), leaving ~12 units.\n\nThe lower-left panel is byte-identical to last frame (rows 55–60 unchanged, still A{L,R} / B{L} / C{L,M,R}). That **kills my \"up toggles sub-row B\" theory** — the earlier B flip happened on the turn I *collected* a marker, not on the turn I pressed up. Confirmed: only pickups edit the panel, and plain movement just burns fuel.\n\nTarget remains A{L,M,R} / B{R} / C{L,R}, so I still need at least a couple more pickups' worth of toggles, and I have ~12 fuel to spend. Since ACTION5 is a proven no-op and drifting is pure waste, every remaining press should be aimed at a marker.\n\nThe new marker sits directly below my column span (cols 19–23), so a down-press should sweep through rows 31–33 and collect it, letting me observe which sub-row that pickup toggles.\n\nPressing ACTION2 to collect the respawned marker.",
+  "raw_response": "Three things changed after this up-press, and importantly the panel was **not** one of them. (1) My block moved **up 5 rows**: the 12-body is now rows 25–26 and the 9-tail rows 27–29, resting against the top of the big room. (2) A **new 0/1 marker respawned** below me at rows 31–33, cols 20–22 (0 at r31c21; 1,0,0 at r32c20–22; 1 at r33c21) — so markers do keep regenerating and the previous one was not the last. (3) Fuel ticked down again: the 11-run now starts at col 43 (was 42), leaving ~12 units.\n\nThe lower-left panel is byte-identical to last frame (rows 55–60 unchanged, still A{L,R} / B{L} / C{L,M,R}). That **kills my \"up toggles sub-row B\" theory** — the earlier B flip happened on the turn I *collected* a marker, not on the turn I pressed up. Confirmed: only pickups edit the panel, and plain movement just burns fuel.\n\nTarget remains A{L,M,R} / B{R} / C{L,R}, so I still need at least a couple more pickups' worth of toggles, and I have ~12 fuel to spend. Since ACTION5 is a proven no-op and drifting is pure waste, every remaining press should be aimed at a marker.\n\nThe new marker sits directly below my column span (cols 19–23), so a down-press should sweep through rows 31–33 and collect it, letting me observe which sub-row that pickup toggles.\n\nPressing ACTION2 to collect the respawned marker.",
+  "seen_frame_idx": 38,
+  "seen_frame_hash": "b37fbf163a9a1ac71f04625fd59340b57ee12aec",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 40,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_25)_(19_30);bbox(5_5);level(1)]:The player moves from (19,25) to (19,30).",
+   "[rotate]:[hud_piece]:[angle(180)_(270);position(3_55);bbox(6_6);level(1)]:The marker at (3,55) rotates 90° clockwise (180°→270°).",
+   "[change]:[steps]:[count(12)_(11);level(1)]:The yellow step bar at the bottom shrinks from the left (12→11 px)."
+  ],
+  "predicted_action_log": "Big progress this turn. The down-press moved my block **down 5 rows** (12-body now rows 30–31, 9-tail rows 32–34) and **consumed the 0/1 marker** that was at rows 31–33, cols 20–22 — it's gone from the grid, confirming pickups happen by overlapping, not by pressing Enter.\n\nCrucially, the panel changed, and it changed **two sub-rows at once**: row A went from {L,R} to **{L,M,R}** (row 55/56 now has 9s across cols 3–8) and row C went from {L,M,R} to **{L,R}** (row 59/60 now 9s at cols 3–4 and 7–8 with a gap at 5–6). Row B is untouched at {L}. In effect that pickup **swapped sub-rows A and C** — a vertical mirror, not a single-cell toggle. So my earlier \"one key mirrors one sub-row\" model was wrong; pickups apply whole transforms.\n\nComparing to the target (rows 11–13, cols 35–37 = A{L,M,R}, B{R}, C{L,R}): **A and C now match exactly.** The only remaining mismatch is sub-row B, which needs to flip from L to R — a horizontal mirror. Since the earlier B-flip also coincided with a pickup, one more correctly-typed marker should finish the pattern.\n\nFuel dropped again (11-run starts col 44, ~11 left), and no 0/1 marker is currently on the board — markers seem to respawn a turn after each collection. I'll take a cheap step to trigger/reveal the next spawn; the corridor at cols 19–23 stays open below me down to row 49, so down is safe.\n\nPressing ACTION2 to advance and surface the next marker.",
+  "raw_response": "Big progress this turn. The down-press moved my block **down 5 rows** (12-body now rows 30–31, 9-tail rows 32–34) and **consumed the 0/1 marker** that was at rows 31–33, cols 20–22 — it's gone from the grid, confirming pickups happen by overlapping, not by pressing Enter.\n\nCrucially, the panel changed, and it changed **two sub-rows at once**: row A went from {L,R} to **{L,M,R}** (row 55/56 now has 9s across cols 3–8) and row C went from {L,M,R} to **{L,R}** (row 59/60 now 9s at cols 3–4 and 7–8 with a gap at 5–6). Row B is untouched at {L}. In effect that pickup **swapped sub-rows A and C** — a vertical mirror, not a single-cell toggle. So my earlier \"one key mirrors one sub-row\" model was wrong; pickups apply whole transforms.\n\nComparing to the target (rows 11–13, cols 35–37 = A{L,M,R}, B{R}, C{L,R}): **A and C now match exactly.** The only remaining mismatch is sub-row B, which needs to flip from L to R — a horizontal mirror. Since the earlier B-flip also coincided with a pickup, one more correctly-typed marker should finish the pattern.\n\nFuel dropped again (11-run starts col 44, ~11 left), and no 0/1 marker is currently on the board — markers seem to respawn a turn after each collection. I'll take a cheap step to trigger/reveal the next spawn; the corridor at cols 19–23 stays open below me down to row 49, so down is safe.\n\nPressing ACTION2 to advance and surface the next marker.",
+  "seen_frame_idx": 39,
+  "seen_frame_hash": "3c2bfd2ea51fc2c80bbf55f3f283a131f7f28d23",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 41,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_30)_(19_35);bbox(5_5);level(1)]:The player moves from (19,30) to (19,35).",
+   "[change]:[steps]:[count(11)_(10);level(1)]:The yellow step bar at the bottom shrinks from the left (11→10 px)."
+  ],
+  "predicted_action_log": "Two changes: my block slid **down 5 rows** again (12-body now rows 35–36, 9-tail rows 37–39), and a **new 0/1 marker respawned at rows 31–33, cols 20–22** — this time *above* me rather than below. Fuel ticked to ~10 (11-run starts col 45). The panel is unchanged: A{L,M,R}, B{L}, C{L,R}.\n\nOnly sub-row B is still wrong (needs L→R). Last pickup was collected while moving **down** and it produced a **vertical mirror** (swapped A↔C) — which is exactly what I must avoid now, since A and C are already correct. That suggests pickups apply a mirror **along the axis of my motion**: vertical movement → vertical flip, horizontal movement → horizontal flip. A horizontal flip is ideal here: A{L,M,R} and C{L,R} are both left-right symmetric so they'd survive untouched, while B{L} would become B{R} — instant win condition.\n\nSo I must *not* press up into this marker (that would vertically flip and undo A/C). Instead I need to approach it sideways. My block spans cols 19–23, so I'll step **right** to cols 24–28, then up to rows 30–34, then left through cols 20–22 to collect it while moving horizontally. Three presses, well within fuel.\n\nPressing ACTION4 to sidestep right and set up the horizontal approach.",
+  "raw_response": "Two changes: my block slid **down 5 rows** again (12-body now rows 35–36, 9-tail rows 37–39), and a **new 0/1 marker respawned at rows 31–33, cols 20–22** — this time *above* me rather than below. Fuel ticked to ~10 (11-run starts col 45). The panel is unchanged: A{L,M,R}, B{L}, C{L,R}.\n\nOnly sub-row B is still wrong (needs L→R). Last pickup was collected while moving **down** and it produced a **vertical mirror** (swapped A↔C) — which is exactly what I must avoid now, since A and C are already correct. That suggests pickups apply a mirror **along the axis of my motion**: vertical movement → vertical flip, horizontal movement → horizontal flip. A horizontal flip is ideal here: A{L,M,R} and C{L,R} are both left-right symmetric so they'd survive untouched, while B{L} would become B{R} — instant win condition.\n\nSo I must *not* press up into this marker (that would vertically flip and undo A/C). Instead I need to approach it sideways. My block spans cols 19–23, so I'll step **right** to cols 24–28, then up to rows 30–34, then left through cols 20–22 to collect it while moving horizontally. Three presses, well within fuel.\n\nPressing ACTION4 to sidestep right and set up the horizontal approach.",
+  "seen_frame_idx": 40,
+  "seen_frame_hash": "fd3a15d2195f73a5c6e68c635732de3632e22044",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 42,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_35)_(24_35);bbox(5_5);level(1)]:The player moves from (19,35) to (24,35).",
+   "[change]:[steps]:[count(10)_(9);level(1)]:The yellow step bar at the bottom shrinks from the left (10→9 px)."
+  ],
+  "predicted_action_log": "Movement confirmed: my block shifted **right 5 columns** — 12-body now rows 35–36 / cols 24–28, 9-tail rows 37–39 / cols 24–28. It's now flush against the interior wall (cols 29–33 are background 4 at these rows), so no further right travel is possible here. The 0/1 marker is **unchanged** at rows 31–33, cols 20–22, and the panel is **unchanged**: A{L,M,R}, B{L}, C{L,R}. Fuel dropped one more notch (11-run now starts col 46, ~9 segments left).\n\nThe plan is on track. Only sub-row B needs an L→R horizontal flip, and A/C are both left-right symmetric so a horizontal mirror should leave them intact — that's why I must collect this marker while travelling **sideways**, never vertically.\n\nNext step is to rise alongside the marker without touching it: pressing up moves me 5 rows to body rows 30–31 / tail 32–34 at cols 24–28. That vertically straddles the marker's rows 31–33 but stays clear of its columns 20–22, so no premature pickup — and rows 30–34 at cols 24–28 are all open floor (3).\n\nFrom there a single left press carries me to cols 19–23, sweeping horizontally straight through the marker for the flip.\n\nPressing ACTION1 to climb into the approach lane.",
+  "raw_response": "Movement confirmed: my block shifted **right 5 columns** — 12-body now rows 35–36 / cols 24–28, 9-tail rows 37–39 / cols 24–28. It's now flush against the interior wall (cols 29–33 are background 4 at these rows), so no further right travel is possible here. The 0/1 marker is **unchanged** at rows 31–33, cols 20–22, and the panel is **unchanged**: A{L,M,R}, B{L}, C{L,R}. Fuel dropped one more notch (11-run now starts col 46, ~9 segments left).\n\nThe plan is on track. Only sub-row B needs an L→R horizontal flip, and A/C are both left-right symmetric so a horizontal mirror should leave them intact — that's why I must collect this marker while travelling **sideways**, never vertically.\n\nNext step is to rise alongside the marker without touching it: pressing up moves me 5 rows to body rows 30–31 / tail 32–34 at cols 24–28. That vertically straddles the marker's rows 31–33 but stays clear of its columns 20–22, so no premature pickup — and rows 30–34 at cols 24–28 are all open floor (3).\n\nFrom there a single left press carries me to cols 19–23, sweeping horizontally straight through the marker for the flip.\n\nPressing ACTION1 to climb into the approach lane.",
+  "seen_frame_idx": 41,
+  "seen_frame_hash": "b3f8e763122c44d8a8295917aec09c7705a1b680",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 43,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(24_35)_(24_30);bbox(5_5);level(1)]:The player moves from (24,35) to (24,30).",
+   "[change]:[steps]:[count(9)_(8);level(1)]:The yellow step bar at the bottom shrinks from the left (9→8 px)."
+  ],
+  "predicted_action_log": "Confirmed: my block climbed **up 5 rows** — 12-body now rows 30–31, 9-tail rows 32–34, still cols 24–28. As predicted I now vertically overlap the marker's rows (31–33) without touching its columns, so no pickup fired. The 0/1 marker is **unchanged** at rows 31–33, cols 20–22. Panel is **unchanged**: A{L,M,R}, B{L}, C{L,R}. Fuel ticked down again — the 11-run now begins at col 47, leaving ~8 segments, still comfortable.\n\nI'm perfectly lined up in the approach lane. One left press moves me from cols 24–28 to cols 19–23, sweeping my body straight across cols 20–22 at rows 31–33 — collecting the marker while my motion vector is **horizontal**. Per the pattern I inferred from the last pickup (mirror applied along the axis of travel), that should trigger a left-right flip: A{L,M,R} and C{L,R} are symmetric and survive unchanged, while B{L} becomes B{R} — completing all three sub-rows at once.\n\nThe destination cells at rows 30–34, cols 19–23 are all open floor (3), with the interior gap at cols 29–33 safely behind me, so this move is unobstructed.\n\nPressing ACTION3 to sweep left through the marker for the horizontal mirror.",
+  "raw_response": "Confirmed: my block climbed **up 5 rows** — 12-body now rows 30–31, 9-tail rows 32–34, still cols 24–28. As predicted I now vertically overlap the marker's rows (31–33) without touching its columns, so no pickup fired. The 0/1 marker is **unchanged** at rows 31–33, cols 20–22. Panel is **unchanged**: A{L,M,R}, B{L}, C{L,R}. Fuel ticked down again — the 11-run now begins at col 47, leaving ~8 segments, still comfortable.\n\nI'm perfectly lined up in the approach lane. One left press moves me from cols 24–28 to cols 19–23, sweeping my body straight across cols 20–22 at rows 31–33 — collecting the marker while my motion vector is **horizontal**. Per the pattern I inferred from the last pickup (mirror applied along the axis of travel), that should trigger a left-right flip: A{L,M,R} and C{L,R} are symmetric and survive unchanged, while B{L} becomes B{R} — completing all three sub-rows at once.\n\nThe destination cells at rows 30–34, cols 19–23 are all open floor (3), with the interior gap at cols 29–33 safely behind me, so this move is unobstructed.\n\nPressing ACTION3 to sweep left through the marker for the horizontal mirror.",
+  "seen_frame_idx": 42,
+  "seen_frame_hash": "b2f61f3607855b237e9de97b82eb345764671061",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 44,
+  "action_id": 5,
+  "actual_action_log": [
+   "[move]:[player]:[position(24_30)_(19_30);bbox(5_5);level(1)]:The player moves from (24,30) to (19,30).",
+   "[bright]:[lock_1]:[state(flash);position(33_9);bbox(7_7);level(1)]:The goal at (33,9) flashes white.",
+   "[bright]:[goal_highlight_border]:[state(flash);position(1_53);bbox(10_10);level(1)]:The marker at (1,53) flashes white.",
+   "[rotate]:[hud_piece]:[angle(270)_(0);position(3_55);bbox(6_6);level(1)]:The marker at (3,55) rotates 90° clockwise (270°→0°)."
+  ],
+  "predicted_action_log": "The flip worked exactly as predicted. Changes: my block moved **left 5 columns** to cols 19–23 (12-body rows 30–31, 9-tail rows 32–34), and the **0/1 marker at rows 31–33 / cols 20–22 is gone — consumed**. The intermediate grids 0–4 flashed the marker color 0 as a border/fill around **both** the top-right reference box (rows 8–16, cols 32–40) and my bottom-left panel (rows 53–62, cols 1–10), then grid 5 returned to normal — that's a confirmation animation for a successful transform.\n\nCritically, the panel changed: sub-row B (rows 58–59) went from filled at cols 3–4 (**left**) to filled at cols 7–8 (**right**), while A (rows 56–57, cols 3–8 full) and C (rows 60–61, cols 3–4 + 7–8) stayed put because they're horizontally symmetric. Reading the panel as 2×2 blocks now gives:\n- A: 9 9 9\n- B: . . 9\n- C: 9 . 9\n\nThat is an exact match for the reference pattern in the box (row 11: cols 35–37; row 12: col 37; row 13: cols 35 and 37). The puzzle shape is solved, yet Score is still 0 and state NOT_FINISHED, so the result likely needs to be committed rather than just achieved. Fuel is at ~8 segments (11-run starting col 47), so I shouldn't waste moves wandering.\n\nPressing ACTION5 to confirm/submit the completed pattern.",
+  "raw_response": "The flip worked exactly as predicted. Changes: my block moved **left 5 columns** to cols 19–23 (12-body rows 30–31, 9-tail rows 32–34), and the **0/1 marker at rows 31–33 / cols 20–22 is gone — consumed**. The intermediate grids 0–4 flashed the marker color 0 as a border/fill around **both** the top-right reference box (rows 8–16, cols 32–40) and my bottom-left panel (rows 53–62, cols 1–10), then grid 5 returned to normal — that's a confirmation animation for a successful transform.\n\nCritically, the panel changed: sub-row B (rows 58–59) went from filled at cols 3–4 (**left**) to filled at cols 7–8 (**right**), while A (rows 56–57, cols 3–8 full) and C (rows 60–61, cols 3–4 + 7–8) stayed put because they're horizontally symmetric. Reading the panel as 2×2 blocks now gives:\n- A: 9 9 9\n- B: . . 9\n- C: 9 . 9\n\nThat is an exact match for the reference pattern in the box (row 11: cols 35–37; row 12: col 37; row 13: cols 35 and 37). The puzzle shape is solved, yet Score is still 0 and state NOT_FINISHED, so the result likely needs to be committed rather than just achieved. Fuel is at ~8 segments (11-run starting col 47), so I shouldn't waste moves wandering.\n\nPressing ACTION5 to confirm/submit the completed pattern.",
+  "seen_frame_idx": 43,
+  "seen_frame_hash": "5750e7e346e9c88b0c70f62bf2b7b9a09d77f513",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 45,
+  "action_id": 4,
+  "actual_action_log": [],
+  "predicted_action_log": "Nothing changed at all this frame — the block is still at cols 19–23 (12-body rows 30–31, 9-tail rows 32–34), the panel still reads A=111 / B=..1 / C=1.1, the reference box (rows 9–15, cols 33–39) still shows the identical pattern, and the 11-fuel run still starts at col 47. So ACTION5 was a complete no-op: it neither advanced state nor consumed fuel, which tells me Enter/Confirm isn't the commit mechanism here (or the puzzle isn't actually \"done\" from the game's point of view).\n\nImportant re-read: the panel and the reference box now match exactly, so the *shape* condition is satisfied — meaning the remaining requirement must be positional. The likely goal is to physically deliver my block somewhere. The two candidate destinations are the corridor gap at cols 29–33 (rows 30–39, filled with 4) leading right, and the large open right-hand chamber (cols 34–53). My block sits in the left chamber with that gap directly to its right at my exact row band.\n\nSince ACTION5 does nothing and I shouldn't burn fuel on dead ends, the productive move is to head right toward that gap and try to exit the left chamber. Pressing ACTION4 to move 5 columns right, back to cols 24–28, putting me flush against the cols 29–33 opening.",
+  "raw_response": "Nothing changed at all this frame — the block is still at cols 19–23 (12-body rows 30–31, 9-tail rows 32–34), the panel still reads A=111 / B=..1 / C=1.1, the reference box (rows 9–15, cols 33–39) still shows the identical pattern, and the 11-fuel run still starts at col 47. So ACTION5 was a complete no-op: it neither advanced state nor consumed fuel, which tells me Enter/Confirm isn't the commit mechanism here (or the puzzle isn't actually \"done\" from the game's point of view).\n\nImportant re-read: the panel and the reference box now match exactly, so the *shape* condition is satisfied — meaning the remaining requirement must be positional. The likely goal is to physically deliver my block somewhere. The two candidate destinations are the corridor gap at cols 29–33 (rows 30–39, filled with 4) leading right, and the large open right-hand chamber (cols 34–53). My block sits in the left chamber with that gap directly to its right at my exact row band.\n\nSince ACTION5 does nothing and I shouldn't burn fuel on dead ends, the productive move is to head right toward that gap and try to exit the left chamber. Pressing ACTION4 to move 5 columns right, back to cols 24–28, putting me flush against the cols 29–33 opening.",
+  "seen_frame_idx": 44,
+  "seen_frame_hash": "0bceb1b32343bf37f199b5ca1734b83d0541b9ad",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 46,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_30)_(24_30);bbox(5_5);level(1)]:The player moves from (19,30) to (24,30).",
+   "[change]:[steps]:[count(8)_(7);level(1)]:The yellow step bar at the bottom shrinks from the left (8→7 px)."
+  ],
+  "predicted_action_log": "Moving right worked: my block shifted **right 5 columns** to cols 24–28 (12-body rows 30–31, 9-tail rows 32–34), and fuel ticked down — the 11-run now starts at col 48 instead of 47, leaving ~7 segments. So ACTION4 costs fuel while ACTION5 cost nothing, confirming only directional moves consume it.\n\nThe big new development: a fresh marker glyph appeared just left of me at **rows 31–33, cols 20–22**, and unlike the earlier pure-0 marker it's a **mix of 0 and 1** — 0 at (31,21), then 1 at (32,20) with 0s at (32,21)–(32,22), then 1 at (33,21). Two distinct colors implies a different transform than the last one (that one was all 0 and produced a horizontal mirror of sub-row B). The 1s may encode rotation or a vertical flip instead.\n\nAlso note my block is now flush against the corridor mouth: row 30 cols 29–33 are 4 (void/wall), so I cannot continue right along this row band — the gap at cols 29–33 is blocked at my current rows. That means pushing ACTION4 again may waste fuel against a wall.\n\nSince the panel already matches the reference and my remaining fuel is limited, the safer play is to test whether that new 0/1 marker to my left is collectible/meaningful rather than ram the wall. Moving ACTION3 back left 5 would place me at cols 19–23, directly overlapping the marker at cols 20–22 — the same way I consumed the previous marker.",
+  "raw_response": "Moving right worked: my block shifted **right 5 columns** to cols 24–28 (12-body rows 30–31, 9-tail rows 32–34), and fuel ticked down — the 11-run now starts at col 48 instead of 47, leaving ~7 segments. So ACTION4 costs fuel while ACTION5 cost nothing, confirming only directional moves consume it.\n\nThe big new development: a fresh marker glyph appeared just left of me at **rows 31–33, cols 20–22**, and unlike the earlier pure-0 marker it's a **mix of 0 and 1** — 0 at (31,21), then 1 at (32,20) with 0s at (32,21)–(32,22), then 1 at (33,21). Two distinct colors implies a different transform than the last one (that one was all 0 and produced a horizontal mirror of sub-row B). The 1s may encode rotation or a vertical flip instead.\n\nAlso note my block is now flush against the corridor mouth: row 30 cols 29–33 are 4 (void/wall), so I cannot continue right along this row band — the gap at cols 29–33 is blocked at my current rows. That means pushing ACTION4 again may waste fuel against a wall.\n\nSince the panel already matches the reference and my remaining fuel is limited, the safer play is to test whether that new 0/1 marker to my left is collectible/meaningful rather than ram the wall. Moving ACTION3 back left 5 would place me at cols 19–23, directly overlapping the marker at cols 20–22 — the same way I consumed the previous marker.",
+  "seen_frame_idx": 45,
+  "seen_frame_hash": "e2681b40d7d550da8a6e866fb9d17fa732c74de8",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 47,
+  "action_id": 4,
+  "actual_action_log": [
+   "[move]:[player]:[position(24_30)_(19_30);bbox(5_5);level(1)]:The player moves from (24,30) to (19,30).",
+   "[rotate]:[hud_piece]:[angle(0)_(90);position(3_55);bbox(6_6);level(1)]:The marker at (3,55) rotates 90° clockwise (0°→90°).",
+   "[change]:[steps]:[count(7)_(6);level(1)]:The yellow step bar at the bottom shrinks from the left (7→6 px)."
+  ],
+  "predicted_action_log": "Major change: my ACTION3 move left (back to cols 19–23) consumed the 0/1 marker, and it applied a **vertical flip** to the bottom-left panel. Specifically, the 9-rows swapped: rows 55–56 went from full 9s at cols 3–8 to 9s only at cols 3–4 and 7–8, while rows 59–60 went from 9s at cols 3–4/7–8 to full 9s at cols 3–8. The marker glyph at rows 31–33 cols 20–22 is gone, and fuel dropped again — the 11-run now begins at col 49, leaving ~6 segments.\n\nCritical realization: this was a **mistake**. Comparing to the reference box (rows 9–15, cols 33–39), the reference reads row11 = 9,9,9 / row12 = 9 at col37 / row13 = 9 at col35 and col37. At 2× scale that maps to panel rows 55–56 = full, 57–58 = cols 7–8, 59–60 = cols 3–4 and 7–8. That is *exactly* what the panel showed **last** frame. So the panel was already correct, and my left move flipped it out of alignment. Rows 57–58 (cols 7–8) are unchanged and still correct since they're the flip axis.\n\nThis explains why ACTION5 was a no-op earlier: the shape matched but the commit trigger must be positional/elsewhere, not Enter. It also means the 0/1 markers are hazards-of-opportunity, not always beneficial — stepping on one re-transforms an already-correct panel.\n\nI need to re-apply a vertical flip to undo this. The 0-only marker earlier gave a horizontal mirror, the 0/1 marker gave a vertical flip, so I want another 0/1 marker. None is currently visible on the grid, so it may respawn after I move off this tile. Stepping back right to cols 24–28 is the cheapest probe to see if a new marker spawns.",
+  "raw_response": "Major change: my ACTION3 move left (back to cols 19–23) consumed the 0/1 marker, and it applied a **vertical flip** to the bottom-left panel. Specifically, the 9-rows swapped: rows 55–56 went from full 9s at cols 3–8 to 9s only at cols 3–4 and 7–8, while rows 59–60 went from 9s at cols 3–4/7–8 to full 9s at cols 3–8. The marker glyph at rows 31–33 cols 20–22 is gone, and fuel dropped again — the 11-run now begins at col 49, leaving ~6 segments.\n\nCritical realization: this was a **mistake**. Comparing to the reference box (rows 9–15, cols 33–39), the reference reads row11 = 9,9,9 / row12 = 9 at col37 / row13 = 9 at col35 and col37. At 2× scale that maps to panel rows 55–56 = full, 57–58 = cols 7–8, 59–60 = cols 3–4 and 7–8. That is *exactly* what the panel showed **last** frame. So the panel was already correct, and my left move flipped it out of alignment. Rows 57–58 (cols 7–8) are unchanged and still correct since they're the flip axis.\n\nThis explains why ACTION5 was a no-op earlier: the shape matched but the commit trigger must be positional/elsewhere, not Enter. It also means the 0/1 markers are hazards-of-opportunity, not always beneficial — stepping on one re-transforms an already-correct panel.\n\nI need to re-apply a vertical flip to undo this. The 0-only marker earlier gave a horizontal mirror, the 0/1 marker gave a vertical flip, so I want another 0/1 marker. None is currently visible on the grid, so it may respawn after I move off this tile. Stepping back right to cols 24–28 is the cheapest probe to see if a new marker spawns.",
+  "seen_frame_idx": 46,
+  "seen_frame_hash": "0e262092fdc9673c011ecb1337be91dd3943da21",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 48,
+  "action_id": 3,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_30)_(24_30);bbox(5_5);level(1)]:The player moves from (19,30) to (24,30).",
+   "[change]:[steps]:[count(6)_(5);level(1)]:The yellow step bar at the bottom shrinks from the left (6→5 px)."
+  ],
+  "predicted_action_log": "ACTION4 moved me back right to cols 24–28, and critically **the 0/1 marker respawned at rows 31–33, cols 20–22** — identical to before (0 at (31,21); 1 at (32,20), 0s at (32,21)–(32,22); 1 at (33,21)). This confirms markers are persistent terrain tiles that re-trigger on each overlap, so the vertical flip is **reversible**. Fuel dropped again: the 11-run now starts at col 50, leaving ~5 segments.\n\nI verified the reference glyph precisely (rows 11–13, cols 33–39): row11 = 9 at 35,36,37; row12 = 9 at 37; row13 = 9 at 35,37 — i.e. the shape `XXX / ..X / X.X`. At 2× scale (refcol35→3,4; 36→5,6; 37→7,8; refrow11→55,56; 12→57,58; 13→59,60) the target panel is rows55–56 full cols3–8, rows57–58 cols7–8, rows59–60 cols3,4+7,8.\n\nThe panel currently reads rows55–56 = cols3,4+7,8; rows57–58 = cols7,8; rows59–60 = full — exactly the vertical mirror of the target. So my last-but-one move did break it, and stepping left onto this marker one more time flips it back into the correct orientation.\n\nTerrain note for after the fix: cols 29–33 are void (4) across rows 30–39, so I cannot exit rightward on this row band. The open route is the wide corridor at rows 25–29, which is solid 3 from col 14 all the way to col 53 — so ACTION1 (up) then right is the path toward the far side, and likely toward whatever commits the match. With only ~5 fuel segments I can afford roughly: one ACTION3 to fix, then a short trip up/right.\n\nGoing with ACTION3 to re-flip the panel into the reference orientation.",
+  "raw_response": "ACTION4 moved me back right to cols 24–28, and critically **the 0/1 marker respawned at rows 31–33, cols 20–22** — identical to before (0 at (31,21); 1 at (32,20), 0s at (32,21)–(32,22); 1 at (33,21)). This confirms markers are persistent terrain tiles that re-trigger on each overlap, so the vertical flip is **reversible**. Fuel dropped again: the 11-run now starts at col 50, leaving ~5 segments.\n\nI verified the reference glyph precisely (rows 11–13, cols 33–39): row11 = 9 at 35,36,37; row12 = 9 at 37; row13 = 9 at 35,37 — i.e. the shape `XXX / ..X / X.X`. At 2× scale (refcol35→3,4; 36→5,6; 37→7,8; refrow11→55,56; 12→57,58; 13→59,60) the target panel is rows55–56 full cols3–8, rows57–58 cols7–8, rows59–60 cols3,4+7,8.\n\nThe panel currently reads rows55–56 = cols3,4+7,8; rows57–58 = cols7,8; rows59–60 = full — exactly the vertical mirror of the target. So my last-but-one move did break it, and stepping left onto this marker one more time flips it back into the correct orientation.\n\nTerrain note for after the fix: cols 29–33 are void (4) across rows 30–39, so I cannot exit rightward on this row band. The open route is the wide corridor at rows 25–29, which is solid 3 from col 14 all the way to col 53 — so ACTION1 (up) then right is the path toward the far side, and likely toward whatever commits the match. With only ~5 fuel segments I can afford roughly: one ACTION3 to fix, then a short trip up/right.\n\nGoing with ACTION3 to re-flip the panel into the reference orientation.",
+  "seen_frame_idx": 47,
+  "seen_frame_hash": "ae351e613f2b8d7056573217748008e9f91c6209",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 49,
+  "action_id": 1,
+  "actual_action_log": [
+   "[move]:[player]:[position(24_30)_(19_30);bbox(5_5);level(1)]:The player moves from (24,30) to (19,30).",
+   "[rotate]:[hud_piece]:[angle(90)_(180);position(3_55);bbox(6_6);level(1)]:The marker at (3,55) rotates 90° clockwise (90°→180°).",
+   "[change]:[steps]:[count(5)_(4);level(1)]:The yellow step bar at the bottom shrinks from the left (5→4 px)."
+  ],
+  "predicted_action_log": "ACTION3 moved my 5-wide cursor block back left from cols 24–28 to cols 19–23, and it consumed the 0/1 marker again (marker glyph gone from rows 31–33). Fuel dropped: the 11-run now starts at col 51, so only ~4 segments remain — I must stop experimenting.\n\nImportant correction to my model: this move did **not** undo the previous flip. The panel changed as a **horizontal (left–right) mirror**, not a vertical one. Specifically rows 57–58 moved their 9s from cols 7,8 → cols 3,4; rows 55–56 stayed (3,4,7,8) and rows 59–60 stayed full, because both are left-right symmetric. So the 0/1 marker at (31–33, 20–22) applies a **horizontal mirror**, and the earlier vertical flip came from the other, 0-only marker.\n\nCurrent panel: rows55–56 = cols3,4,7,8 / rows57–58 = cols3,4 / rows59–60 = full cols3–8.\nTarget (from reference rows11–13, cols35–37 doubled): rows55–56 = full / rows57–58 = cols7,8 / rows59–60 = cols3,4,7,8.\n\nSo the panel is now a **180° rotation** of the target — off by one *vertical* flip. Another horizontal mirror would only return me to the previous state, so pressing ACTION3/ACTION4 onto this same marker is a dead loop. I need the vertical-flip marker, which was the 0-only glyph seen earlier in a different cell. The 5-wide void gap at cols 29–33 blocks rightward travel on rows 30–39; the clear highway is rows 25–29 (solid 3 from col 14 to col 53).\n\nWith ~4 fuel left, I'll move up into the open corridor to search for the vertical-flip marker rather than re-triggering this one.",
+  "raw_response": "ACTION3 moved my 5-wide cursor block back left from cols 24–28 to cols 19–23, and it consumed the 0/1 marker again (marker glyph gone from rows 31–33). Fuel dropped: the 11-run now starts at col 51, so only ~4 segments remain — I must stop experimenting.\n\nImportant correction to my model: this move did **not** undo the previous flip. The panel changed as a **horizontal (left–right) mirror**, not a vertical one. Specifically rows 57–58 moved their 9s from cols 7,8 → cols 3,4; rows 55–56 stayed (3,4,7,8) and rows 59–60 stayed full, because both are left-right symmetric. So the 0/1 marker at (31–33, 20–22) applies a **horizontal mirror**, and the earlier vertical flip came from the other, 0-only marker.\n\nCurrent panel: rows55–56 = cols3,4,7,8 / rows57–58 = cols3,4 / rows59–60 = full cols3–8.\nTarget (from reference rows11–13, cols35–37 doubled): rows55–56 = full / rows57–58 = cols7,8 / rows59–60 = cols3,4,7,8.\n\nSo the panel is now a **180° rotation** of the target — off by one *vertical* flip. Another horizontal mirror would only return me to the previous state, so pressing ACTION3/ACTION4 onto this same marker is a dead loop. I need the vertical-flip marker, which was the 0-only glyph seen earlier in a different cell. The 5-wide void gap at cols 29–33 blocks rightward travel on rows 30–39; the clear highway is rows 25–29 (solid 3 from col 14 to col 53).\n\nWith ~4 fuel left, I'll move up into the open corridor to search for the vertical-flip marker rather than re-triggering this one.",
+  "seen_frame_idx": 48,
+  "seen_frame_hash": "f4c29b13052b6228fd01737c5d621ed411127aa4",
+  "level": 1,
+  "is_transition_step": false
+ },
+ {
+  "step": 50,
+  "action_id": 2,
+  "actual_action_log": [
+   "[move]:[player]:[position(19_30)_(19_25);bbox(5_5);level(1)]:The player moves from (19,30) to (19,25).",
+   "[change]:[steps]:[count(4)_(3);level(1)]:The yellow step bar at the bottom shrinks from the left (4→3 px)."
+  ],
+  "predicted_action_log": "ACTION1 moved my 5×5 cursor block up one full block-step: the 12/9 stack that was at rows 30–34 (cols 19–23) is now at rows 25–29, same columns. The 0/1 marker re-materialized in place at rows 31–33, cols 20–22, confirming it's permanent terrain that re-fires on every overlap. Fuel shrank again — the 11-run now begins at col 52, leaving only ~3 segments, so this is effectively my last chance to act meaningfully.\n\nThe bottom-left panel is **unchanged** this move (rows55–56 = cols3,4,7,8; rows57–58 = cols3,4; rows59–60 = full cols3–8), which is important: moving *without* touching the marker does nothing to the panel. Target remains rows55–56 full, rows57–58 = cols7,8, rows59–60 = cols3,4,7,8 — i.e. I still need exactly one **vertical** flip.\n\nNew model that fits all the data: the marker mirrors the panel along the **axis of my approach** — my two horizontal entries (ACTION4, then ACTION3) each produced a left–right mirror, while the earlier vertical entry produced the top–bottom flip. So the flip axis is chosen by movement direction, not by a second distinct marker.\n\nAlso note ACTION1 again would be fatal-ish/wasted: rows 20–24 are void (4) at cols 19–23, with 3-terrain only at cols 34–38, so there's no floor above me.\n\nTherefore I should re-enter the marker **vertically** by descending onto it: ACTION2 drops my block from rows 25–29 to rows 30–34, overlapping the marker at rows 31–33 and applying the top–bottom flip that should snap the panel into the reference orientation.",
+  "raw_response": "ACTION1 moved my 5×5 cursor block up one full block-step: the 12/9 stack that was at rows 30–34 (cols 19–23) is now at rows 25–29, same columns. The 0/1 marker re-materialized in place at rows 31–33, cols 20–22, confirming it's permanent terrain that re-fires on every overlap. Fuel shrank again — the 11-run now begins at col 52, leaving only ~3 segments, so this is effectively my last chance to act meaningfully.\n\nThe bottom-left panel is **unchanged** this move (rows55–56 = cols3,4,7,8; rows57–58 = cols3,4; rows59–60 = full cols3–8), which is important: moving *without* touching the marker does nothing to the panel. Target remains rows55–56 full, rows57–58 = cols7,8, rows59–60 = cols3,4,7,8 — i.e. I still need exactly one **vertical** flip.\n\nNew model that fits all the data: the marker mirrors the panel along the **axis of my approach** — my two horizontal entries (ACTION4, then ACTION3) each produced a left–right mirror, while the earlier vertical entry produced the top–bottom flip. So the flip axis is chosen by movement direction, not by a second distinct marker.\n\nAlso note ACTION1 again would be fatal-ish/wasted: rows 20–24 are void (4) at cols 19–23, with 3-terrain only at cols 34–38, so there's no floor above me.\n\nTherefore I should re-enter the marker **vertically** by descending onto it: ACTION2 drops my block from rows 25–29 to rows 30–34, overlapping the marker at rows 31–33 and applying the top–bottom flip that should snap the panel into the reference orientation.",
+  "seen_frame_idx": 49,
+  "seen_frame_hash": "c694a7aaf1e593aaa3fdd61f1d1c6b0a95923bf5",
+  "level": 1,
+  "is_transition_step": false
+ }
+]

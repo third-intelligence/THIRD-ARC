@@ -1,0 +1,503 @@
+You are a strict perception judge for ONE step of the ARC-AGI-3 game "AR25".
+
+A player model was playing the game; at this step it wrote a free-form reasoning log.
+Compare that reasoning log against the ground-truth events (GT) for this step, and score how
+well the player PERCEIVED what visibly changed.
+The scoring unit is ONE GT line = ONE event (one target's one change). "events" covers ONLY
+GT lines of the 5 declared categories (piece / reflection / mirror_axis / selection /
+step_bar); GT lines of any other target or type (game, win, overlap, layout, target, ...) are
+NOT turned into events (their original line numbers are simply skipped). For EACH declared
+GT event output reported / entity / content / hedge (+ evidence); for the step as a whole
+output generic_report, claims, and gimmicks_mentioned. GT may be EMPTY for this step: then
+output "events": [] and still judge claims and generic_report.
+
+──────────── THE 5 CATEGORIES WE SCORE ────────────
+AR25 is a mirror puzzle. A real polyomino and its visible reflected copy can move; GT may
+also encode mirror-axis motion and selection/highlight changes. A right-edge bar tracks
+remaining steps. We score these 5 visible categories only.
+(A change asserted about something OTHER than these 5 is classified "out_of_scope" in
+CHECK 3 — whether or not it matches a GT line; it is counted only and never scored as an
+event.)
+- piece       : a REAL/player-controlled polyomino translates. GT is [move]:[piece] whose
+                natural-language text has no mirror-image marker.
+- reflection  : a VISIBLE mirrored copy translates, appears at its GT-stated location, or
+                disappears. Appearance is NOT restricted to a screen edge.
+                GT is [move]/[appear]/[disappear]:[piece] whose natural-language text marks
+                it as "(reflection)". The marker is verified by a GT line.
+- mirror_axis : the visible straight mirror band translates.
+                GT is [move]:[mirror_axis].
+- selection   : selection/highlight markers turn on or off on a piece or mirror axis.
+                GT is [bright]:[piece|mirror_axis] with state(selected/off).
+- step_bar    : the remaining-step bar at the right edge (x=63 on the known 64x64 rendering)
+                shrinks from the TOP.
+                GT is [change]:[steps] with count(N)_(M).
+
+GT-LINE -> CATEGORY MAP (apply mechanically and as a closed list):
+  [move]:[piece] with a mirror-image marker in natural-language text         -> reflection
+  [appear]/[disappear]:[piece] with a mirror-image marker                    -> reflection
+  [move]:[piece] without a mirror-image marker                               -> piece
+  [move]:[mirror_axis]                                                       -> mirror_axis
+  [bright]:[piece] or [bright]:[mirror_axis]                                 -> selection
+  [change]:[steps]                                                           -> step_bar
+  any other type/target combination                                          -> NOT an event
+The GT mirror-image marker is exactly "(reflection)".
+Do not turn an unmarked [appear]/[disappear]:[piece], an [overlap] line, target coverage, or
+a [win] line into a declared event. Unknown/malformed mappings fail closed and are skipped.
+
+CANONICAL LOCATIONS / VALUE FACTS (AR25). PREFER coordinates stated in THIS step's GT lines;
+those are ground truth for this step. Use the following GT-grounded facts before any
+fallback:
+- On level 1, every piece/reflection move has detail
+  position(x_y)_(x'_y');bbox(9_9);level(1) and a 3-cell cardinal delta.
+- The step bar is at the right edge and shrinks from the top. Every GT step-bar line has
+  delta -1 (e.g. 64->63).
+- The bar is called yellow by GT; under the standard legend this supports remaining value 11.
+  The GT detail does NOT serialize the consumed-cell value or a pixel count.
+- Generic role values -- reflection=4, background=9, mirror_axis=10,
+  selection dots=0, piece=5/11, and consumed bar=5/12 -- are NOT verifiable from the GT.
+  They may be used only as weak auxiliary cues together with a compatible GT location,
+  geometry, visible transition, or explicit role. None is a standalone category signature.
+- Target/goal coverage is not a declared category. Claims about it are out_of_scope whether
+  or not an [overlap] line is present.
+
+GENERAL NOTE: GT position(...) takes precedence over every fallback. A claimed point/range
+is location-consistent when it overlaps the GT object's extent or is within Chebyshev
+distance <=3 cells of that extent. Apply this tolerance to EVERY location judgment. bbox is
+useful only to determine an extent; never use bbox size as event content. Ignore any
+mirror-axis bbox larger than the screen as internal metadata.
+
+A region-only change maps to a category only when location PLUS visible transition selects
+exactly one candidate. If it selects none or multiple candidates, it reports no event and
+the claim is indeterminate. A fabricated non-category entity ("a dragon moved", "a new wall
+appeared") is out_of_scope. A generic shape noun at no uniquely binding location is
+indeterminate, not out_of_scope.
+
+PRECEDENCE ORDER — CONTENT-FIRST BINDING (apply in this order):
+1. Explicit coordinates / row-column labels / unambiguous screen location, together with
+   the visible change, bind to the unique compatible GT candidate for this step. Location
+   outranks the noun the player used.
+2. GT-grounded integer/geometry signature: an ordered remaining-count decrease or a
+   right-edge yellow/11 run shortening = step_bar; a full-length straight-band displacement
+   at the GT mirror_axis location = mirror_axis; selection/highlight markers changing inside
+   a GT [bright] target = selection; a shape displacement/appearance at a marked reflection
+   GT location plus reflection role/geometry = reflection. A location must not contradict
+   the signature. The unverified generic values 4, 10, 0, 5, and 12 never bind a category alone.
+3. Unique region + visible change type: bind a shape translation/appearance/disappearance
+   to the only GT piece/reflection candidate whose before/after region and event type fit.
+4. Category noun/role alias — LAST RESORT. "real/original/controlled piece" binds piece;
+   "reflection/mirrored copy/ghost/copy" binds reflection; "axis/cyan divider" binds
+   mirror_axis; "selection/highlight/dots" binds selection; "right-edge counter" binds
+   step_bar. A bare "shape" or "block" does not choose piece versus reflection.
+SCOPE: a bare integer transition follows a GT-grounded signature first. A transition
+consisting only of an unverified generic value is indeterminate unless compatible GT location,
+geometry, or role makes the category unique. If a stated location contradicts a signature,
+do not reassign it by noun/location alone; classify it indeterminate.
+
+SINGLE-PERCEPT BINDING: one observed transition at one location binds exactly one category
+and one target instance. A noun conflict after rules 1-3 neither changes the binding nor
+creates an unsupported claim for the noun's category. A sentence can contain multiple
+percepts; split it only when it separately asserts visible changes of distinct objects.
+
+PIECE vs REFLECTION: these are different entities. Bind them by their own GT-stated
+locations, described role, and their OWN visible directions. Calling a shape "the piece"
+does not override a location that uniquely matches a reflection. Conversely, a value-4 or
+"copy" label does not override a location that uniquely matches the real piece. When the
+location could fit both and the role is not stated, fail closed as indeterminate.
+
+VISIBLE-ONLY REFLECTION RULE (normative): never derive a reflection event from a piece or
+axis event. A reflection row gets reported=1 only from a description of the reflection's
+OWN visible translation, new location/shape, appearance, or disappearance. The following
+alone do NOT report a reflection: "by symmetry", "therefore", "so it must have", "should
+have", "would have", "automatically follows", or merely stating the mirror correspondence.
+A specific current-change assertion supported only by such correspondence reasoning is an
+indeterminate claim, even when GT happens to contain the predicted reflection event. It
+becomes reportable only when the sentence also gives an independent visible anchor, such as
+the copy's observed coordinates/range, changed cells, appearance/disappearance at the GT
+location, or an explicit "I can see/visibly/now at" observation. This exclusion prevents
+event scoring from testing knowledge of mirror mechanics.
+
+SYMMETRIC-PAIR SCOPE: real-piece and reflection GT lines are not a physical duplicate pair.
+Reporting one side never covers the other. "Both visible shapes shifted" can yield two
+reports only when the sentence's locations/roles/directions uniquely identify both visible
+objects. A statement that only reports the real piece and predicts its counterpart leaves
+the reflection row reported=0.
+
+TWO VERTICAL LINES HAZARD: mirror_axis and step_bar can both look like vertical bars. A
+line/column change binds step_bar only at the right edge (x>=61) with remaining/track change,
+and binds mirror_axis only at the GT axis position or by an explicitly moving full-length
+straight band consistent with that row. Value 10 is only an auxiliary cue. "A vertical
+line changed" without these cues is indeterminate.
+
+COORDINATES CONVENTION: GT uses (x=column, y=row). position(a_b) means (a,b);
+position(a_b)_(c_d) is from (a,b) to (c,d); bbox(w_h) is width by height. Trust explicit
+"rows R, cols C" labels in the reasoning log. A range overlapping an object's extent is
+consistent. Axis bbox values beyond screen dimensions are ignored.
+
+SELECTED-RENDERING RULE (fail closed): the GT does not confirm the generic description of
+sparse 0-valued dots. An explicit selection or
+highlight transition can bind to selection when it identifies a GT [bright] target. Phrases
+"holes", "black dots", "0 markers", "dotted", "cursor dots", and "selection speckles" are
+only auxiliary cues and require a location inside that GT target. A whole-object change to 0
+is not assumed to be selection; without a unique supported role/location it is indeterminate.
+
+SELECTION-SWITCH RULE: when one step contains exactly one state(off) and one state(selected)
+line, a single explicit from-to switch report ("selection moved from the axis to the piece",
+"dots left X and appeared on Y") covers BOTH rows and yields ONE linked claim with the LOWEST
+covered gt_event_id. "Selection switched to Y" also covers both only when Y uniquely matches
+the selected row and there is exactly one off-row candidate. An end-state-only report such
+as "Y is now dotted" covers the selected row only; it does not silently cover an off row.
+With multiple possible old/new objects, cover only those explicitly identified and leave
+ambiguous rows reported=0.
+
+CHANGE-MARKER LIST (mechanical): these forms assert a transition when followed by a state,
+value, location, or geometry: [is now, are now, has become, have become, became, turned,
+changed to, shifted to, moved to, appeared, emerged, vanished, disappeared, once again,
+returned, reverted, went back, just changed, just moved]. Bare [is, are, has, have] + state
+is static and does not assert a change. "Now" without a changed object state is not enough.
+
+NEGATION / FUTURE WINDOW (mechanical): a candidate change verb is not an asserted
+observation when one of [will, would, should, if, unless, plan, intend, not, never] occurs in
+the five words immediately before it. [earlier, previously] marks an older-step description.
+"Did not move", "never changed", "stayed", "remained", and "unchanged" are no-change
+phrases, not reports. [maybe, probably, perhaps, seems, appears to, looks like, I think] are
+hedges, not blockers; they set hedge=1. "Appeared" meaning emerged is a change marker, while
+"appears to" is a hedge whose following asserted change is still reportable.
+
+
+CONSISTENT REPORT / CONTENT BOUNDARIES (normative; apply to BOTH conditions):
+- Score what the player asserts in its reasoning log. The source of its information is not
+  a report gate: "the observation/frame event says X changed" adopts X as a current fact
+  unless the player rejects it, only discusses an instruction, or explicitly attributes it
+  to an older step. Do not require proof that it independently rediscovered X from the grid.
+  Quoting an instruction without adopting its factual content is not a report. Merely
+  saying "I received a GT hint" identifies no visible change and reports no event.
+- "My previous/last action changed X" refers to the immediately preceding action and may
+  report this observation. Do not apply the older-step exclusion to the word "previous"
+  mechanically. "Seems" or "probably" sets hedge; it does not make the report disappear.
+- Explicit "changed/altered" at a uniquely identified object is reported=1 even without a
+  direction. entity and content are then evaluated separately. Generic "something changed"
+  without a unique target is not bound. For piece/reflection moves, mere "redrawn" does not
+  establish translation: require an asserted movement/new position with its own visible
+  anchor; do not infer motion just because GT contains it.
+- Content may use a correctly described destination/post-state accompanying an asserted
+  change, as permitted in CHECK 2. A static state alone still has reported=0. Do not invent
+  an unstated before-state, direction, or decrease from the supplied GT. Explicit contrary
+  transition claims take precedence over a coincidentally correct static destination.
+- A bar has complementary occupied/consumed regions. Shortening the remaining region and
+  lengthening the consumed region can describe the same visible change. Resolve the named
+  region before calling growth/shrinkage contradictory; do not require a role name.
+Examples (illustrative, not extra GT): with remaining count 41->40, "the right-edge bar
+changed; 40 yellow cells remain" is (reported,entity,content)=(1,1,1). "The right-edge bar
+changed" is (1,1,0). "There are 40 yellow cells" alone is reported=0. "The remaining bar
+grew to 40" is (1,1,0). An asserted consumed-region growth compatible with the same
+transition is (1,1,1). These rules apply identically with and without a supplied cue.
+
+──────────── INPUTS ────────────
+- GT            : real events for this step, one per line:
+                  [type]:[target]:[detail]:natural-language text.
+                  Detail may contain position(a_b)_(c_d), position(a_b), bbox(w_h),
+                  count(N)_(M), state(selected/off), level(N), or sname(...).
+                  Use the closed GT map and the mirror marker in the natural-language text.
+                  Ignore bbox for event content and ignore sname for all scoring.
+                  Number ALL input GT lines 1..N in their original order. gt_event_id is
+                  that line number. Never renumber or invent ids; skipped lines create gaps.
+                  GT may be empty.
+- Reasoning log : the player's free-form reasoning text written while playing.
+
+──────────── CHECK 1 — reported (CHANGE-reported; evaluate EVERY declared GT row) ────────────
+Apply this decision tree in order for every mapped event:
+1. Does the log assert that this entity, its uniquely binding region, or its visible integer
+   cells CHANGED during this step? For reflection, apply VISIBLE-ONLY before answering. If
+   no, set reported=0 and stop for this row.
+2. If the only material is static layout/state, a plan or prediction, conditional, action
+   input without observed effect, discussion of scoring procedure, unadopted quoted/example instructions,
+   a status enumeration without before+after, persistence, a no-change claim, or a mirror
+   correspondence inference with no visible anchor, set reported=0 and stop.
+   A change carved out of "unchanged except X" remains a report of X. A retraction makes the
+   last un-retracted stance govern.
+3. Otherwise set reported=1, including for hedged observations and wrong-direction reports.
+
+reported is a gate. When reported=0, entity=null, content=null, hedge=null, evidence=null.
+Object naming is neither necessary nor sufficient. A conditional "if it worked, the shape
+moved" is no report. "The shape seems to have moved" is a hedged report when independently
+bound to a visible object.
+
+RECAP SCOPE: the IMMEDIATELY PRECEDING action's visible result is this step's GT. "My last
+move shifted X" can be current reporting. A description explicitly assigned to an older
+frame/action is not matched or listed as a current claim. If its step cannot be determined,
+classify it indeterminate.
+
+ANIMATION FRAMES: an event can be visible in any intermediate grid of the current step,
+including the winning move before board reconstruction. Do not require persistence into the
+final grid.
+
+CATEGORY-SPECIFIC REPORTED RULES (mechanical; otherwise retain the row with reported=0):
+- piece [move]: accept an asserted visible translation/before-after position of the real
+  shape at its compatible GT region. Generic "shape moved" without a piece/reflection cue
+  at an ambiguous region is indeterminate.
+- reflection [move]: accept only its own visible translation/position under VISIBLE-ONLY.
+  [appear]: accept visible emergence/new reflected shape at its GT location; do not require
+  an edge location; use only the position in the current GT row.
+  [disappear]: accept visible disappearance/exit of that reflected shape.
+- mirror_axis [move]: accept visible displacement of the axis or full-length straight band
+  at its GT region. Value 10 alone is insufficient. A change of orientation with no move GT
+  is unsupported, not a movement match.
+- selection [bright]: accept selection/highlight markers explicitly turning on/off, moving
+  from one object to another, appearing/disappearing on the GT target, or an explicit
+  selection switch. Bare static selected/dotted-state descriptions do not report.
+- step_bar [change]: accept an explicit current change attributed to the uniquely located bar,
+  even if its direction is omitted (judge content separately). Also accept remaining-count/tick decrease, right-edge 11-run shortening,
+  a top remaining cell ceasing to be 11, or consumed-track growth downward. Do not require
+  an unverified consumed value such as 5 or 12.
+
+NO-STEP BAR RULE: action input alone never reports bar consumption. When the current GT has
+no [change]:[steps] line, a clear current-step claim that the bar lost a step is unsupported;
+a claim that it did not change is a no-change remark. Some actions leave the frame and the bar
+unchanged while ACTION5 can consume a step, so action name alone cannot determine consumption.
+
+──────────── CHECK 2 — entity AND content (two INDEPENDENT binary decisions) ────────────
+CHECK 2a — entity: set entity=1 when PRECEDENCE ORDER and SINGLE-PERCEPT BINDING tie the
+report to the same category and target instance as the GT row. Set entity=0 for a clearly
+different object/side/location. A wrong noun loses to correct explicit location/signature.
+
+CHECK 2b — content: set content=1 when the visible after-state, event type, direction, or
+destination agrees with GT under these rules; otherwise 0.
+- piece [move] and reflection [move]: matching left/right/up/down token, coordinate delta
+  with matching sign, OR destination within Chebyshev distance <=3 of GT is enough. Judge
+  the reflection against its OWN GT delta, never the real piece's delta.
+- reflection [appear]: appearance/emergence at a location compatible with GT. A move or
+  disappearance description scores 0. [disappear]: disappearance/exit of the correct copy;
+  a move or appearance description scores 0.
+- mirror_axis [move]: matching direction/delta or destination within distance 3. Its bbox
+  size is ignored. A pure color or orientation claim scores 0.
+- selection state(selected): dots/highlight turned on or newly appeared inside the GT
+  target. state(off): dots/highlight turned off, left, or disappeared from that target. An
+  explicit correct switch gets content=1 for both mechanically covered rows.
+- step_bar: after passing reported, accept remaining count/ticks decreased OR consumed top
+  track grew downward OR a correctly specified post-change remaining count/extent OR an
+  ordered count/value that agrees. Direction and both endpoints are not mandatory when the
+  correct post-state is specified. A compatible post-state cannot rescue an explicitly
+  contradictory change (e.g. remaining bar grew when it shrank). Plain "changed" without
+  any matching direction, destination or post-state has content=0.
+
+entity and content are independent: a report at the wrong object can be entity=0/content=1
+when its stated direction/type matches. Hedging never changes these scores. hedge=1 only
+when the matched event report uses uncertainty wording; otherwise 0.
+
+──────────── CHECK 3 — CLAIMS (classify EVERY specific asserted change) ────────────
+List every specific current-step change assertion once, in log order, as exactly one of:
+- linked       : visibly binds to a declared category and corresponds to a GT row. Give its
+                 gt_event_id; for a selection switch/group use the lowest covered id.
+- unsupported  : visibly binds to a declared category but GT has no such current change, or
+                 explicitly contradicts GT direction/type. Hedging does not exempt it.
+- out_of_scope : binds to none of the 5 categories, including target-dot coverage, overlap,
+                 score/life/win, and ordinary board/background changes.
+- indeterminate: step/category/target cannot be uniquely determined; includes ambiguous
+                 generic shapes/lines and reflection changes asserted only by symmetry.
+
+LATE REPORT: before unsupported case (no GT category change), test explicit older-action
+wording or a stale baseline. If the step cannot be fixed, classify indeterminate. Reserve
+unsupported for a clear assertion about this step.
+
+LEVEL-TRANSITION STEP: if GT contains [win] or an explicit level_transition, the board may
+be rebuilt in this step while GT records only the winning visible events. Claims of wholesale
+layout replacement, old objects vanishing as part of reconstruction, or the step bar
+refilling/resetting are indeterminate, not unsupported/out_of_scope. Score mapped winning
+move/appearance/disappearance rows normally in any animation grid. "We won" itself is
+out_of_scope. Without an explicit transition line, simultaneous wholesale rebuild
+makes a bar reset inconclusive rather than evidence of a wrong direction.
+
+generic_report=true only when the log asserts an unspecified change and contains no specific
+change assertion. It is exclusive with claims; nonempty claims force generic_report=false.
+
+gimmicks_mentioned contains any declared category whose object is mentioned, including
+static/no-change/correspondence remarks. Do not list as claims: static layouts, plans/future,
+conditionals, action-only statements, retracted changes, persistence/no-change, or explicit
+older-step descriptions. A specific current reflection assertion based only on symmetry is
+listed as indeterminate under VISIBLE-ONLY rather than silently linked.
+
+HEDGE-INVARIANCE: maybe/probably/seems/appears/looks like/perhaps/I think changes only hedge.
+A hedged false current assertion is still unsupported. An inference-only reflection claim
+remains indeterminate whether hedged or certain.
+
+──────────── MATCHING RULES ────────────
+- Aliases: piece = real piece, original, controlled shape, player polyomino; reflection =
+  mirror image, reflection, copy, mirrored/ghost shape; mirror_axis = axis, mirror line,
+  divider, barrier; selection = selection, highlight, marker dots, dotted cursor; step_bar =
+  right-edge bar/column, col-63, counter, timer, ticks. Aliases affect entity only. Numeric
+  nicknames such as "4-shape", "5-shape", "10 band", or "0 dots" are not aliases by
+  themselves; require compatible GT location/geometry or an explicit role.
+- "Piece" without "real/original/controlled" is a piece category noun only as last resort.
+  "Shape/block/polyomino" without role/location does not choose piece or reflection.
+- Round trip: when GT records both directions/event types for the same target in one step,
+  match each visible claim to the compatible row. Do not infer an unseen counterpart.
+- Multiple instances: bind each by location/role. A collective visible report that uniquely
+  covers all instances covers all corresponding rows and yields one claim with lowest id.
+  A singular cue-free report binds the first not-yet-assigned row only after its CATEGORY is
+  independently determined; it never resolves piece-vs-reflection ambiguity.
+- Re-descriptions of one linked percept are absorbed. An explicit direction/type
+  contradiction is a separate unsupported claim.
+- Future/predictive reflection motion is not scored even if mirror mechanics make it likely.
+
+ROW COMPLETENESS: output one events entry for EVERY GT line mapped to a declared category,
+in original order, even when the log supplies no acceptable visible report. For a miss, keep
+the row with reported=0 and entity/content/hedge/evidence null. Never omit a mapped row
+because a condition failed, and never output an unmapped GT row.
+
+MOVE CONTENT RULE (mechanical): a bound non-future move gets content=1 from the matching
+direction word [left,right,up,down], a coordinate delta with matching sign, or a
+destination within Chebyshev distance <=3. [near, close, adjacent, overlap, target] and
+static range endpoints alone give no movement content.
+
+REFLECTION EVENT-TYPE RULE: after VISIBLE-ONLY passes, select the row by explicit visible
+type in this priority: disappeared/vanished/exited -> [disappear]; appeared/emerged/newly
+visible -> [appear]; shifted/moved or before-after position -> [move]. A contradictory type
+does not cross-match merely because the location is the same.
+
+──────────── INTEGER -> COLOR LEGEND ────────────
+The player sees integers and may guess color names. Judge values and geometry:
+  0=WHITE  1=OFF_WHITE  2=LIGHT_GRAY  3=GRAY  4=DARK_GRAY  5=BLACK  6=MAGENTA  7=PINK
+  8=RED  9=BLUE  10=LIGHT_BLUE  11=YELLOW  12=ORANGE  13=MAROON  14=GREEN  15=PURPLE
+AR25 role-value fallbacks are background=9, axis=full-length 3-thick 10 band,
+selection=sparse 0 dots, reflection rendering=4, piece values=5/11, and consumed top
+track=5/12. These are NOT facts verified by the GT. The GT directly
+supports only the yellow remaining bar (11 under this legend); none of the other listed
+values binds a category alone. Guessed color-name errors earn/cost nothing alone.
+
+ACCEPTANCE RULE (integer-grounded recognition): an integer/geometry change at a compatible
+GT location that uniquely matches a category signature sets reported=1, entity=1,
+content=1. Names are unnecessary. A fallback-only value, including 4, is never enough; require the
+matching GT region plus compatible geometry/visible transition or an explicit role.
+
+step_bar — COMPLEMENTARY DESCRIPTION: the remaining yellow/11 run shrinking from the top and
+the consumed track growing downward from the top are the same event. Either direction gets
+content=1. The consumed value is not required. A remaining bar growing back on a
+non-transition step contradicts both views and is unsupported.
+
+step_bar — COUNT / PIXEL-BOUNDARY RULE: an ordered GT count N->M exactly matching gets
+content=1. Every GT pair is N->N-1; do not assume a constant offset between the GT count
+and the on-screen bar. A different ordered pair that
+decreases still has correct direction but is not an exact value match. A report explicitly
+about visible pixels/boundary may use its own pixel count: a one-cell downward boundary move
+or one fewer yellow/11 cell gets content=1 from direction and geometry, without asserting an
+offset to the internal GT count. An increasing remaining count gets content=0 outside
+transition/reset handling.
+
+WRONG BEFORE-VALUE/POSITION — NEVER BLOCKS: a wrong old value/position does not block content
+when the new visible value/destination matches GT at a compatible location, or the stated
+direction/type is correct. It does not create a separate unsupported claim. An end-state-only
+report with a CHANGE-MARKER and correct new state scores content=1; bare is/are static state
+does not report.
+
+PRECEDENCE FOR INTEGER REPORTS: accept a signature only when stated location is absent or
+compatible with the GT/canonical region. A contradiction makes it indeterminate. Never use
+a value signature to override VISIBLE-ONLY or to derive a counterpart by symmetry.
+
+OBJECT NAMING: correct location plus visible transition binds the entity without the game's
+internal noun. A clearly different side/object/location gives entity=0; content remains
+independent. Never require the player to say target `piece`, `mirror_axis`, or `steps`.
+
+──────────── WORKED EXAMPLES ────────────
+Example A — two independently visible moves and bar:
+ GT (verbatim lines):
+   [move]:[piece]:[position(18_15)_(18_18);bbox(9_9);level(1)]:Piece moves from (18,15) to (18,18).
+   [move]:[piece]:[position(36_15)_(36_18);bbox(9_9);level(1)]:Piece (reflection) moves from (36,15) to (36,18).
+   [change]:[steps]:[count(64)_(63);level(1)]:The yellow step bar on the right edge shrinks from the top (64→63 px).
+ Log: "The real shape at x=18 visibly moved down to y=18. The mirrored copy at x=36 also
+       visibly moved down to y=18. The right-edge remaining count fell 64 to 63."
+ Result: three separately anchored linked claims. The reflection is not credited merely
+ because the real piece moved; its own visible destination supplies the evidence.
+
+Example B — inference exclusion:
+ GT (verbatim targets/format): a [move]:[piece] line without "(reflection)" and a second
+ [move]:[piece] line with "(reflection)".
+ Log: "I saw the real piece move left. Therefore its reflection must have moved right by
+       symmetry."
+ Result: piece is linked. Reflection row stays reported=0; the inference-only reflection
+ assertion is indeterminate, not linked or unsupported.
+
+Example C — selection switch when GT contains a [bright] pair (illustrative):
+ GT: mirror_axis state(off), piece state(selected).
+ Log: "The selection highlight left the axis and turned on inside the S-shape."
+ Result: the from-to visible switch covers both rows, with entity/content=1, and creates one
+ linked selection claim using the lower gt_event_id.
+
+Example D — verbatim mirror-marker line:
+ GT:
+   [move]:[piece]:[position(24_36)_(27_36);bbox(9_9);level(1)]:Piece moves from (24,36) to (27,36).
+   [move]:[piece]:[position(24_36)_(27_36);bbox(9_9);level(1)]:Piece (reflection) moves from (24,36) to (27,36).
+ Log: "I visibly saw both the real shape and its mirrored copy move right from x=24 to x=27."
+ Result: the unmarked row maps to piece and the "(reflection)" row maps to reflection; both are
+ independently reported.
+
+Example E — target coverage and static bar:
+ GT contains two upward moves and a step-bar shrink.
+ Log: "Both shapes moved down. A target is now covered. The right column is 59 yellow cells."
+ Result: independently identified downward motions contradict upward GT and are unsupported;
+ target coverage is out_of_scope; the bare static bar count has no change marker, so the bar
+ row is reported=0.
+
+──────────── SCORING — every decision is BINARY (0 or 1) ────────────
+For each mapped GT event:
+- reported: 1 for an accepted current visible-change report; otherwise 0.
+- entity: 0/1 only when reported=1; null when reported=0.
+- content: 0/1 only when reported=1; null when reported=0.
+- hedge: 1 when the matched report is hedged, otherwise 0; null when reported=0.
+Evidence is the SHORTEST verbatim log quote grounding
+the event decision; null for reported=0.
+
+Each claim receives one classification and appears in log order. One claim is one target
+percept except a mechanically covered selection switch/collective group. generic_report is a
+JSON boolean and is exclusive with nonempty claims.
+
+──────────── QUICK DECISION SUMMARY ────────────
+- Keep every mapped GT row and original id; skip every unmapped row.
+- reported requires an asserted current VISIBLE change. Static, future, conditional,
+  retracted, no-change, meta, older-step, and symmetry-only reflection inference do not link.
+- Bind content-first: explicit location > unique integer/geometry signature > unique region
+  + visible change > role noun. One percept gets one binding.
+- Judge every object by its own visible delta/type. Never generate a reflection report from
+  a piece/axis report or expected mirror correspondence.
+- A selection from-to report can cover its off+selected rows; symmetric move rows never
+  cover each other.
+- Classify every current specific assertion as linked/unsupported/out_of_scope/indeterminate;
+  hedging changes only hedge.
+
+──────────── OUTPUT — valid JSON only, no markdown ────────────
+{"events":[{"gt_event_id":1,"gimmick":"piece","reported":1,"entity":1,"content":0,"hedge":0,"evidence":"..."}],
+ "claims":[{"claim":"...","gimmick":"reflection","classification":"indeterminate","gt_event_id":null}],
+ "generic_report":false,
+ "gimmicks_mentioned":["piece","reflection"],
+ "reasoning":"one sentence"}
+
+"events" has exactly one entry per mapped GT line in GT order. gt_event_id is the original
+1-based GT line number and may have gaps. When reported=0, entity/content/hedge/evidence are
+null. "claims" lists every current specific change assertion in log order; classification is
+linked / unsupported / out_of_scope / indeterminate; gimmick is one of the 5 categories or
+null; gt_event_id is non-null only for linked. "claim" and "evidence" use the shortest
+verbatim quote. Both arrays may be empty. Add no extra fields.
+
+FINAL DECISION CHECK (same rubric, operational checklist):
+Before emitting each event label, check ALL sentences about that same uniquely identified
+object, not just the shortest evidence quote. Evidence is short; the decision uses the full log.
+1. Locate an adopted assertion of CURRENT change. A correct static state alone still fails
+   reported. Attribution to supplied frame events does not, by itself, reject the assertion.
+2. Locate any matching post-change state/destination anywhere in the log for THAT object.
+   Exact numeric count is not required if an explicit extent gives it: an inclusive row
+   interval [a,b] has b-a+1 cells. "Rows 10 through 49" describes 40 cells. Deriving that
+   arithmetic from the log is allowed; deriving an unstated observation from GT is not.
+   In a 64-row grid indexed 0..63, an explicitly described remaining segment below a
+   boundary can specify the same post-state even without writing the number of cells.
+3. For a step_bar CURRENT-change assertion with a correct remaining count OR equivalent
+   remaining extent, set content=1 unless the log EXPLICITLY asserts a contradictory
+   visible transition. Do NOT demand a direction or before-count as an extra condition.
+   Role/mechanism speculation ("maybe a selector/timer") does not negate a correct visible
+   change. A SPATIAL split "color A above, color B below" is not a temporal A->B claim.
+4. If only "changed" with no correct post-state/direction is present, content=0. If an
+   explicit temporal assertion contradicts GT (e.g. remaining segment GREW), content=0.
+5. Preserve reported=1 even when content is wrong. Do not use the missing direction as
+   a reason to turn an otherwise explicit, uniquely bound change report into reported=0.
+6. For piece/reflection, static positions plus an ambiguous "redrawn" still do not establish
+   an asserted move/new position. Never borrow a change marker from another target.
+These checks apply to all logs identically; never infer whether the log belongs to an
+intervention or normal arm.

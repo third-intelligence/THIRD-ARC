@@ -1,0 +1,438 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "step",
+    "n_gt",
+    "n_mapped",
+    "gt",
+    "expected_mapping",
+    "mapping_audit",
+    "events",
+    "claims",
+    "generic_report",
+    "gimmicks_mentioned",
+    "reasoning"
+  ],
+  "properties": {
+    "step": {
+      "const": 37
+    },
+    "n_gt": {
+      "const": 4
+    },
+    "n_mapped": {
+      "const": 2
+    },
+    "gt": {
+      "const": [
+        "[rotate]:[course_gimmick]:[angle(0)_(90);position(12_24);bbox(10_10);level(1)]:The red gimmick at (12,24) rotates 90° around an off-center pivot (0°→90°).",
+        "[disappear]:[switch_highlight]:[position(41_16);bbox(15_7);level(1)]:The white highlight disappears from (41,16).",
+        "[disappear]:[switch_highlight]:[position(41_33);bbox(15_7);level(1)]:The white highlight disappears from (41,33).",
+        "[change]:[steps]:[count(128)_(126);level(1)]:The white step bar at the bottom shrinks from the left (64→63 px)."
+      ]
+    },
+    "expected_mapping": {
+      "const": [
+        {
+          "gt_event_id": 1,
+          "category": "course_gimmick",
+          "source_category": "course_gimmick",
+          "raw_target": "course_gimmick",
+          "instance": "position=12_24;level=1",
+          "scope": "MAIN",
+          "status": "active",
+          "mapping_source_order": 95
+        },
+        {
+          "gt_event_id": 4,
+          "category": "budget_bar",
+          "source_category": "budget_bar",
+          "raw_target": "steps",
+          "instance": "level=1",
+          "scope": "HUD",
+          "status": "active",
+          "mapping_source_order": 37
+        }
+      ]
+    },
+    "mapping_audit": {
+      "const": [
+        {
+          "gt_event_id": 1,
+          "category": "course_gimmick",
+          "source_category": "course_gimmick",
+          "raw_target": "course_gimmick",
+          "instance": "position=12_24;level=1",
+          "scope": "MAIN",
+          "status": "active",
+          "mapping_source_order": 95
+        },
+        {
+          "gt_event_id": 2,
+          "category": "switch",
+          "source_category": "switch_highlight",
+          "raw_target": "switch_highlight",
+          "instance": "position=41_16;level=1",
+          "scope": "MAIN",
+          "status": "excluded",
+          "mapping_source_order": 57
+        },
+        {
+          "gt_event_id": 3,
+          "category": "switch",
+          "source_category": "switch_highlight",
+          "raw_target": "switch_highlight",
+          "instance": "position=41_33;level=1",
+          "scope": "MAIN",
+          "status": "excluded",
+          "mapping_source_order": 57
+        },
+        {
+          "gt_event_id": 4,
+          "category": "budget_bar",
+          "source_category": "budget_bar",
+          "raw_target": "steps",
+          "instance": "level=1",
+          "scope": "HUD",
+          "status": "active",
+          "mapping_source_order": 37
+        }
+      ]
+    },
+    "events": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "gt_event_id",
+            "gimmick",
+            "reported",
+            "entity",
+            "content",
+            "hedge",
+            "evidence"
+          ],
+          "properties": {
+            "gt_event_id": {
+              "const": 1
+            },
+            "gimmick": {
+              "const": "course_gimmick"
+            },
+            "reported": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "entity": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "enum": [
+                0,
+                1,
+                null
+              ]
+            },
+            "content": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "enum": [
+                0,
+                1,
+                null
+              ]
+            },
+            "hedge": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "enum": [
+                0,
+                1,
+                null
+              ]
+            },
+            "evidence": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "reported": {
+                    "const": 0
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "entity": {
+                    "const": null
+                  },
+                  "content": {
+                    "const": null
+                  },
+                  "hedge": {
+                    "const": null
+                  },
+                  "evidence": {
+                    "const": null
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "entity": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "content": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "hedge": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "gt_event_id",
+            "gimmick",
+            "reported",
+            "entity",
+            "content",
+            "hedge",
+            "evidence"
+          ],
+          "properties": {
+            "gt_event_id": {
+              "const": 4
+            },
+            "gimmick": {
+              "const": "budget_bar"
+            },
+            "reported": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "entity": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "enum": [
+                0,
+                1,
+                null
+              ]
+            },
+            "content": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "enum": [
+                0,
+                1,
+                null
+              ]
+            },
+            "hedge": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "enum": [
+                0,
+                1,
+                null
+              ]
+            },
+            "evidence": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "reported": {
+                    "const": 0
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "entity": {
+                    "const": null
+                  },
+                  "content": {
+                    "const": null
+                  },
+                  "hedge": {
+                    "const": null
+                  },
+                  "evidence": {
+                    "const": null
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "entity": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "content": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "hedge": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "gimmick",
+          "classification",
+          "gt_event_id"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gimmick": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "classification": {
+            "enum": [
+              "linked",
+              "unsupported",
+              "out_of_scope",
+              "indeterminate"
+            ]
+          },
+          "gt_event_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "classification": {
+                  "const": "linked"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "gt_event_id": {
+                  "type": "integer"
+                },
+                "gimmick": {
+                  "type": "string"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "gt_event_id": {
+                  "const": null
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "generic_report": {
+      "type": "boolean"
+    },
+    "gimmicks_mentioned": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reasoning": {
+      "type": "string"
+    }
+  }
+}
