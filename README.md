@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.30616"><img src="https://img.shields.io/badge/arXiv-2612.30616-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://huggingface.co/datasets/third-intelligence/THIRD-ARC"><img src="https://img.shields.io/badge/Dataset-Hugging%20Face-yellow.svg" alt="Dataset: Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-blue.svg" alt="Code: MIT"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg" alt="Data: CC BY 4.0"></a>
   <img src="https://img.shields.io/badge/Python-3.12%2B-blue.svg" alt="Python 3.12+">
@@ -38,8 +39,9 @@
 
 ## News
 
-* **2026-12-18** — [Paper on arXiv](https://arxiv.org/abs/2612.30616).
+* **2026-12-24** — [Dataset on Hugging Face](https://huggingface.co/datasets/third-intelligence/THIRD-ARC).
 * **2026-12-18** — [Code and data release](#contents).
+* **2026-12-18** — [Paper on arXiv](https://arxiv.org/abs/2612.30616).
 
 ## Contents
 
